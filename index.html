@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamu Pusat Sumber - Rekod Pelawat v5.30</title>
+    <title>Tamu Pusat Sumber - Rekod Pelawat v5.38</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -170,10 +170,16 @@
         .animate-pulse-aqua { animation: pulse-light-aqua 2s infinite; }
         
         /* Rich Text Editor Content Styles */
+        .rich-text, .rich-text * { font-family: inherit !important; }
         .rich-text a { color: #007aff; text-decoration: underline; cursor: pointer; font-weight: bold; }
         .rich-text ul { list-style-type: disc; padding-left: 1.5rem; }
         .rich-text ol { list-style-type: decimal; padding-left: 1.5rem; }
-        .rich-text [contenteditable="true"]:empty:before { content: attr(placeholder); color: #9ca3af; pointer-events: none; display: block; }
+        .rich-text font[size="2"] { font-size: 0.75rem; line-height: 1.4; }
+        .rich-text font[size="3"] { font-size: 0.875rem; line-height: 1.5; }
+        .rich-text font[size="4"] { font-size: 1rem; line-height: 1.55; }
+        .rich-text font[size="5"] { font-size: 1.25rem; line-height: 1.45; }
+        .rich-text [contenteditable="true"]:empty:before,
+        .rich-text[contenteditable="true"]:empty:before { content: attr(placeholder); color: #9ca3af; pointer-events: none; display: block; }
 
         /* =========================================
            WINDOWS 11 THEME OVERRIDES 
@@ -487,7 +493,7 @@
             </div>
         </div>
         <div class="mt-auto pt-10 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest opacity-80">
-            Sistem Rekod Pelawat v5.30
+            Sistem Rekod Pelawat v5.38
         </div>
     </div>
 
@@ -548,108 +554,145 @@
         <!-- Main Content Workspace -->
         <main class="flex-1 p-4 sm:p-8 max-w-[1400px] mx-auto w-full flex flex-col gap-6 no-print mt-20">
 
-            <!-- Top Widgets -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- WIDGET 1: Papan Pengumuman (White Theme with Blue Accents) -->
-                <div onclick="openAnnouncementModal()" class="mac-window p-6 flex flex-col justify-center cursor-pointer hover:shadow-lg transition-all duration-300 group relative overflow-hidden bg-white border-gray-200" title="Lihat Papan Pengumuman">
-                    <div class="flex justify-between items-center mb-2 relative z-10">
-                        <p class="text-xs font-bold text-blue-500 uppercase tracking-wider transition-colors">Pengumuman Terkini</p>
-                        <div class="p-2 bg-blue-500 rounded-full group-hover:bg-blue-600 transition-colors"><i data-lucide="megaphone" class="h-4 w-4 text-white"></i></div>
-                    </div>
-                    <div class="relative z-10">
-                        <p id="widget-announce-title" class="text-sm font-black text-gray-900 line-clamp-1 mb-1 truncate">Memuatkan...</p>
-                        <p id="widget-announce-date" class="text-[10px] font-bold text-gray-500 uppercase tracking-widest"></p>
-                    </div>
-                </div>
-                
-                <!-- WIDGET 2: Kehadiran Semasa (Gabungan) -->
-                <div onclick="openStatsModal()" class="mac-window p-6 flex flex-col justify-between cursor-pointer hover:shadow-lg transition-all duration-300 group" title="Lihat statistik & ranking">
-                    <div class="flex justify-between items-center mb-1">
-                        <p class="text-xs font-bold text-emerald-600 uppercase tracking-wider transition-colors" id="widget-stat-label">Kehadiran Semasa</p>
-                        <div class="p-2 bg-emerald-50 rounded-full group-hover:bg-emerald-100 transition-colors"><i data-lucide="bar-chart-2" class="h-4 w-4 text-emerald-600"></i></div>
-                    </div>
-                    <div class="flex justify-between items-end mt-2">
-                        <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Hari Ini</p>
-                            <p id="stat-today" class="text-3xl font-black text-blue-900 tracking-tight leading-none">0</p>
+            <!-- Top Widgets (Auto-resize kekal 1 baris pada paparan sempit/kecil) -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 lg:gap-5">
+                <!-- WIDGET 1 (Paling Kiri): Cuaca Cheras / Kuala Lumpur -->
+                <div id="widget-weather" class="mac-window p-2.5 sm:p-3.5 lg:p-5 flex flex-col justify-between bg-white border-gray-200 hover:shadow-lg transition-all duration-300 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1 min-w-0">
+                            <i data-lucide="map-pin" class="h-3 w-3 lg:h-3.5 lg:w-3.5 text-sky-500 flex-shrink-0"></i>
+                            <span class="text-[9px] sm:text-[10px] lg:text-[11px] font-black text-indigo-900 uppercase tracking-wider truncate">Cheras, KL</span>
                         </div>
-                        <div class="text-right">
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5" id="stat-total-label">Bulan Ini</p>
-                            <p id="stat-total" class="text-3xl font-black text-emerald-700 tracking-tight leading-none">0</p>
+                        <button onclick="fetchCherasWeather(true)" class="p-0.5 sm:p-1 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition-colors flex-shrink-0" title="Muat semula cuaca">
+                            <i data-lucide="refresh-cw" id="weather-refresh-icon" class="h-3 w-3 lg:h-3.5 lg:w-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 my-1.5 lg:my-2">
+                        <div id="weather-icon-wrap" class="w-7 h-7 sm:w-9 sm:h-9 lg:w-11 lg:h-11 flex items-center justify-center flex-shrink-0">
+                            <!-- Ikon SVG cuaca minimalis berwarna disuntik melalui JS -->
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-0.5">
+                                <span id="weather-temp" class="text-lg sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight leading-none">--°</span>
+                                <span class="text-[10px] lg:text-xs font-bold text-slate-400">C</span>
+                            </div>
+                            <p id="weather-desc" class="text-[10px] sm:text-[11px] lg:text-xs font-bold text-slate-600 mt-0.5 truncate">Memuatkan...</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-1 bg-sky-50/70 border border-sky-100 rounded-lg px-1.5 lg:px-2 py-1 lg:py-1.5 text-[9px] lg:text-[10px] font-bold text-slate-600">
+                        <div class="flex items-center gap-0.5 sm:gap-1 justify-center truncate" title="Kelembapan">
+                            <i data-lucide="droplets" class="h-2.5 w-2.5 lg:h-3 lg:w-3 text-sky-500 flex-shrink-0"></i>
+                            <span id="weather-humidity">--%</span>
+                        </div>
+                        <div class="flex items-center gap-0.5 sm:gap-1 justify-center border-l lg:border-x border-sky-100 px-0.5 sm:px-1 truncate" title="Kelajuan Angin">
+                            <i data-lucide="wind" class="h-2.5 w-2.5 lg:h-3 lg:w-3 text-teal-500 flex-shrink-0"></i>
+                            <span id="weather-wind" class="truncate">--</span>
+                        </div>
+                        <div class="hidden lg:flex items-center gap-1 justify-center" title="Kemas Kini Terakhir">
+                            <i data-lucide="clock" class="h-3 w-3 text-indigo-400 flex-shrink-0"></i>
+                            <span id="weather-updated">--:--</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Action Widget -->
-                <div id="widget-admin" class="hidden h-full">
-                    <button onclick="openCheckIdPopup('admin')" class="w-full h-full bg-[#007aff] rounded-2xl p-6 flex items-center justify-between text-left shadow-[0_4px_14px_rgba(0,122,255,0.3)] transition-transform duration-200 hover:scale-[1.02] animate-pulse-aqua relative overflow-hidden group" title="Daftar Rekod Baru Secara Manual">
+                <!-- WIDGET 2: Kalendar Mini (Klik untuk buka Popup Mini) -->
+                <div onclick="openCalendarPopup()" class="mac-window p-2.5 sm:p-3.5 lg:p-5 flex flex-col justify-between cursor-pointer hover:shadow-lg transition-all duration-300 group bg-white border-gray-200 min-w-0" title="Klik untuk buka Kalendar Mini">
+                    <div class="flex justify-between items-center gap-1">
+                        <p class="text-[9px] sm:text-[10px] lg:text-xs font-bold text-indigo-600 uppercase tracking-wider truncate">Kalendar</p>
+                        <div class="p-1 sm:p-1.5 lg:p-2 bg-indigo-50 rounded-full group-hover:bg-indigo-100 transition-colors flex-shrink-0">
+                            <i data-lucide="calendar-days" class="h-3 w-3 sm:h-3.5 sm:w-3.5 lg:h-4 lg:w-4 text-indigo-600"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-1.5 my-1.5 lg:my-2">
+                        <div class="flex items-center gap-2 lg:gap-3 min-w-0">
+                            <div class="bg-blue-600 text-white rounded-lg lg:rounded-xl w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 flex items-center justify-center font-black text-sm sm:text-lg lg:text-xl shadow-sm flex-shrink-0" id="mini-cal-day">--</div>
+                            <div class="min-w-0">
+                                <p id="mini-cal-month-year" class="text-[11px] sm:text-xs lg:text-sm font-black text-slate-900 leading-tight truncate">Memuatkan...</p>
+                                <p id="mini-cal-weekday" class="text-[9px] sm:text-[10px] lg:text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5 truncate">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-1 pt-1 lg:pt-1.5 border-t border-slate-100">
+                        <span id="mini-cal-status" class="text-[9px] lg:text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 lg:px-2 py-0.5 rounded-full border border-blue-100 truncate">Hari Ini</span>
+                        <button type="button" id="mini-cal-today-btn" onclick="event.stopPropagation(); selectToday(true);" class="hidden text-[9px] lg:text-[10px] font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-1.5 lg:px-2 py-0.5 rounded-full border border-indigo-200 transition-colors truncate">Hari Ini</button>
+                        <span id="mini-cal-hint" class="text-[9px] lg:text-[10px] font-bold text-slate-400 group-hover:text-indigo-600 transition-colors flex items-center gap-0.5 flex-shrink-0"><span class="hidden sm:inline">Pilih</span><span class="hidden lg:inline"> Tarikh</span> <i data-lucide="chevron-down" class="h-3 w-3"></i></span>
+                    </div>
+                </div>
+                
+                <!-- WIDGET 3: Kehadiran Semasa (Gabungan) -->
+                <div onclick="openStatsModal()" class="mac-window p-2.5 sm:p-3.5 lg:p-5 flex flex-col justify-between cursor-pointer hover:shadow-lg transition-all duration-300 group bg-white border-gray-200 min-w-0" title="Lihat statistik & ranking">
+                    <div class="flex justify-between items-center gap-1 mb-1">
+                        <p class="text-[9px] sm:text-[10px] lg:text-xs font-bold text-emerald-600 uppercase tracking-wider transition-colors truncate" id="widget-stat-label">Kehadiran</p>
+                        <div class="p-1 sm:p-1.5 lg:p-2 bg-emerald-50 rounded-full group-hover:bg-emerald-100 transition-colors flex-shrink-0"><i data-lucide="bar-chart-2" class="h-3 w-3 sm:h-3.5 sm:w-3.5 lg:h-4 lg:w-4 text-emerald-600"></i></div>
+                    </div>
+                    <div class="flex justify-between items-end gap-1 mt-1 lg:mt-2">
+                        <div class="min-w-0">
+                            <p class="text-[8px] sm:text-[9px] lg:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 truncate">Hari Ini</p>
+                            <p id="stat-today" class="text-xl sm:text-2xl lg:text-3xl font-black text-blue-900 tracking-tight leading-none">0</p>
+                        </div>
+                        <div class="text-right min-w-0">
+                            <p class="text-[8px] sm:text-[9px] lg:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 truncate" id="stat-total-label">Bulan Ini</p>
+                            <p id="stat-total" class="text-xl sm:text-2xl lg:text-3xl font-black text-emerald-700 tracking-tight leading-none">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIDGET 4: Daftar Masuk (Admin / Pelawat) -->
+                <div id="widget-admin" class="hidden h-full min-w-0">
+                    <button onclick="openCheckIdPopup('admin')" class="w-full h-full bg-[#007aff] rounded-xl lg:rounded-2xl p-2.5 sm:p-3.5 lg:p-5 flex items-center justify-between gap-1.5 text-left shadow-[0_4px_14px_rgba(0,122,255,0.3)] transition-transform duration-200 hover:scale-[1.02] animate-pulse-aqua relative overflow-hidden group" title="Daftar Rekod Baru Secara Manual">
                         <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        <div class="relative z-10 transition-all duration-500 transform group-hover:-translate-y-10 group-hover:opacity-0">
-                            <p class="text-xs font-bold text-blue-100 uppercase tracking-wider">Tindakan</p>
-                            <p class="text-2xl font-black text-white mt-1 tracking-tight">Daftar Masuk</p>
+                        <div class="relative z-10 min-w-0 transition-all duration-500 transform group-hover:-translate-y-10 group-hover:opacity-0">
+                            <p class="text-[9px] sm:text-[10px] lg:text-xs font-bold text-blue-100 uppercase tracking-wider truncate">Tindakan</p>
+                            <p class="text-xs sm:text-base lg:text-2xl font-black text-white mt-0.5 lg:mt-1 tracking-tight leading-tight">Daftar Masuk</p>
                         </div>
-                        <div class="bg-white/20 p-4 rounded-2xl backdrop-blur-sm relative z-10 transition-all duration-500 transform group-hover:translate-x-12 group-hover:opacity-0">
-                            <i data-lucide="plus-circle" class="h-8 w-8 text-white"></i>
+                        <div class="bg-white/20 p-2 sm:p-2.5 lg:p-3.5 rounded-xl lg:rounded-2xl backdrop-blur-sm relative z-10 flex-shrink-0 transition-all duration-500 transform group-hover:translate-x-12 group-hover:opacity-0">
+                            <i data-lucide="plus-circle" class="h-4 w-4 sm:h-5 sm:w-5 lg:h-7 lg:w-7 text-white"></i>
                         </div>
-                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center transition-all duration-500 transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                            <i data-lucide="pencil" class="h-7 w-7 text-yellow-300 mb-2 drop-shadow-md animate-bounce"></i>
-                            <p class="text-sm font-black text-white uppercase tracking-widest text-center px-4 drop-shadow-md leading-relaxed">Klik Untuk Daftar<br/>Kehadiran Anda</p>
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center transition-all duration-500 transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 px-2">
+                            <i data-lucide="pencil" class="h-4 w-4 lg:h-6 lg:w-6 text-yellow-300 mb-1 drop-shadow-md animate-bounce"></i>
+                            <p class="text-[9px] sm:text-[11px] lg:text-sm font-black text-white uppercase tracking-wider text-center drop-shadow-md leading-snug">Klik Untuk Daftar<br/>Kehadiran Anda</p>
                         </div>
                     </button>
                 </div>
 
-                <div id="widget-visitor" class="h-full">
-                    <button onclick="openCheckIdPopup('guest')" class="w-full h-full bg-[#007aff] rounded-2xl p-6 flex items-center justify-between text-left shadow-[0_4px_14px_rgba(0,122,255,0.3)] transition-transform duration-200 hover:scale-[1.02] animate-pulse-aqua relative overflow-hidden group" title="Klik Di Sini Untuk Mendaftar!">
+                <div id="widget-visitor" class="h-full min-w-0">
+                    <button onclick="openCheckIdPopup('guest')" class="w-full h-full bg-[#007aff] rounded-xl lg:rounded-2xl p-2.5 sm:p-3.5 lg:p-5 flex items-center justify-between gap-1.5 text-left shadow-[0_4px_14px_rgba(0,122,255,0.3)] transition-transform duration-200 hover:scale-[1.02] animate-pulse-aqua relative overflow-hidden group" title="Klik Di Sini Untuk Mendaftar!">
                         <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        <div class="relative z-10 transition-all duration-500 transform group-hover:-translate-y-10 group-hover:opacity-0">
-                            <p class="text-xs font-bold text-blue-100 uppercase tracking-wider">Borang</p>
-                            <p class="text-2xl font-black text-white mt-1 tracking-tight">Daftar Masuk</p>
+                        <div class="relative z-10 min-w-0 transition-all duration-500 transform group-hover:-translate-y-10 group-hover:opacity-0">
+                            <p class="text-[9px] sm:text-[10px] lg:text-xs font-bold text-blue-100 uppercase tracking-wider truncate">Borang</p>
+                            <p class="text-xs sm:text-base lg:text-2xl font-black text-white mt-0.5 lg:mt-1 tracking-tight leading-tight">Daftar Masuk</p>
                         </div>
-                        <div class="bg-white/20 p-4 rounded-2xl backdrop-blur-sm relative z-10 transition-all duration-500 transform group-hover:translate-x-12 group-hover:opacity-0">
-                            <i data-lucide="user-plus" class="h-8 w-8 text-white"></i>
+                        <div class="bg-white/20 p-2 sm:p-2.5 lg:p-3.5 rounded-xl lg:rounded-2xl backdrop-blur-sm relative z-10 flex-shrink-0 transition-all duration-500 transform group-hover:translate-x-12 group-hover:opacity-0">
+                            <i data-lucide="user-plus" class="h-4 w-4 sm:h-5 sm:w-5 lg:h-7 lg:w-7 text-white"></i>
                         </div>
-                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center transition-all duration-500 transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                            <i data-lucide="pencil" class="h-7 w-7 text-yellow-300 mb-2 drop-shadow-md animate-bounce"></i>
-                            <p class="text-sm font-black text-white uppercase tracking-widest text-center px-4 drop-shadow-md leading-relaxed">Klik Untuk Daftar<br/>Kehadiran Anda</p>
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center transition-all duration-500 transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 px-2">
+                            <i data-lucide="pencil" class="h-4 w-4 lg:h-6 lg:w-6 text-yellow-300 mb-1 drop-shadow-md animate-bounce"></i>
+                            <p class="text-[9px] sm:text-[11px] lg:text-sm font-black text-white uppercase tracking-wider text-center drop-shadow-md leading-snug">Klik Untuk Daftar<br/>Kehadiran Anda</p>
                         </div>
                     </button>
                 </div>
             </div>
 
-            <!-- Workspace -->
-            <div class="flex flex-col lg:flex-row gap-6 flex-1 min-h-[500px]">
+            <!-- Workspace (Kiri: Pengumuman Memanjang Selari | Kanan: Senarai Pelawat) -->
+            <div class="flex flex-col lg:flex-row gap-6 flex-1 min-h-[500px] items-stretch">
                 
-                <!-- Left Sidebar (Calendar) -->
-                <div class="mac-window w-full lg:w-[300px] flex flex-col bg-white/60">
-                    <div class="mac-titlebar justify-between">
-                        <span class="text-xs text-indigo-900 uppercase tracking-widest font-black">Kalendar</span>
-                    </div>
-                    <div class="p-5 flex-col flex gap-4">
-                        <div class="flex justify-between items-center bg-white p-2 rounded-xl border border-indigo-100 shadow-sm">
-                            <button onclick="changeMonth(-1)" class="mac-btn-secondary !p-2 !rounded-lg border-none shadow-none text-indigo-700" title="Bulan Terdahulu"><i data-lucide="chevron-left" class="h-4 w-4"></i></button>
-                            <h3 id="calendar-title" class="font-black text-indigo-900 text-sm"></h3>
-                            <button onclick="changeMonth(1)" class="mac-btn-secondary !p-2 !rounded-lg border-none shadow-none text-indigo-700" title="Bulan Seterusnya"><i data-lucide="chevron-right" class="h-4 w-4"></i></button>
-                        </div>
-                        
-                        <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
-                            <div class="grid grid-cols-7 gap-1 text-center mb-2">
-                                <div class="text-[10px] font-bold text-indigo-400">Is</div>
-                                <div class="text-[10px] font-bold text-indigo-400">Se</div>
-                                <div class="text-[10px] font-bold text-indigo-400">Ra</div>
-                                <div class="text-[10px] font-bold text-indigo-400">Kh</div>
-                                <div class="text-[10px] font-bold text-indigo-400">Ju</div>
-                                <div class="text-[10px] font-bold text-rose-500">Sa</div>
-                                <div class="text-[10px] font-bold text-rose-500">Ah</div>
-                            </div>
-                            
-                            <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-sm font-bold">
-                                <!-- Disuntik melalui JS -->
-                            </div>
-                        </div>
-
-                        <button onclick="selectToday()" class="mac-btn-secondary w-full mt-auto py-3 font-bold uppercase tracking-wider text-xs text-indigo-700 hover:text-indigo-900 hover:border-indigo-300 hover:bg-indigo-50 shadow-sm" title="Kembali ke kalendar hari ini">
-                            <i data-lucide="calendar" class="h-4 w-4"></i> Hari Ini
+                <!-- Left Sidebar: Widget Pengumuman Terkini (Memanjang Mengikut Tinggi Senarai Pelawat) -->
+                <div class="mac-window w-full lg:w-[320px] flex flex-col bg-white flex-shrink-0">
+                    <div class="mac-titlebar justify-between bg-blue-50/40">
+                        <span class="flex items-center gap-2 text-xs text-blue-900 uppercase tracking-widest font-black">
+                            <i data-lucide="megaphone" class="h-4 w-4 text-blue-600"></i> Pengumuman
+                        </span>
+                        <button onclick="openAnnouncementModal()" class="text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-full border border-blue-200 transition-colors flex items-center gap-1" title="Buka Papan Pengumuman Penuh">
+                            <span>Lihat Semua</span>
+                            <i data-lucide="external-link" class="h-3 w-3"></i>
                         </button>
+                    </div>
+                    <div id="widget-announce-feed" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/40">
+                        <div class="text-center p-6 text-gray-400 font-bold uppercase tracking-widest text-[11px]">Memuatkan pengumuman...</div>
                     </div>
                 </div>
 
@@ -666,7 +709,7 @@
                                 <tr>
                                     <th class="mac-table-header pl-6 w-[36%] text-indigo-900">Maklumat Pelawat</th>
                                     <th class="mac-table-header w-auto text-indigo-900">Tujuan</th>
-                                    <th id="th-action" class="mac-table-header text-center hidden pr-6 w-36 text-indigo-900">Opsyen</th>
+                                    <th id="th-action" class="mac-table-header text-center hidden px-3 w-20 text-indigo-900">Pinda</th>
                                 </tr>
                             </thead>
                             <tbody id="table-body" class="text-sm">
@@ -680,7 +723,7 @@
 
         <!-- Label Versi (Di bahagian bawah sekali) -->
         <footer class="mt-auto pt-4 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest no-print opacity-80 relative z-0">
-            Sistem Rekod Pelawat v5.30
+            Sistem Rekod Pelawat v5.38
         </footer>
     </div>
 
@@ -717,54 +760,58 @@
         
         <div class="mt-12 text-xs text-gray-500 text-center font-bold">
             <p>Janaan automatik pada: <span id="print-timestamp" class="text-gray-800"></span></p>
-            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.30</p>
+            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.38</p>
         </div>
     </div>
-
-    <!-- ============================================== -->
-    <!-- MODAL POPUPS (TAMBAH, EDIT, LAPORAN, TETAPAN)  -->
-    <!-- ============================================== -->
-
-    <!-- Modal Papan Pengumuman (Blogpost Style) - Timeline Card Theme -->
-    <div id="modal-announcement" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[60] fade-in backdrop-blur-sm">
+    <!-- Modal Papan Pengumuman (Blogpost Style) - Susun Atur Padat v5.38 -->
+    <div id="modal-announcement" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-3 sm:p-4 z-[60] fade-in backdrop-blur-sm">
         <div class="mac-window max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden bg-[#f4f5f7] modal-animate-pop shadow-2xl rounded-xl border border-blue-200">
-            <div class="mac-titlebar bg-white border-b border-gray-200">
-                <span class="text-gray-800 font-bold">Papan Pengumuman</span>
+            <div class="mac-titlebar bg-white border-b border-gray-200 !py-2.5">
+                <span class="text-gray-800 font-bold text-sm">Papan Pengumuman</span>
                 <div class="mac-traffic-lights">
                     <div class="mac-dot mac-close" onclick="hideModal('modal-announcement')" title="Tutup"></div>
                 </div>
             </div>
             
-            <div class="p-5 sm:p-8 flex flex-col flex-1 overflow-hidden bg-[#f4f5f7] relative">
+            <div class="p-3.5 sm:p-5 flex flex-col flex-1 overflow-hidden bg-[#f4f5f7] relative">
                 <!-- Header Pengumuman & Butang Tambah -->
-                <div class="flex justify-between items-center mb-6 border-b border-gray-200 pb-4">
-                    <h3 class="text-xl font-black text-blue-900 flex items-center gap-2"><i data-lucide="megaphone" class="h-6 w-6 text-blue-600"></i> Pengumuman Terkini</h3>
+                <div class="flex justify-between items-center mb-3 border-b border-gray-200 pb-2.5">
+                    <h3 class="text-base sm:text-lg font-black text-blue-900 flex items-center gap-2"><i data-lucide="megaphone" class="h-5 w-5 text-blue-600"></i> Pengumuman Terkini</h3>
                     <button id="btn-add-announcement" onclick="showAddAnnouncementForm()" class="hidden mac-btn-secondary text-xs !py-1.5 !px-3 shadow-sm border-gray-200 hover:bg-gray-50 text-gray-700">
-                        <i data-lucide="plus" class="h-3 w-3"></i> Tambah Pengumuman
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i> Tambah Pengumuman
                     </button>
                 </div>
 
-                <!-- Form Tambah Pengumuman (Admin Only) - Rich Text Editor -->
-                <div id="form-announcement-container" class="hidden bg-white p-6 rounded-2xl border border-blue-200 mb-6 shadow-sm">
-                    <form id="form-announcement" class="space-y-4">
+                <!-- Form Tambah Pengumuman (Admin Only) - Editor Padat & Seragam -->
+                <div id="form-announcement-container" class="hidden bg-white p-3.5 sm:p-4 rounded-xl border border-blue-200 mb-3.5 shadow-sm">
+                    <form id="form-announcement" class="space-y-2.5">
                         <input type="hidden" id="announce-id" value="" />
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="announce-title" required placeholder="Tajuk Pengumuman" class="mac-input flex-1 font-bold text-sm border-blue-300 rounded-none" />
-                            <select id="announce-title-size" class="mac-input sm:w-48 font-bold text-sm border-blue-300 rounded-none cursor-pointer text-gray-700" title="Tetapan Saiz Tajuk">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="announce-title" required placeholder="Tajuk Pengumuman" class="mac-input flex-1 !py-2 !px-3 font-bold text-sm border-blue-300" />
+                            <select id="announce-title-size" class="mac-input sm:w-44 !py-2 !px-2.5 font-bold text-xs border-blue-300 cursor-pointer text-gray-700" title="Tetapan Saiz Tajuk">
                                 <option value="text-base sm:text-lg">Saiz Tajuk: Kecil</option>
                                 <option value="text-lg sm:text-xl" selected>Saiz Tajuk: Sederhana</option>
                                 <option value="text-xl sm:text-2xl">Saiz Tajuk: Besar</option>
                             </select>
                         </div>
                         <div>
-                            <!-- Rich Text Toolbar -->
-                            <div class="flex flex-wrap items-center gap-1 mb-1 p-1 bg-blue-50 border border-blue-300 border-b-0 rounded-t-sm">
-                                <button type="button" onclick="document.execCommand('bold', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Tebal (Bold)"><i data-lucide="bold" class="w-3.5 h-3.5"></i></button>
-                                <button type="button" onclick="document.execCommand('italic', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Condong (Italic)"><i data-lucide="italic" class="w-3.5 h-3.5"></i></button>
-                                <button type="button" onclick="document.execCommand('underline', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Bawah (Underline)"><i data-lucide="underline" class="w-3.5 h-3.5"></i></button>
-                                <button type="button" onclick="document.execCommand('strikeThrough', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Silang (Strikethrough)"><i data-lucide="strikethrough" class="w-3.5 h-3.5"></i></button>
-                                <div class="w-px h-5 bg-blue-300 my-auto mx-1"></div>
-                                <button type="button" onclick="toggleInlineLinkBar()" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Pautan (Link)"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                            <!-- Rich Text Toolbar (Saiz Teks, Bold, Italic, Underline, Strikethrough, Link, Bersih Format) -->
+                            <div class="flex flex-wrap items-center gap-1 p-1.5 bg-blue-50 border border-blue-300 border-b-0 rounded-t-lg">
+                                <select id="announce-font-size" onchange="applyEditorFontSize(this)" class="bg-white border border-blue-200 rounded px-2 py-1 text-xs font-bold text-blue-900 cursor-pointer outline-none focus:border-blue-500 mr-1" title="Pilih Saiz Teks Kandungan">
+                                    <option value="">Saiz Teks</option>
+                                    <option value="2">Kecil</option>
+                                    <option value="3">Normal</option>
+                                    <option value="4">Sederhana</option>
+                                    <option value="5">Besar</option>
+                                </select>
+                                <div class="w-px h-4 bg-blue-200 mx-0.5"></div>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="document.execCommand('bold', false, null)" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors" title="Tebal (Bold)"><i data-lucide="bold" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="document.execCommand('italic', false, null)" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors" title="Condong (Italic)"><i data-lucide="italic" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="document.execCommand('underline', false, null)" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Bawah (Underline)"><i data-lucide="underline" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="document.execCommand('strikeThrough', false, null)" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Silang (Strikethrough)"><i data-lucide="strikethrough" class="w-3.5 h-3.5"></i></button>
+                                <div class="w-px h-4 bg-blue-200 mx-0.5"></div>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="toggleInlineLinkBar()" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors" title="Pautan (Link)"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onmousedown="event.preventDefault()" onclick="document.execCommand('removeFormat', false, null)" class="p-1.5 rounded hover:bg-blue-200 text-blue-800 transition-colors ml-auto" title="Bersih Format Teks"><i data-lucide="eraser" class="w-3.5 h-3.5"></i></button>
                             </div>
                             <!-- Bar Pautan Sebaris (Ganti prompt() pelayar) -->
                             <div id="announce-link-bar" class="hidden flex items-center gap-2 p-2 bg-blue-50/70 border border-blue-300 border-b-0">
@@ -773,17 +820,17 @@
                                 <button type="button" onclick="toggleInlineLinkBar(false)" class="mac-btn-secondary !py-1 !px-2 text-xs">Batal</button>
                             </div>
                             <!-- Editable Content Area -->
-                            <div id="announce-content" contenteditable="true" class="mac-input w-full min-h-[100px] max-h-[250px] overflow-y-auto font-medium text-sm border-blue-300 rounded-none bg-white outline-none p-4 focus:ring-2 ring-blue-200 rich-text" placeholder="Sila taipkan kandungan pengumuman di sini..."></div>
+                            <div id="announce-content" contenteditable="true" class="mac-input w-full min-h-[110px] max-h-[220px] overflow-y-auto font-normal text-sm leading-relaxed border-blue-300 !rounded-t-none bg-white outline-none p-3 focus:ring-2 ring-blue-200 rich-text" placeholder="Sila taipkan kandungan pengumuman di sini..."></div>
                         </div>
-                        <div class="flex justify-end gap-3 pt-2">
-                            <button type="button" onclick="hideAddAnnouncementForm()" class="mac-btn-secondary text-xs !py-2 !px-4 font-bold shadow-sm rounded-none border-blue-300 text-blue-900">Batal</button>
-                            <button type="submit" id="btn-save-announce" class="mac-btn-primary text-xs !py-2 !px-4 font-bold shadow-sm bg-blue-600 hover:bg-blue-700 rounded-none">Simpan Hebahan</button>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" onclick="hideAddAnnouncementForm()" class="mac-btn-secondary text-xs !py-1.5 !px-3.5 font-bold shadow-sm border-blue-200 text-blue-900">Batal</button>
+                            <button type="submit" id="btn-save-announce" class="mac-btn-primary text-xs !py-1.5 !px-4 font-bold shadow-sm bg-blue-600 hover:bg-blue-700">Simpan Hebahan</button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Senarai Pengumuman (Card Timeline Format) -->
-                <div class="flex-1 overflow-y-auto pr-2 space-y-5 pb-4" id="announcement-list">
+                <!-- Senarai Pengumuman (Card Timeline Format - Padat) -->
+                <div class="flex-1 overflow-y-auto pr-1 space-y-3 pb-2" id="announcement-list">
                     <!-- Javascript injects cards here -->
                 </div>
             </div>
@@ -1058,7 +1105,7 @@
             <div class="p-5 sm:p-6 bg-white relative">
                 <h4 class="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2 text-xs uppercase tracking-widest">
                     <i data-lucide="settings" class="h-4 w-4 text-blue-500"></i> Tetapan
-                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.30</span>
+                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.38</span>
                 </h4>
                 <form id="form-settings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
                     <div class="space-y-1.5">
@@ -1735,6 +1782,45 @@
         </div>
     </div>
 
+    <!-- Modal Popup Mini Kalendar (v5.32) -->
+    <div id="modal-calendar-popup" onclick="if(event.target === this) hideModal('modal-calendar-popup')" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[70] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-xs w-full overflow-hidden bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar">
+                <span class="text-indigo-900 flex items-center gap-1.5 text-xs uppercase tracking-widest font-black"><i data-lucide="calendar-days" class="h-4 w-4 text-indigo-600"></i> Pilih Tarikh</span>
+                <div class="mac-traffic-lights">
+                    <div class="mac-dot mac-close" onclick="hideModal('modal-calendar-popup')" title="Tutup"></div>
+                </div>
+            </div>
+            <div class="p-4 flex flex-col gap-3.5 bg-white/95">
+                <div class="flex justify-between items-center bg-slate-50 p-1.5 rounded-xl border border-indigo-100 shadow-sm">
+                    <button onclick="changeMonth(-1)" class="mac-btn-secondary !p-1.5 !rounded-lg border-none shadow-none text-indigo-700" title="Bulan Terdahulu"><i data-lucide="chevron-left" class="h-4 w-4"></i></button>
+                    <h3 id="calendar-title" class="font-black text-indigo-900 text-sm"></h3>
+                    <button onclick="changeMonth(1)" class="mac-btn-secondary !p-1.5 !rounded-lg border-none shadow-none text-indigo-700" title="Bulan Seterusnya"><i data-lucide="chevron-right" class="h-4 w-4"></i></button>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+                    <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                        <div class="text-[10px] font-bold text-indigo-400">Is</div>
+                        <div class="text-[10px] font-bold text-indigo-400">Se</div>
+                        <div class="text-[10px] font-bold text-indigo-400">Ra</div>
+                        <div class="text-[10px] font-bold text-indigo-400">Kh</div>
+                        <div class="text-[10px] font-bold text-indigo-400">Ju</div>
+                        <div class="text-[10px] font-bold text-rose-500">Sa</div>
+                        <div class="text-[10px] font-bold text-rose-500">Ah</div>
+                    </div>
+
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-sm font-bold">
+                        <!-- Disuntik melalui JS -->
+                    </div>
+                </div>
+
+                <button onclick="selectToday()" class="mac-btn-secondary w-full py-2.5 font-bold uppercase tracking-wider text-xs text-indigo-700 hover:text-indigo-900 hover:border-indigo-300 hover:bg-indigo-50 shadow-sm" title="Kembali ke kalendar hari ini">
+                    <i data-lucide="calendar" class="h-4 w-4"></i> Hari Ini
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ============================================== -->
     <!-- JAVASCRIPT LOGIC & FIREBASE                    -->
     <!-- ============================================== -->
@@ -1913,10 +1999,10 @@
             if (bw > 0 || color > 0) {
                 let html = '';
                 if (bw > 0) {
-                    html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="file-text" class="h-3 w-3"></i> Hitam Putih: ${bw} hal.</span>`;
+                    html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="file-text" class="h-3 w-3"></i> Hitam Putih: ${bw} muka surat</span>`;
                 }
                 if (color > 0) {
-                    html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="palette" class="h-3 w-3"></i> Warna: ${color} hal.</span>`;
+                    html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="palette" class="h-3 w-3"></i> Warna: ${color} muka surat</span>`;
                 }
                 badgesEl.innerHTML = html;
                 summaryEl.classList.remove('hidden');
@@ -2131,16 +2217,16 @@
             if (bwPages > 0 || colorPages > 0) {
                 if (isPrintView) {
                     const printParts = [];
-                    if (bwPages > 0) printParts.push(`Hitam Putih: ${bwPages} hlmn`);
-                    if (colorPages > 0) printParts.push(`Warna: ${colorPages} hlmn`);
+                    if (bwPages > 0) printParts.push(`Hitam Putih: ${bwPages} muka surat`);
+                    if (colorPages > 0) printParts.push(`Warna: ${colorPages} muka surat`);
                     html += `<div class="text-xs font-bold text-gray-800 mt-1">Cetakan: ${printParts.join(' | ')}</div>`;
                 } else {
                     html += `<div class="flex flex-wrap gap-1.5 mt-1">`;
                     if (bwPages > 0) {
-                        html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Hitam Putih (${bwPages} hlmn)</span>`;
+                        html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Hitam Putih (${bwPages} muka surat)</span>`;
                     }
                     if (colorPages > 0) {
-                        html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Warna (${colorPages} hlmn)</span>`;
+                        html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Warna (${colorPages} muka surat)</span>`;
                     }
                     html += `</div>`;
                 }
@@ -2329,7 +2415,10 @@
 
             if (todayRecord) {
                 hideModal('modal-check-id');
-                window.showInfoPopup("Anda telah mendaftar kehadiran pada hari ini. Sila gunakan butang 'Pinda Aktiviti' di senarai pelawat sekiranya ingin mengemas kini tujuan lawatan anda.", () => {
+                const alreadyRegisteredMsg = todayRecord.visitorRole === 'Urusetia Pusat Sumber'
+                    ? "Anda telah mendaftar kehadiran pada hari ini. Untuk sebarang pindaan rekod Urusetia, sila log masuk sebagai Admin."
+                    : "Anda telah mendaftar kehadiran pada hari ini. Sila gunakan butang 'Pinda Aktiviti' di senarai pelawat sekiranya ingin mengemas kini tujuan lawatan anda.";
+                window.showInfoPopup(alreadyRegisteredMsg, () => {
                     if (window.targetRegistrationType === 'guest') switchView('dashboard');
                 });
                 return;
@@ -2505,6 +2594,12 @@
 
         // --- Pengesahan ID & Pinda Aktiviti Pelawat (Hari Ini Sahaja) ---
         window.openVerifyVisitorIdModal = function(recordId) {
+            const visitor = state.visitors.find(v => v.id === recordId);
+            if (visitor && visitor.visitorRole === 'Urusetia Pusat Sumber' && state.role !== 'admin') {
+                window.showInfoPopup("Pindaan rekod Urusetia memerlukan akses Admin. Sila log masuk sebagai Admin.", null);
+                return;
+            }
+
             const recInput = document.getElementById('verify-visitor-record-id');
             const idInput = document.getElementById('verify-visitor-id-input');
             const errBox = document.getElementById('verify-visitor-error');
@@ -2728,6 +2823,15 @@
             window.toggleInlineLinkBar(false);
         };
 
+        window.applyEditorFontSize = function(selectEl) {
+            const sizeVal = selectEl?.value;
+            const editor = document.getElementById('announce-content');
+            if (!sizeVal || !editor) return;
+            editor.focus();
+            document.execCommand('fontSize', false, sizeVal);
+            selectEl.value = '';
+        };
+
         window.saveAnnouncement = async function(e) {
             e.preventDefault();
             const id = document.getElementById('announce-id').value;
@@ -2821,15 +2925,15 @@
                 }
 
                 listEl.innerHTML += `
-                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8 hover:shadow-md transition-shadow relative group">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3">
-                            <span class="bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-md border border-blue-100">Hebahan Pusat Sumber</span>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 sm:p-5 hover:shadow-md transition-shadow relative group">
+                        <div class="flex flex-wrap justify-between items-center mb-2.5 gap-2">
+                            <span class="bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md border border-blue-100">Hebahan Pusat Sumber</span>
                             <div class="flex items-center">
                                 <span class="text-xs font-bold text-gray-500 flex items-center gap-1.5"><i data-lucide="calendar" class="h-3.5 w-3.5"></i> ${dateStr}</span>
                                 ${adminActions}
                             </div>
                         </div>
-                        <h4 class="${titleSizeClass} font-black text-gray-900 leading-tight mb-4">${a.title}</h4>
+                        <h4 class="${titleSizeClass} font-black text-gray-900 leading-snug mb-2">${a.title}</h4>
                         <div class="text-sm text-gray-700 leading-relaxed rich-text break-words whitespace-pre-wrap">${a.content}</div>
                     </div>
                 `;
@@ -2838,19 +2942,49 @@
         };
 
         window.updateAnnouncementWidget = function() {
-            const titleEl = document.getElementById('widget-announce-title');
-            const dateEl = document.getElementById('widget-announce-date');
+            const feedEl = document.getElementById('widget-announce-feed');
+            if (!feedEl) return;
 
-            if (!titleEl || !dateEl) return;
-
-            if (state.announcements.length > 0) {
-                titleEl.innerText = state.announcements[0].title;
-                const d = new Date(state.announcements[0].timestamp);
-                dateEl.innerText = `${d.getDate()} ${getMonthShort(d.getMonth())} ${d.getFullYear()}`;
-            } else {
-                titleEl.innerText = "Tiada Pengumuman Baru";
-                dateEl.innerText = "-";
+            if (state.announcements.length === 0) {
+                feedEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
+                        <div class="p-3 bg-slate-100 rounded-full mb-2">
+                            <i data-lucide="megaphone" class="h-5 w-5 text-slate-400"></i>
+                        </div>
+                        <p class="font-bold uppercase tracking-widest text-[11px]">Tiada Pengumuman Baru</p>
+                    </div>
+                `;
+                safeCreateIcons();
+                return;
             }
+
+            const stripHtml = (html) => {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html || '';
+                return (tmp.textContent || tmp.innerText || '').trim();
+            };
+
+            feedEl.innerHTML = state.announcements.map((a, idx) => {
+                const d = new Date(a.timestamp);
+                const dateStr = `${d.getDate()} ${getMonthShort(d.getMonth())} ${d.getFullYear()}`;
+                const previewText = stripHtml(a.content);
+                const isLatest = idx === 0;
+                // Pada paparan kecil/sempit (< lg), hanya paparkan 1 post terkini sahaja
+                const visibilityClass = idx > 0 ? 'hidden lg:block' : '';
+
+                return `
+                    <div onclick="openAnnouncementModal()" class="${visibilityClass} bg-white rounded-xl border ${isLatest ? 'border-blue-200 ring-1 ring-blue-100' : 'border-slate-200'} p-4 shadow-sm hover:shadow-md hover:border-blue-300 transition-all cursor-pointer group">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${isLatest ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600 border border-blue-100'}">${isLatest ? 'Terkini' : 'Hebahan'}</span>
+                            <span class="text-[10px] font-bold text-slate-400 flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3"></i> ${dateStr}</span>
+                        </div>
+                        <h4 class="text-sm font-black text-slate-900 group-hover:text-blue-700 transition-colors leading-snug mb-1.5 line-clamp-2">${a.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${previewText || '-'}</p>
+                    </div>
+                `;
+            }).join('');
+
+            safeCreateIcons();
         };
 
         // --- Navigation ---
@@ -3803,8 +3937,9 @@
 
             let filteredData = state.visitors.filter(v => v.date === state.selectedDate);
 
-            // Lajur Opsyen dipaparkan untuk Admin (semua tarikh) dan Pelawat (tarikh hari ini sahaja)
-            const showActionCol = state.role === 'admin' || state.selectedDate === todayStr;
+            // Lajur Opsyen dipaparkan untuk Admin (semua tarikh) atau Pelawat Biasa pada hari ini sahaja
+            const hasEditableVisitorToday = state.selectedDate === todayStr && filteredData.some(v => v.visitorRole !== 'Urusetia Pusat Sumber');
+            const showActionCol = state.role === 'admin' || hasEditableVisitorToday;
             const thNameId = document.getElementById('th-name-id');
             if (thNameId) {
                 thNameId.innerText = state.role === 'admin' ? 'Nama & ID' : 'Nama Pelawat';
@@ -3842,48 +3977,96 @@
                 let actionTd = '';
                 if (state.role === 'admin') {
                     actionTd = `
-                        <td class="p-4 pr-6 align-middle text-center whitespace-nowrap">
-                            <button onclick="openEditModal('${v.id}')" class="mac-btn-secondary !text-[#007aff] !border-blue-200 hover:!bg-blue-50 !px-3 !py-1.5 text-xs whitespace-nowrap" title="Pinda data rekod pelawat ini"><i data-lucide="edit-3" class="h-3.5 w-3.5"></i><span>Pinda</span></button>
+                        <td class="p-3 align-middle text-center whitespace-nowrap">
+                            <button onclick="openEditModal('${v.id}')" class="mac-btn-secondary !text-[#007aff] hover:!bg-blue-50 hover:!border-blue-300 !p-2.5 shadow-sm" title="Pinda data rekod pelawat ini">
+                                <i data-lucide="edit" class="h-5 w-5"></i>
+                            </button>
                         </td>
                     `;
                 } else if (showActionCol) {
-                    actionTd = `
-                        <td class="p-4 pr-6 align-middle text-center whitespace-nowrap">
-                            <button onclick="openVerifyVisitorIdModal('${v.id}')" class="mac-btn-secondary !text-indigo-700 !border-indigo-200 hover:!bg-indigo-50 hover:!border-indigo-300 !px-3 !py-1.5 text-xs whitespace-nowrap" title="Pinda tujuan lawatan / aktiviti anda"><i data-lucide="file-pen-line" class="h-3.5 w-3.5 text-indigo-600"></i><span>Pinda Aktiviti</span></button>
-                        </td>
-                    `;
+                    if (v.visitorRole === 'Urusetia Pusat Sumber') {
+                        actionTd = `<td class="p-3 align-middle text-center"></td>`;
+                    } else {
+                        actionTd = `
+                            <td class="p-3 align-middle text-center whitespace-nowrap">
+                                <button onclick="openVerifyVisitorIdModal('${v.id}')" class="mac-btn-secondary !text-indigo-700 hover:!bg-indigo-50 hover:!border-indigo-300 !p-2.5 shadow-sm" title="Pinda tujuan lawatan / aktiviti hari ini">
+                                    <i data-lucide="file-pen-line" class="h-5 w-5 text-indigo-600"></i>
+                                </button>
+                            </td>
+                        `;
+                    }
                 }
 
                 const agensi = v.agency ? ` - ${v.agency}` : '';
                 const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber'
-                    ? `<span class="inline-flex items-center bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px] border border-slate-200 font-bold">Urusetia</span>`
+                    ? `<span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px] border border-slate-200 font-bold">Urusetia</span>`
                     : '';
-                const adminIdBadge = state.role === 'admin'
-                    ? `<span class="inline-flex items-center bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded text-[10px] border border-indigo-200 font-bold uppercase tracking-wider">ID: ${v.empNo || '-'}</span>`
+                const idBadge = state.role === 'admin'
+                    ? `<span class="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-[10px] border border-blue-100 font-bold tracking-wider uppercase">ID: ${v.empNo || '-'}</span>`
                     : '';
-                const positionHtml = v.position
-                    ? `<p class="text-xs text-slate-700 font-semibold leading-snug">${v.position}</p>`
+                const posLine = v.position
+                    ? `<p class="text-xs text-slate-700 font-semibold mt-1">${v.position}</p>`
                     : '';
-                const tagKategori = `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide leading-snug">${v.department || '-'}${agensi}</p>`;
+                const deptLine = `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-0.5">${v.department || '-'}${agensi}</p>`;
 
                 tr.innerHTML = `
                     <td class="p-4 pl-6 align-top">
-                        <div class="flex flex-col gap-1">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="font-black text-[14px] sm:text-[15px] text-slate-900 leading-tight">${window.toTitleCase(v.name)}</span>
-                                ${roleBadge}
-                                ${adminIdBadge}
-                            </div>
-                            ${positionHtml}
-                            ${tagKategori}
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-black text-[14px] sm:text-[15px] text-slate-900 leading-snug">${window.toTitleCase(v.name)}</span>
+                            ${roleBadge}
+                            ${idBadge}
                         </div>
+                        ${posLine}
+                        ${deptLine}
                     </td>
-                    <td class="p-4 text-[11px] sm:text-xs text-slate-700 font-medium align-top break-words">${formatPurposeHtml(v, false)}</td>
+                    <td class="p-4 text-xs text-slate-700 font-medium align-top break-words">${formatPurposeHtml(v, false)}</td>
                     ${actionTd}
                 `;
                 tbody.appendChild(tr);
             });
             safeCreateIcons();
+        };
+
+        window.openCalendarPopup = function() {
+            window.renderCalendar();
+            showModal('modal-calendar-popup');
+            safeCreateIcons();
+        };
+
+        window.updateMiniCalendarWidget = function() {
+            const dayEl = document.getElementById('mini-cal-day');
+            const monthYearEl = document.getElementById('mini-cal-month-year');
+            const weekdayEl = document.getElementById('mini-cal-weekday');
+            const statusEl = document.getElementById('mini-cal-status');
+            const todayBtnEl = document.getElementById('mini-cal-today-btn');
+            const hintEl = document.getElementById('mini-cal-hint');
+
+            const parts = (state.selectedDate || todayStr).split('-');
+            if (parts.length !== 3) return;
+            const y = parseInt(parts[0], 10);
+            const m = parseInt(parts[1], 10) - 1;
+            const d = parseInt(parts[2], 10);
+            const monthNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+
+            if (dayEl) dayEl.innerText = d;
+            if (monthYearEl) monthYearEl.innerText = `${monthNames[m]} ${y}`;
+            if (weekdayEl) weekdayEl.innerText = getDayNameMalay(state.selectedDate);
+
+            const isTodaySelected = state.selectedDate === todayStr;
+            if (statusEl) {
+                statusEl.innerText = isTodaySelected ? 'Hari Ini' : 'Tarikh Dipilih';
+                statusEl.className = isTodaySelected
+                    ? 'text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100'
+                    : 'text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200';
+            }
+            if (todayBtnEl) {
+                if (isTodaySelected) todayBtnEl.classList.add('hidden');
+                else todayBtnEl.classList.remove('hidden');
+            }
+            if (hintEl) {
+                if (isTodaySelected) hintEl.classList.remove('hidden');
+                else hintEl.classList.add('hidden');
+            }
         };
 
         window.changeMonth = function(offset) {
@@ -3897,6 +4080,7 @@
             window.renderCalendar();
             window.renderTable();
             window.renderStats();
+            hideModal('modal-calendar-popup');
         };
 
         window.selectToday = function(preventScroll = false) {
@@ -3905,6 +4089,7 @@
             window.renderCalendar();
             window.renderTable();
             window.renderStats();
+            hideModal('modal-calendar-popup');
 
             if (preventScroll !== true) {
                 const tableTitle = document.getElementById('table-title');
@@ -3913,6 +4098,7 @@
         };
 
         window.renderCalendar = function() {
+            window.updateMiniCalendarWidget();
             const monthNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
             const year = state.calendarDate.getFullYear();
             const month = state.calendarDate.getMonth();
@@ -4144,6 +4330,122 @@
             switchView('dashboard');
         };
 
+        // --- Widget Cuaca Masa Nyata (Cheras / Kuala Lumpur) ---
+        function getWeatherVisual(code, isDay = 1) {
+            const c = Number(code);
+            const sunSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="9.5" fill="#FBBF24" stroke="#F59E0B" stroke-width="2"/>
+                <g stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="24" y1="6" x2="24" y2="10"/>
+                    <line x1="24" y1="38" x2="24" y2="42"/>
+                    <line x1="6" y1="24" x2="10" y2="24"/>
+                    <line x1="38" y1="24" x2="42" y2="24"/>
+                    <line x1="11.3" y1="11.3" x2="14.1" y2="14.1"/>
+                    <line x1="33.9" y1="33.9" x2="36.7" y2="36.7"/>
+                    <line x1="36.7" y1="11.3" x2="33.9" y2="14.1"/>
+                    <line x1="14.1" y1="33.9" x2="11.3" y2="36.7"/>
+                </g>
+            </svg>`;
+
+            const moonSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M31.5 29.8A12 12 0 0 1 18.2 16.5a12 12 0 1 0 13.3 13.3Z" fill="#818CF8" stroke="#6366F1" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="34" cy="14" r="1.8" fill="#FBBF24"/>
+                <circle cx="38" cy="20" r="1.2" fill="#FCD34D"/>
+            </svg>`;
+
+            const partlyCloudyDaySvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="19" cy="18" r="7.5" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.8"/>
+                <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+                    <line x1="19" y1="6" x2="19" y2="8.5"/>
+                    <line x1="7" y1="18" x2="9.5" y2="18"/>
+                    <line x1="10.5" y1="9.5" x2="12.3" y2="11.3"/>
+                    <line x1="27.5" y1="9.5" x2="25.7" y2="11.3"/>
+                </g>
+                <path d="M16 35h18.5a6.5 6.5 0 0 0 .8-12.95A9 9 0 0 0 18 20.5a6 6 0 0 0-2 14.5Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+
+            const partlyCloudyNightSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23 19a7.5 7.5 0 0 1-7-9.5 7.5 7.5 0 1 0 9.5 9.5Z" fill="#818CF8" stroke="#6366F1" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M16 35h18.5a6.5 6.5 0 0 0 .8-12.95A9 9 0 0 0 18 20.5a6 6 0 0 0-2 14.5Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+
+            const cloudySvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 34h21a7 7 0 0 0 1-13.93A10 10 0 0 0 16.5 18a6.5 6.5 0 0 0-2.5 16Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+
+            const fogSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 27h20a6 6 0 0 0 .8-11.95A8.5 8.5 0 0 0 18 14a5.5 5.5 0 0 0-4 13Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+                <g stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="12" y1="32" x2="36" y2="32"/>
+                    <line x1="16" y1="37" x2="32" y2="37"/>
+                </g>
+            </svg>`;
+
+            const rainSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 29h20.5a6.5 6.5 0 0 0 .8-12.95A9 9 0 0 0 18 14.5a6 6 0 0 0-4 14.5Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round"/>
+                <g stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="33" x2="16" y2="38"/>
+                    <line x1="25" y1="33" x2="23" y2="39"/>
+                    <line x1="32" y1="33" x2="30" y2="38"/>
+                </g>
+            </svg>`;
+
+            const stormSvg = `<svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 28h20.5a6.5 6.5 0 0 0 .8-12.95A9 9 0 0 0 18 13.5a6 6 0 0 0-4 14.5Z" fill="#CBD5E1" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M25.5 27L21 34h4.5l-1.5 6.5L30.5 32H26l1.5-5Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>`;
+
+            if (c === 0) return { desc: isDay ? 'Cerah' : 'Malam Cerah', svg: isDay ? sunSvg : moonSvg };
+            if (c === 1 || c === 2) return { desc: 'Separa Berawan', svg: isDay ? partlyCloudyDaySvg : partlyCloudyNightSvg };
+            if (c === 3) return { desc: 'Mendung', svg: cloudySvg };
+            if (c === 45 || c === 48) return { desc: 'Berkabus', svg: fogSvg };
+            if ((c >= 51 && c <= 57)) return { desc: 'Hujan Renyai', svg: rainSvg };
+            if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { desc: 'Hujan', svg: rainSvg };
+            if (c >= 95 && c <= 99) return { desc: 'Ribut Petir', svg: stormSvg };
+            return { desc: 'Berawan', svg: partlyCloudyDaySvg };
+        }
+
+        window.fetchCherasWeather = async function(isManual = false) {
+            const refreshIcon = document.getElementById('weather-refresh-icon');
+            const tempEl = document.getElementById('weather-temp');
+            const descEl = document.getElementById('weather-desc');
+            const iconWrap = document.getElementById('weather-icon-wrap');
+            const humidityEl = document.getElementById('weather-humidity');
+            const windEl = document.getElementById('weather-wind');
+            const updatedEl = document.getElementById('weather-updated');
+
+            if (refreshIcon && isManual) refreshIcon.classList.add('animate-spin');
+
+            try {
+                // Koordinat Cheras, Kuala Lumpur (3.1073° N, 101.7259° E)
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=3.1073&longitude=101.7259&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m&timezone=Asia%2FKuala_Lumpur';
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const cur = data && data.current ? data.current : null;
+
+                if (cur) {
+                    const visual = getWeatherVisual(cur.weather_code, cur.is_day);
+                    if (tempEl) tempEl.innerText = `${Math.round(cur.temperature_2m)}°`;
+                    if (descEl) descEl.innerText = visual.desc;
+                    if (iconWrap) iconWrap.innerHTML = visual.svg;
+                    if (humidityEl) humidityEl.innerText = `${Math.round(cur.relative_humidity_2m)}%`;
+                    if (windEl) windEl.innerText = `${Math.round(cur.wind_speed_10m)} km/j`;
+                    if (updatedEl) {
+                        const now = new Date();
+                        updatedEl.innerText = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal memuatkan data cuaca:', err);
+                const fallback = getWeatherVisual(2, 1);
+                if (iconWrap && !iconWrap.innerHTML.trim()) iconWrap.innerHTML = fallback.svg;
+                if (descEl && descEl.innerText === 'Memuatkan cuaca...') descEl.innerText = 'Cuaca Luar Talian';
+            } finally {
+                if (refreshIcon) setTimeout(() => refreshIcon.classList.remove('animate-spin'), 400);
+            }
+        };
+
         // --- Inisialisasi Aplikasi (Selamat walaupun DOMContentLoaded telah berlalu) ---
         function initApp() {
             try {
@@ -4191,6 +4493,16 @@
                     });
                 }
 
+                // Pastikan teks yang ditampal (paste) ke dalam editor pengumuman menggunakan font seragam
+                const announceEditor = document.getElementById('announce-content');
+                if (announceEditor) {
+                    announceEditor.addEventListener('paste', (e) => {
+                        e.preventDefault();
+                        const plainText = (e.clipboardData || window.clipboardData).getData('text/plain');
+                        document.execCommand('insertText', false, plainText);
+                    });
+                }
+
                 const bindForm = (id, fn) => {
                     const el = document.getElementById(id);
                     if (el) el.onsubmit = fn;
@@ -4210,6 +4522,8 @@
                 if (aF) aF.onsubmit = (e) => window.processRegistration(e, 'form-admin-register', false);
 
                 safeCreateIcons();
+                window.fetchCherasWeather(false);
+                setInterval(() => window.fetchCherasWeather(false), 30 * 60 * 1000);
 
                 // Sambungan Auth & Firestore
                 if (auth) {
