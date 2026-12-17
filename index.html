@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamu Pusat Sumber - Rekod Pelawat</title>
+    <title>Tamu Pusat Sumber - Rekod Pelawat v5.30</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -301,7 +301,7 @@
         body[data-theme="win11"] .rounded-2xl { border-radius: 10px !important; }
     </style>
 </head>
-<body data-theme="mac" class="font-sans text-gray-800 bg-[#f4f4ec]">
+<body data-theme="win11" class="font-sans text-gray-800 bg-[#f4f4ec]">
 
     <!-- ============================================== -->
     <!-- KOMPONEN UI GLOBAL (PENGESAHAN & RALAT) -->
@@ -351,8 +351,8 @@
     <!-- ============================================== -->
     <!-- PAPARAN 1: BORANG PENDAFTARAN PELAWAT BARU     -->
     <!-- ============================================== -->
-    <div id="view-guest-form" class="hidden min-h-screen py-8 sm:py-12 px-4 fade-in">
-        <div class="max-w-2xl mx-auto mac-window shadow-2xl border-none modal-animate-pop">
+    <div id="view-guest-form" class="hidden min-h-screen flex flex-col py-8 sm:py-12 px-4 fade-in">
+        <div class="max-w-2xl mx-auto mac-window shadow-2xl border-none modal-animate-pop w-full">
             <div class="mac-titlebar">
                 <span>Borang Pendaftaran Pelawat Baru</span>
                 <div class="mac-traffic-lights">
@@ -425,9 +425,54 @@
                         </div>
                     </div>
                     
-                    <div class="space-y-2 pt-2">
-                        <label class="text-xs font-bold text-gray-700 ml-1">Komen / Tujuan Lawatan <span class="text-red-500">*</span></label>
-                        <textarea name="comment" required rows="3" class="mac-input w-full mac-textarea resize-none font-bold" placeholder="Sila nyatakan tujuan lawatan anda..."></textarea>
+                    <!-- Kotak Tujuan Lawatan Berstruktur (Pelawat Baru) -->
+                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
+                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
+                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
+                        </label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                            </label>
+                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                <input type="checkbox" id="guest-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('guest', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                            </label>
+                        </div>
+
+                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Baru) -->
+                        <input type="hidden" id="guest-printBwPages" name="printBwPages" value="0" />
+                        <input type="hidden" id="guest-printColorPages" name="printColorPages" value="0" />
+                        <div id="guest-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
+                            <div id="guest-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                            <button type="button" onclick="openPrintDetailsModal('guest')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                            </button>
+                        </div>
+
+                        <!-- Lain-lain Tujuan -->
+                        <div class="space-y-1.5 pt-1">
+                            <label class="text-xs font-bold text-gray-700 ml-1 block">
+                                Lain-lain Tujuan / Keterangan Tambahan
+                                <span id="guest-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                            </label>
+                            <textarea id="guest-comment" name="comment" required rows="3" class="mac-input w-full mac-textarea resize-none font-bold" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
+                        </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row justify-end gap-3 pt-6 mt-4 border-t border-gray-200">
@@ -441,15 +486,16 @@
                 </form>
             </div>
         </div>
-        <div class="text-center mt-10 text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest opacity-80">
-            Sistem Rekod Pelawat v5.19
+        <div class="mt-auto pt-10 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest opacity-80">
+            Sistem Rekod Pelawat v5.30
         </div>
     </div>
 
     <!-- ============================================== -->
     <!-- PAPARAN 2: DASHBOARD (ADMIN & PELAWAT)         -->
     <!-- ============================================== -->
-    <div id="view-dashboard" class="hidden min-h-screen flex flex-col fade-in pb-10">
+    <!-- PENTING: Tiada kelas 'hidden' di sini supaya Dashboard sentiasa terpapar serta-merta -->
+    <div id="view-dashboard" class="min-h-screen flex flex-col fade-in">
         <!-- Top Menu Bar -->
         <header class="bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)] px-6 py-3 flex justify-between items-start no-print fixed top-0 w-full z-50">
             <div class="flex items-center gap-4 mt-1 relative z-10">
@@ -480,7 +526,7 @@
                         <i data-lucide="users" class="h-3.5 w-3.5"></i> <span class="hidden sm:inline">Ahli</span>
                     </button>
 
-                    <button id="btn-quick-admin" onclick="showModal('modal-admin-login')" class="hidden items-center gap-1.5 text-gray-600 hover:text-blue-600 transition-colors text-xs font-bold bg-gray-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg border border-gray-200 shadow-sm" title="Akses Ke Mod Pentadbir">
+                    <button id="btn-quick-admin" onclick="showModal('modal-admin-login')" class="flex items-center gap-1.5 text-gray-600 hover:text-blue-600 transition-colors text-xs font-bold bg-gray-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg border border-gray-200 shadow-sm" title="Akses Ke Mod Pentadbir">
                         <i data-lucide="lock" class="h-3.5 w-3.5"></i> <span class="hidden sm:inline">Admin</span>
                     </button>
 
@@ -552,7 +598,7 @@
                     </button>
                 </div>
 
-                <div id="widget-visitor" class="hidden h-full">
+                <div id="widget-visitor" class="h-full">
                     <button onclick="openCheckIdPopup('guest')" class="w-full h-full bg-[#007aff] rounded-2xl p-6 flex items-center justify-between text-left shadow-[0_4px_14px_rgba(0,122,255,0.3)] transition-transform duration-200 hover:scale-[1.02] animate-pulse-aqua relative overflow-hidden group" title="Klik Di Sini Untuk Mendaftar!">
                         <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
                         <div class="relative z-10 transition-all duration-500 transform group-hover:-translate-y-10 group-hover:opacity-0">
@@ -618,23 +664,23 @@
                         <table class="w-full text-left border-collapse min-w-[600px]">
                             <thead class="sticky top-0 z-10">
                                 <tr>
-                                    <th class="mac-table-header pl-6 w-1/4 text-indigo-900">Nama & ID</th>
-                                    <th class="mac-table-header w-1/4 text-indigo-900">Jawatan / Kategori</th>
-                                    <th class="mac-table-header w-1/3 text-indigo-900">Tujuan</th>
-                                    <th id="th-action" class="mac-table-header text-center hidden pr-6 text-indigo-900">Opsyen</th>
+                                    <th class="mac-table-header pl-6 w-[36%] text-indigo-900">Maklumat Pelawat</th>
+                                    <th class="mac-table-header w-auto text-indigo-900">Tujuan</th>
+                                    <th id="th-action" class="mac-table-header text-center hidden pr-6 w-36 text-indigo-900">Opsyen</th>
                                 </tr>
                             </thead>
                             <tbody id="table-body" class="text-sm">
-                                <!-- Disuntik melalui JS -->
+                                <tr><td colspan="2" class="p-8 text-center text-gray-400 font-bold tracking-widest text-xs uppercase">Memuatkan rekod...</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
         </main>
-        <!-- Label Versi -->
-        <footer class="mt-auto text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest no-print opacity-80 pt-6">
-            Sistem Rekod Pelawat v5.19
+
+        <!-- Label Versi (Di bahagian bawah sekali) -->
+        <footer class="mt-auto pt-4 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest no-print opacity-80 relative z-0">
+            Sistem Rekod Pelawat v5.30
         </footer>
     </div>
 
@@ -671,7 +717,7 @@
         
         <div class="mt-12 text-xs text-gray-500 text-center font-bold">
             <p>Janaan automatik pada: <span id="print-timestamp" class="text-gray-800"></span></p>
-            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.19</p>
+            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.30</p>
         </div>
     </div>
 
@@ -698,7 +744,7 @@
                     </button>
                 </div>
 
-                <!-- Form Tambah Pengumuman (Admin Only) - Bucu Tajam & Rich Text Editor -->
+                <!-- Form Tambah Pengumuman (Admin Only) - Rich Text Editor -->
                 <div id="form-announcement-container" class="hidden bg-white p-6 rounded-2xl border border-blue-200 mb-6 shadow-sm">
                     <form id="form-announcement" class="space-y-4">
                         <input type="hidden" id="announce-id" value="" />
@@ -712,13 +758,19 @@
                         </div>
                         <div>
                             <!-- Rich Text Toolbar -->
-                            <div class="flex gap-1 mb-1 p-1 bg-blue-50 border border-blue-300 border-b-0 rounded-t-sm">
+                            <div class="flex flex-wrap items-center gap-1 mb-1 p-1 bg-blue-50 border border-blue-300 border-b-0 rounded-t-sm">
                                 <button type="button" onclick="document.execCommand('bold', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Tebal (Bold)"><i data-lucide="bold" class="w-3.5 h-3.5"></i></button>
                                 <button type="button" onclick="document.execCommand('italic', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Condong (Italic)"><i data-lucide="italic" class="w-3.5 h-3.5"></i></button>
                                 <button type="button" onclick="document.execCommand('underline', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Bawah (Underline)"><i data-lucide="underline" class="w-3.5 h-3.5"></i></button>
                                 <button type="button" onclick="document.execCommand('strikeThrough', false, null)" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Garis Silang (Strikethrough)"><i data-lucide="strikethrough" class="w-3.5 h-3.5"></i></button>
                                 <div class="w-px h-5 bg-blue-300 my-auto mx-1"></div>
-                                <button type="button" onclick="const url = prompt('Masukkan Pautan (URL):', 'https://'); if(url) document.execCommand('createLink', false, url);" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Pautan (Link)"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onclick="toggleInlineLinkBar()" class="p-1.5 hover:bg-blue-200 text-blue-800 transition-colors" title="Pautan (Link)"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                            <!-- Bar Pautan Sebaris (Ganti prompt() pelayar) -->
+                            <div id="announce-link-bar" class="hidden flex items-center gap-2 p-2 bg-blue-50/70 border border-blue-300 border-b-0">
+                                <input type="url" id="announce-link-url" placeholder="https://contoh.com" class="mac-input flex-1 !py-1 !px-2 text-xs font-semibold" />
+                                <button type="button" onclick="applyInlineLink()" class="mac-btn-primary !py-1 !px-3 text-xs">Tambah</button>
+                                <button type="button" onclick="toggleInlineLinkBar(false)" class="mac-btn-secondary !py-1 !px-2 text-xs">Batal</button>
                             </div>
                             <!-- Editable Content Area -->
                             <div id="announce-content" contenteditable="true" class="mac-input w-full min-h-[100px] max-h-[250px] overflow-y-auto font-medium text-sm border-blue-300 rounded-none bg-white outline-none p-4 focus:ring-2 ring-blue-200 rich-text" placeholder="Sila taipkan kandungan pengumuman di sini..."></div>
@@ -750,8 +802,11 @@
                 <div class="flex justify-center mb-4"><div class="p-4 bg-blue-50 rounded-full shadow-sm"><i data-lucide="lock" class="h-8 w-8 text-[#007aff]"></i></div></div>
                 <h3 class="text-lg font-bold mb-6 text-gray-800">Akses Pentadbir</h3>
                 <form id="form-quick-login" class="space-y-4 text-left">
-                    <div>
-                        <input type="password" id="quick-admin-pass" placeholder="Kata Laluan" class="mac-input w-full text-center tracking-widest text-lg font-bold shadow-sm" title="Masukkan kata laluan pentadbir"/>
+                    <div class="relative">
+                        <input type="password" id="quick-admin-pass" placeholder="Kata Laluan" class="mac-input w-full text-center tracking-widest text-lg font-bold shadow-sm pr-10" title="Masukkan kata laluan pentadbir"/>
+                        <button type="button" onclick="togglePasswordVisibility('quick-admin-pass', 'eye-icon-login')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-blue-600 transition-colors" title="Lihat/Sembunyi Kata Laluan">
+                            <i data-lucide="eye" id="eye-icon-login" class="h-5 w-5"></i>
+                        </button>
                     </div>
                     <div class="flex justify-end gap-3 mt-6 pt-5 border-t border-gray-200">
                         <button type="button" onclick="hideModal('modal-admin-login')" class="mac-btn-secondary w-full shadow-sm font-bold" title="Batal log masuk">Batal</button>
@@ -802,7 +857,7 @@
                     <i data-lucide="user-check" class="h-10 w-10 text-white"></i>
                 </div>
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">Selamat Kembali, <br className="sm:hidden"/><span id="returning-welcome-name" class="text-yellow-300"></span>!</h2>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">Selamat Kembali, <br class="sm:hidden"/><span id="returning-welcome-name" class="text-yellow-300"></span>!</h2>
                     <p class="text-xs sm:text-sm font-semibold mt-1 text-blue-100 flex items-center gap-1.5"><i data-lucide="calendar-check" class="h-4 w-4"></i> Tarikh terakhir masuk: <span id="returning-last-visit" class="font-bold text-white"></span></p>
                 </div>
             </div>
@@ -812,13 +867,58 @@
                     <input type="hidden" name="empNo" />
                     <input type="hidden" id="returning-original-dept" />
                     
-                    <div class="space-y-2 bg-blue-50/50 p-4 rounded-xl border border-blue-200 shadow-sm">
-                        <label class="text-sm font-black text-blue-900 flex items-center gap-2"><i data-lucide="edit-3" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini <span class="text-red-500">*</span></label>
-                        <textarea name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan tujuan lawatan terkini anda..."></textarea>
+                    <!-- Kotak Tujuan Lawatan Berstruktur (Pelawat Sedia Ada) -->
+                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
+                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
+                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
+                        </label>
                         
-                        <!-- Cadangan Auto-Suggest -->
-                        <div id="returning-suggestions" class="flex flex-wrap gap-2 mt-2" title="Klik untuk pilih tujuan lawatan lepas">
-                            <!-- JS will inject chips here -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                            </label>
+                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                <input type="checkbox" id="returning-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('returning', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                            </label>
+                        </div>
+
+                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Sedia Ada) -->
+                        <input type="hidden" id="returning-printBwPages" name="printBwPages" value="0" />
+                        <input type="hidden" id="returning-printColorPages" name="printColorPages" value="0" />
+                        <div id="returning-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
+                            <div id="returning-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                            <button type="button" onclick="openPrintDetailsModal('returning')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                            </button>
+                        </div>
+
+                        <!-- Lain-lain Tujuan + Auto-Suggest -->
+                        <div class="space-y-1.5 pt-1">
+                            <label class="text-xs font-bold text-gray-700 ml-1 block">
+                                Lain-lain Tujuan / Keterangan Tambahan
+                                <span id="returning-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                            </label>
+                            <textarea id="returning-comment" name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan terkini anda..."></textarea>
+                            
+                            <!-- Cadangan Auto-Suggest -->
+                            <div id="returning-suggestions" class="flex flex-wrap gap-2 mt-2" title="Klik untuk pilih tujuan lawatan lepas">
+                                <!-- JS will inject chips here -->
+                            </div>
                         </div>
                     </div>
 
@@ -958,7 +1058,7 @@
             <div class="p-5 sm:p-6 bg-white relative">
                 <h4 class="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2 text-xs uppercase tracking-widest">
                     <i data-lucide="settings" class="h-4 w-4 text-blue-500"></i> Tetapan
-                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.19</span>
+                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.30</span>
                 </h4>
                 <form id="form-settings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
                     <div class="space-y-1.5">
@@ -983,7 +1083,12 @@
                     </div>
                     <div class="space-y-1.5">
                         <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-1">Kata Laluan Admin</label>
-                        <input id="setting-admin-pass" type="password" required class="mac-input w-full font-bold" title="Ubah kata laluan admin" />
+                        <div class="relative">
+                            <input id="setting-admin-pass" type="password" required class="mac-input w-full font-bold pr-10" title="Ubah kata laluan admin" />
+                            <button type="button" onclick="togglePasswordVisibility('setting-admin-pass', 'eye-icon-settings')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-blue-600 transition-colors" title="Lihat/Sembunyi Kata Laluan">
+                                <i data-lucide="eye" id="eye-icon-settings" class="h-4 w-4"></i>
+                            </button>
+                        </div>
                     </div>
                     <div>
                         <button type="submit" class="mac-btn-primary w-full py-2.5 shadow-sm font-bold" title="Simpan Konfigurasi">Simpan</button>
@@ -993,9 +1098,9 @@
         </div>
     </div>
 
-    <!-- Modal Edit -->
+    <!-- Modal Edit (Admin Sahaja) -->
     <div id="modal-edit" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[70] fade-in backdrop-blur-sm">
-        <div class="mac-window max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden bg-[#f5f5f7] modal-animate-pop">
+        <div class="mac-window max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden bg-[#f5f5f7] modal-animate-pop">
             <div class="mac-titlebar">
                 <span class="text-blue-900">Kemaskini Pindaan</span>
                 <div class="mac-traffic-lights">
@@ -1005,7 +1110,7 @@
             <div class="overflow-y-auto p-6 sm:p-8">
                 <form id="form-edit" class="space-y-4">
                     <input type="hidden" id="edit-id" />
-                    <div class="grid grid-cols-2 gap-5">
+                    <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1 mb-1">Tarikh</label>
                             <input type="date" id="edit-date" name="date" required class="mac-input w-full font-bold shadow-sm" title="Ubah Tarikh"/>
@@ -1055,10 +1160,57 @@
                             <input id="edit-agency" name="agency" type="text" placeholder="Agensi/Syarikat" class="hidden mac-input w-full mt-2 font-bold shadow-sm" />
                         </div>
                     </div>
-                    <div class="pt-2">
-                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1 mb-1">Komen / Tujuan</label>
-                        <textarea id="edit-comment" name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm"></textarea>
+
+                    <!-- Kotak Tujuan Lawatan Berstruktur (Admin Edit) -->
+                    <div class="space-y-4 bg-blue-50/50 p-4 rounded-xl border border-blue-200 shadow-sm mt-2">
+                        <label class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan
+                        </label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('edit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('edit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('edit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('edit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                            </label>
+                            <label class="sm:col-span-2 flex items-center gap-2 bg-purple-50/70 p-2 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                <input type="checkbox" id="edit-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('edit', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                            </label>
+                        </div>
+
+                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Admin Edit) -->
+                        <input type="hidden" id="edit-printBwPages" name="printBwPages" value="0" />
+                        <input type="hidden" id="edit-printColorPages" name="printColorPages" value="0" />
+                        <div id="edit-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
+                            <div id="edit-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                            <button type="button" onclick="openPrintDetailsModal('edit')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                            </button>
+                        </div>
+
+                        <!-- Lain-lain Tujuan -->
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold text-gray-600 ml-1">
+                                Lain-lain Tujuan / Keterangan Tambahan
+                                <span id="edit-comment-req-label" class="text-red-500 font-bold text-[10px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                            </label>
+                            <textarea id="edit-comment" name="comment" rows="3" class="mac-input w-full resize-none font-bold shadow-sm"></textarea>
+                        </div>
                     </div>
+
                     <div class="flex justify-between items-center mt-6 pt-5 border-t border-gray-200">
                         <button type="button" onclick="deleteVisitorWrapper();" class="mac-btn-secondary !text-red-500 hover:!bg-red-50 font-bold shadow-sm">Padam</button>
                         <div class="flex gap-3">
@@ -1135,10 +1287,57 @@
                             <input id="admin-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-2 font-bold shadow-sm" />
                         </div>
                     </div>
-                    <div class="space-y-1 pt-2">
-                        <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Tujuan Lawatan <span class="text-red-500">*</span></label>
-                        <textarea name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm"></textarea>
+
+                    <!-- Kotak Tujuan Lawatan Berstruktur (Admin Register) -->
+                    <div class="space-y-4 bg-blue-50/50 p-4 rounded-xl border border-blue-200 shadow-sm">
+                        <label class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan
+                        </label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                            </label>
+                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                <input type="checkbox" id="admin-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('admin', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                            </label>
+                        </div>
+
+                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Admin Register) -->
+                        <input type="hidden" id="admin-printBwPages" name="printBwPages" value="0" />
+                        <input type="hidden" id="admin-printColorPages" name="printColorPages" value="0" />
+                        <div id="admin-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
+                            <div id="admin-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                            <button type="button" onclick="openPrintDetailsModal('admin')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                            </button>
+                        </div>
+
+                        <!-- Lain-lain Tujuan -->
+                        <div class="space-y-1.5 pt-1">
+                            <label class="text-xs font-bold text-gray-700 ml-1 block">
+                                Lain-lain Tujuan / Keterangan Tambahan
+                                <span id="admin-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                            </label>
+                            <textarea id="admin-comment" name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm" placeholder="Sila nyatakan lain-lain tujuan lawatan..."></textarea>
+                        </div>
                     </div>
+
                     <div class="flex justify-end gap-3 mt-8 pt-5 border-t border-gray-200">
                         <button type="button" onclick="hideModal('modal-register')" class="mac-btn-secondary shadow-sm font-bold" title="Batal Pendaftaran">Batal</button>
                         <button type="submit" class="mac-btn-primary px-8 shadow-sm font-bold" title="Sahkan dan Daftar Rekod">Daftar</button>
@@ -1176,7 +1375,6 @@
                         <h4 class="font-bold text-gray-900 text-sm flex items-center gap-2">
                             <i data-lucide="award" class="h-4 w-4 text-yellow-500"></i> Ranking Kehadiran
                         </h4>
-                        <!-- Changed input type month to select dropdown -->
                         <select id="top-month-picker" onchange="updateStatsModal()" class="mac-input w-auto text-sm py-1.5 font-bold cursor-pointer shadow-sm" title="Pilih Bulan Ranking"></select>
                     </div>
                     
@@ -1332,6 +1530,211 @@
         </div>
     </div>
 
+    <!-- Modal Pengesahan ID Pelawat (Laluan B: Pinda Aktiviti dari Jadual Hari Ini) -->
+    <div id="modal-verify-visitor-id" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[70] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-sm w-full text-center modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar">
+                <span class="text-blue-900">Pengesahan Identiti Pelawat</span>
+                <div class="mac-traffic-lights">
+                    <div class="mac-dot mac-close" onclick="hideModal('modal-verify-visitor-id')" title="Tutup"></div>
+                </div>
+            </div>
+            <div class="p-7 bg-white/90">
+                <div class="flex justify-center mb-3">
+                    <div class="p-3.5 bg-indigo-50 rounded-full shadow-sm border border-indigo-100">
+                        <i data-lucide="shield-check" class="h-8 w-8 text-indigo-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-base font-black text-gray-900 mb-1">Sahkan No Pekerja / ID Anda</h3>
+                <p class="text-xs text-gray-500 font-semibold mb-5">Sila masukkan No Pekerja / ID bagi mengesahkan anda pemilik rekod ini sebelum meminda aktiviti.</p>
+                <form id="form-verify-visitor-id" class="space-y-4 text-left">
+                    <input type="hidden" id="verify-visitor-record-id" value="" />
+                    <div>
+                        <input type="text" id="verify-visitor-id-input" required placeholder="No Pekerja / ID" class="mac-input w-full text-center tracking-widest text-base font-bold" />
+                    </div>
+                    <div id="verify-visitor-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-2.5 rounded-lg flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="h-4 w-4 flex-shrink-0"></i>
+                        <span id="verify-visitor-error-text">No Pekerja / ID tidak sepadan dengan rekod ini.</span>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                        <button type="button" onclick="hideModal('modal-verify-visitor-id')" class="mac-btn-secondary w-full font-bold shadow-sm">Batal</button>
+                        <button type="submit" class="mac-btn-primary w-full font-bold shadow-sm">Sahkan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Khas Pelawat: Pinda Tujuan Lawatan / Aktiviti Sahaja (v5.26) -->
+    <div id="modal-visitor-edit-activity" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[75] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar">
+                <span class="text-blue-900 flex items-center gap-2"><i data-lucide="edit-3" class="h-4 w-4 text-blue-600"></i> Pinda Tujuan Lawatan / Aktiviti</span>
+                <div class="mac-traffic-lights">
+                    <div class="mac-dot mac-close" onclick="hideModal('modal-visitor-edit-activity')" title="Tutup"></div>
+                </div>
+            </div>
+
+            <div class="overflow-y-auto p-6 sm:p-8 bg-white/90 space-y-5">
+                <!-- Sepanduk Mesra (Dipaparkan apabila diakses melalui Laluan A: Semakan ID) -->
+                <div id="visitor-edit-banner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-2.5 shadow-sm">
+                    <i data-lucide="check-circle-2" class="h-5 w-5 text-emerald-600 flex-shrink-0"></i>
+                    <span>Anda telah mendaftar hari ini. Anda boleh meminda tujuan lawatan / aktiviti di bawah.</span>
+                </div>
+
+                <!-- Kad Maklumat Pelawat (BACA SAHAJA / DIKUNCI) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                        <span class="text-[11px] font-black text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-500"></i> Maklumat Pelawat (Dikunci)
+                        </span>
+                        <span id="ve-date" class="text-xs font-black text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">-</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Penuh</p>
+                            <p id="ve-name" class="font-black text-slate-800 text-sm mt-0.5">-</p>
+                        </div>
+                        <div id="ve-empNo-wrap" class="hidden">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">No Pekerja / ID</p>
+                            <p id="ve-empNo" class="font-bold text-slate-700 mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jawatan</p>
+                            <p id="ve-position" class="font-bold text-slate-700 mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bahagian / Kategori</p>
+                            <p id="ve-department" class="font-bold text-slate-700 mt-0.5">-</p>
+                        </div>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-500 bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="info" class="h-3.5 w-3.5 text-blue-500 flex-shrink-0"></i>
+                        Maklumat peribadi dikunci. Anda hanya boleh meminda tujuan lawatan &amp; aktiviti sahaja.
+                    </p>
+                </div>
+
+                <!-- Borang Pindaan Tujuan Lawatan / Aktiviti Sahaja -->
+                <form id="form-visitor-edit-activity" class="space-y-5">
+                    <input type="hidden" id="visitor-edit-id" value="" />
+
+                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
+                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
+                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan / Aktiviti Hari Ini
+                        </label>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                            </label>
+                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                <input type="checkbox" id="visitorEdit-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('visitorEdit', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                            </label>
+                        </div>
+
+                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Pinda Aktiviti) -->
+                        <input type="hidden" id="visitorEdit-printBwPages" name="printBwPages" value="0" />
+                        <input type="hidden" id="visitorEdit-printColorPages" name="printColorPages" value="0" />
+                        <div id="visitorEdit-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
+                            <div id="visitorEdit-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                            <button type="button" onclick="openPrintDetailsModal('visitorEdit')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                            </button>
+                        </div>
+
+                        <!-- Lain-lain Tujuan -->
+                        <div class="space-y-1.5 pt-1">
+                            <label class="text-xs font-bold text-gray-700 ml-1 block">
+                                Lain-lain Tujuan / Keterangan Tambahan
+                                <span id="visitorEdit-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                            </label>
+                            <textarea id="visitorEdit-comment" name="comment" rows="3" class="mac-input w-full resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                        <button type="button" onclick="hideModal('modal-visitor-edit-activity')" class="mac-btn-secondary font-bold shadow-sm">Batal</button>
+                        <button type="submit" id="btn-save-visitor-activity" class="mac-btn-primary px-6 font-bold shadow-sm">Simpan Pindaan Aktiviti</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Khas: Butiran Dokumen Cetakan (v5.25) -->
+    <div id="modal-print-details" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4 z-[85] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-md w-full overflow-hidden bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar">
+                <span class="text-blue-900 flex items-center gap-2"><i data-lucide="printer" class="h-4 w-4 text-purple-600"></i> Butiran Dokumen Cetakan</span>
+                <div class="mac-traffic-lights">
+                    <div class="mac-dot mac-close" onclick="closePrintDetailsModal()" title="Tutup"></div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-white/90 space-y-4">
+                <p class="text-xs font-bold text-gray-500 text-center">Pilih satu atau kedua-dua jenis cetakan di bawah.</p>
+
+                <!-- Kad 1: Cetakan Hitam Putih -->
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden transition-all">
+                    <label class="flex items-center gap-3 p-3.5 cursor-pointer hover:bg-slate-100/80 transition-colors select-none">
+                        <input type="checkbox" id="modal-print-bw-cb" onchange="togglePrintModalOption('bw')" class="w-4 h-4 text-slate-700 rounded border-slate-400 focus:ring-slate-500 cursor-pointer" />
+                        <div class="p-1.5 bg-slate-200 rounded-lg text-slate-700"><i data-lucide="file-text" class="h-4 w-4"></i></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs sm:text-sm font-black text-slate-800">Dokumen Hitam Putih</span>
+                            <span class="text-[10px] font-semibold text-slate-500">Cetakan teks / dokumen biasa</span>
+                        </div>
+                    </label>
+                    <div id="modal-print-bw-input-wrap" class="hidden px-4 pb-4 pt-2 border-t border-slate-200 bg-white">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Bilangan Halaman Hitam Putih <span class="text-red-500">*</span></label>
+                        <input id="modal-print-bw-pages" type="number" min="1" placeholder="Contoh: 5" class="mac-input w-full font-bold text-sm border-slate-300" />
+                    </div>
+                </div>
+
+                <!-- Kad 2: Cetakan Dokumen Warna -->
+                <div class="rounded-xl border border-purple-200 bg-purple-50/50 overflow-hidden transition-all">
+                    <label class="flex items-center gap-3 p-3.5 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                        <input type="checkbox" id="modal-print-color-cb" onchange="togglePrintModalOption('color')" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                        <div class="p-1.5 bg-purple-100 rounded-lg text-purple-700"><i data-lucide="palette" class="h-4 w-4"></i></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs sm:text-sm font-black text-purple-900">Dokumen Warna</span>
+                            <span class="text-[10px] font-semibold text-purple-600">Cetakan bergambar / berwarna</span>
+                        </div>
+                    </label>
+                    <div id="modal-print-color-input-wrap" class="hidden px-4 pb-4 pt-2 border-t border-purple-200 bg-white">
+                        <label class="block text-[11px] font-bold text-purple-800 mb-1.5">Bilangan Halaman Warna <span class="text-red-500">*</span></label>
+                        <input id="modal-print-color-pages" type="number" min="1" placeholder="Contoh: 2" class="mac-input w-full font-bold text-sm border-purple-300" />
+                    </div>
+                </div>
+
+                <!-- Mesej Ralat Sebaris -->
+                <div id="modal-print-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-lg flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="h-4 w-4 flex-shrink-0"></i>
+                    <span id="modal-print-error-text"></span>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                    <button type="button" onclick="closePrintDetailsModal()" class="mac-btn-secondary font-bold shadow-sm">Batal</button>
+                    <button type="button" onclick="savePrintDetails()" class="mac-btn-primary px-6 font-bold shadow-sm">Simpan Butiran</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ============================================== -->
     <!-- JAVASCRIPT LOGIC & FIREBASE                    -->
     <!-- ============================================== -->
@@ -1349,37 +1752,31 @@
             messagingSenderId: "1029710193877",
             appId: "1:1029710193877:web:12f515e5cee3fd21fdae5c"
         };
-        
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
 
-        // --- State Application ---
-        let state = {
-            view: 'dashboard', 
-            role: 'visitor',   
-            user: null,
-            visitors: [],
-            announcements: [],
-            selectedDate: getLocalTodayStr(),
-            calendarDate: new Date(), 
-            selectedReportType: null,
-            confirmActionCallback: null,
-            cancelActionCallback: null,
-            appTitle: "PUSTAKA MTIB",
-            appSubtitle: "Sistem Rekod Pelawat",
-            statsFilter: 'month',
-            searchQuery: '',
-            selectedUserProfile: null, 
-            theme: 'win11',
-            settings: {
-                successMsg: "Pendaftaran berjaya! Data direkodkan.",
-                maxRecords: "all",
-                adminPassword: ""
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        } catch (err) {
+            console.error("Ralat inisialisasi Firebase:", err);
+        }
+
+        // --- Fungsi Helper Selamat untuk Lucide Icons ---
+        function safeCreateIcons() {
+            try {
+                if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn("Lucide icon render warning:", err);
             }
-        };
+        }
 
-        // --- Fungsi Helper ---
+        // --- Fungsi Helper Tarikh & Teks ---
         function getLocalTodayStr() {
             const d = new Date();
             const year = d.getFullYear();
@@ -1388,6 +1785,33 @@
             return `${year}-${month}-${day}`;
         }
         const todayStr = getLocalTodayStr();
+
+        // --- State Application ---
+        let state = {
+            view: 'dashboard',
+            role: 'visitor',
+            user: null,
+            visitors: [],
+            announcements: [],
+            selectedDate: todayStr,
+            calendarDate: new Date(),
+            selectedReportType: null,
+            confirmActionCallback: null,
+            cancelActionCallback: null,
+            appTitle: "PUSTAKA MTIB",
+            appSubtitle: "Sistem Rekod Pelawat",
+            statsFilter: 'month',
+            searchQuery: '',
+            selectedUserProfile: null,
+            activePrintPrefix: null,
+            savedSelectionRange: null,
+            theme: 'win11',
+            settings: {
+                successMsg: "Pendaftaran berjaya! Data direkodkan.",
+                maxRecords: "all",
+                adminPassword: ""
+            }
+        };
 
         function getDayNameMalay(dateString) {
             if (!dateString) return '';
@@ -1398,11 +1822,11 @@
         }
 
         window.formatDateMalay = function(dateObj) {
-            if(isNaN(dateObj)) return '';
+            if (isNaN(dateObj)) return '';
             const days = ['AHAD', 'ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT', 'SABTU'];
             const months = ['JANUARI', 'FEBRUARI', 'MAC', 'APRIL', 'MEI', 'JUN', 'JULAI', 'OGOS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DISEMBER'];
             return `${days[dateObj.getDay()]}, ${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
-        }
+        };
 
         window.toTitleCase = function(str) {
             if (!str) return '';
@@ -1427,15 +1851,313 @@
         window.toggleTheme = function() {
             state.theme = state.theme === 'mac' ? 'win11' : 'mac';
             document.body.setAttribute('data-theme', state.theme);
-            localStorage.setItem('tamu_theme', state.theme);
+            try { localStorage.setItem('tamu_theme', state.theme); } catch (e) {}
         };
 
-        // Populate Custom Malay Dropdowns for Month and Year
+        // Fungsi Mask / Unmask Kata Laluan (Ikon Mata)
+        window.togglePasswordVisibility = function(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input && icon) {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.setAttribute('data-lucide', 'eye-off');
+                } else {
+                    input.type = 'password';
+                    icon.setAttribute('data-lucide', 'eye');
+                }
+                safeCreateIcons();
+            }
+        };
+
+        // --- Helper Tujuan Lawatan Berstruktur (Checkbox + Cetakan Hitam Putih / Warna + Lain-lain) ---
+        function getFormIdByPrefix(prefix) {
+            if (prefix === 'guest') return 'form-guest';
+            if (prefix === 'returning') return 'form-returning-visitor';
+            if (prefix === 'admin') return 'form-admin-register';
+            if (prefix === 'edit') return 'form-edit';
+            if (prefix === 'visitorEdit') return 'form-visitor-edit-activity';
+            return '';
+        }
+
+        window.updatePurposeState = function(prefix) {
+            const form = document.getElementById(getFormIdByPrefix(prefix));
+            if (!form) return;
+
+            const checkboxes = form.querySelectorAll('input[name="purpose"]');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+
+            // Kemaskini status mandatori ruangan Lain-lain Tujuan
+            const commentEl = document.getElementById(`${prefix}-comment`);
+            const reqLabel = document.getElementById(`${prefix}-comment-req-label`);
+            if (commentEl && reqLabel) {
+                if (checkedCount === 0) {
+                    commentEl.required = true;
+                    reqLabel.innerText = '(Mandatori jika tiada pilihan checkbox di atas)';
+                    reqLabel.className = 'text-red-500 font-bold text-[11px] ml-1';
+                } else {
+                    commentEl.required = false;
+                    reqLabel.innerText = '(Pilihan)';
+                    reqLabel.className = 'text-gray-400 font-semibold text-[11px] ml-1';
+                }
+            }
+        };
+
+        window.renderPrintSummary = function(prefix) {
+            const bw = parseInt(document.getElementById(`${prefix}-printBwPages`)?.value || '0', 10) || 0;
+            const color = parseInt(document.getElementById(`${prefix}-printColorPages`)?.value || '0', 10) || 0;
+            const summaryEl = document.getElementById(`${prefix}-print-summary`);
+            const badgesEl = document.getElementById(`${prefix}-print-summary-badges`);
+            if (!summaryEl || !badgesEl) return;
+
+            if (bw > 0 || color > 0) {
+                let html = '';
+                if (bw > 0) {
+                    html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="file-text" class="h-3 w-3"></i> Hitam Putih: ${bw} hal.</span>`;
+                }
+                if (color > 0) {
+                    html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full text-[11px] font-bold"><i data-lucide="palette" class="h-3 w-3"></i> Warna: ${color} hal.</span>`;
+                }
+                badgesEl.innerHTML = html;
+                summaryEl.classList.remove('hidden');
+                safeCreateIcons();
+            } else {
+                badgesEl.innerHTML = '';
+                summaryEl.classList.add('hidden');
+            }
+        };
+
+        window.handlePrintCheckboxChange = function(prefix, isChecked) {
+            if (isChecked) {
+                window.openPrintDetailsModal(prefix);
+            } else {
+                const bwInput = document.getElementById(`${prefix}-printBwPages`);
+                const colorInput = document.getElementById(`${prefix}-printColorPages`);
+                if (bwInput) bwInput.value = '0';
+                if (colorInput) colorInput.value = '0';
+                window.renderPrintSummary(prefix);
+                window.updatePurposeState(prefix);
+            }
+        };
+
+        window.openPrintDetailsModal = function(prefix) {
+            state.activePrintPrefix = prefix;
+            const bw = parseInt(document.getElementById(`${prefix}-printBwPages`)?.value || '0', 10) || 0;
+            const color = parseInt(document.getElementById(`${prefix}-printColorPages`)?.value || '0', 10) || 0;
+
+            const bwCb = document.getElementById('modal-print-bw-cb');
+            const bwWrap = document.getElementById('modal-print-bw-input-wrap');
+            const bwPages = document.getElementById('modal-print-bw-pages');
+
+            const colorCb = document.getElementById('modal-print-color-cb');
+            const colorWrap = document.getElementById('modal-print-color-input-wrap');
+            const colorPages = document.getElementById('modal-print-color-pages');
+
+            if (bwCb && bwWrap && bwPages) {
+                bwCb.checked = bw > 0;
+                bwPages.value = bw > 0 ? bw : '';
+                if (bw > 0) bwWrap.classList.remove('hidden');
+                else bwWrap.classList.add('hidden');
+            }
+
+            if (colorCb && colorWrap && colorPages) {
+                colorCb.checked = color > 0;
+                colorPages.value = color > 0 ? color : '';
+                if (color > 0) colorWrap.classList.remove('hidden');
+                else colorWrap.classList.add('hidden');
+            }
+
+            const errBox = document.getElementById('modal-print-error');
+            if (errBox) errBox.classList.add('hidden');
+
+            showModal('modal-print-details');
+            safeCreateIcons();
+        };
+
+        window.togglePrintModalOption = function(type) {
+            const cb = document.getElementById(`modal-print-${type}-cb`);
+            const wrap = document.getElementById(`modal-print-${type}-input-wrap`);
+            const input = document.getElementById(`modal-print-${type}-pages`);
+            const errBox = document.getElementById('modal-print-error');
+
+            if (errBox) errBox.classList.add('hidden');
+            if (!cb || !wrap || !input) return;
+
+            if (cb.checked) {
+                wrap.classList.remove('hidden');
+                setTimeout(() => input.focus(), 50);
+            } else {
+                wrap.classList.add('hidden');
+                input.value = '';
+            }
+        };
+
+        window.savePrintDetails = function() {
+            const prefix = state.activePrintPrefix;
+            if (!prefix) return;
+
+            const bwChecked = document.getElementById('modal-print-bw-cb')?.checked || false;
+            const colorChecked = document.getElementById('modal-print-color-cb')?.checked || false;
+            const bwVal = parseInt(document.getElementById('modal-print-bw-pages')?.value || '0', 10) || 0;
+            const colorVal = parseInt(document.getElementById('modal-print-color-pages')?.value || '0', 10) || 0;
+
+            const errBox = document.getElementById('modal-print-error');
+            const errText = document.getElementById('modal-print-error-text');
+
+            if (!bwChecked && !colorChecked) {
+                if (errText) errText.innerText = 'Sila pilih sekurang-kurangnya satu jenis cetakan (Hitam Putih atau Warna).';
+                if (errBox) errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (bwChecked && bwVal < 1) {
+                if (errText) errText.innerText = 'Sila masukkan bilangan halaman Hitam Putih sekurang-kurangnya 1.';
+                if (errBox) errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (colorChecked && colorVal < 1) {
+                if (errText) errText.innerText = 'Sila masukkan bilangan halaman Warna sekurang-kurangnya 1.';
+                if (errBox) errBox.classList.remove('hidden');
+                return;
+            }
+
+            const finalBw = bwChecked ? bwVal : 0;
+            const finalColor = colorChecked ? colorVal : 0;
+
+            const bwHidden = document.getElementById(`${prefix}-printBwPages`);
+            const colorHidden = document.getElementById(`${prefix}-printColorPages`);
+            const printCb = document.getElementById(`${prefix}-purpose-print`);
+
+            if (bwHidden) bwHidden.value = String(finalBw);
+            if (colorHidden) colorHidden.value = String(finalColor);
+            if (printCb) printCb.checked = true;
+
+            window.renderPrintSummary(prefix);
+            window.updatePurposeState(prefix);
+            hideModal('modal-print-details');
+            state.activePrintPrefix = null;
+        };
+
+        window.closePrintDetailsModal = function() {
+            const prefix = state.activePrintPrefix;
+            hideModal('modal-print-details');
+
+            if (prefix) {
+                const bw = parseInt(document.getElementById(`${prefix}-printBwPages`)?.value || '0', 10) || 0;
+                const color = parseInt(document.getElementById(`${prefix}-printColorPages`)?.value || '0', 10) || 0;
+                if (bw === 0 && color === 0) {
+                    const printCb = document.getElementById(`${prefix}-purpose-print`);
+                    if (printCb) printCb.checked = false;
+                    window.renderPrintSummary(prefix);
+                    window.updatePurposeState(prefix);
+                }
+            }
+            state.activePrintPrefix = null;
+        };
+
+        function resetPurposeFields(prefix) {
+            const form = document.getElementById(getFormIdByPrefix(prefix));
+            if (!form) return;
+            form.querySelectorAll('input[name="purpose"]').forEach(cb => cb.checked = false);
+            const bwInput = document.getElementById(`${prefix}-printBwPages`);
+            const colorInput = document.getElementById(`${prefix}-printColorPages`);
+            if (bwInput) bwInput.value = '0';
+            if (colorInput) colorInput.value = '0';
+            window.renderPrintSummary(prefix);
+            window.updatePurposeState(prefix);
+        }
+
+        function extractAndValidatePurpose(prefix) {
+            const form = document.getElementById(getFormIdByPrefix(prefix));
+            if (!form) return { valid: false, error: 'Borang tidak dijumpai.' };
+
+            const checkedPurposes = Array.from(form.querySelectorAll('input[name="purpose"]:checked')).map(cb => cb.value);
+            const isPrintChecked = checkedPurposes.includes('Membuat cetakan dokumen');
+            const bwPages = isPrintChecked ? Math.max(0, parseInt(document.getElementById(`${prefix}-printBwPages`)?.value || '0', 10) || 0) : 0;
+            const colorPages = isPrintChecked ? Math.max(0, parseInt(document.getElementById(`${prefix}-printColorPages`)?.value || '0', 10) || 0) : 0;
+            const commentText = (document.getElementById(`${prefix}-comment`)?.value || '').trim();
+
+            if (isPrintChecked && bwPages < 1 && colorPages < 1) {
+                return {
+                    valid: false,
+                    error: 'Sila masukkan bilangan halaman dicetak (sekurang-kurangnya 1 halaman bagi Dokumen Hitam Putih atau Dokumen Warna).'
+                };
+            }
+
+            if (checkedPurposes.length === 0 && commentText === '') {
+                return {
+                    valid: false,
+                    error: 'Sila pilih sekurang-kurangnya satu tujuan lawatan atau isi ruangan Lain-lain Tujuan.'
+                };
+            }
+
+            return {
+                valid: true,
+                purposes: checkedPurposes,
+                printBwPages: bwPages,
+                printColorPages: colorPages,
+                comment: commentText
+            };
+        }
+
+        // Format paparan Tujuan Lawatan (serasi dengan rekod lama & baharu)
+        function formatPurposeHtml(v, isPrintView = false) {
+            const purposes = Array.isArray(v.activities)
+                ? v.activities
+                : (Array.isArray(v.purposes) ? v.purposes : []);
+            const bwPages = Number(v.printBWPages) || Number(v.printBwPages) || 0;
+            const colorPages = Number(v.printColorPages) || Number(v.colorPrintPages) || (v.printColor ? (Number(v.printPages) || 0) : 0);
+            const commentText = (v.comment || '').trim();
+
+            let html = '';
+
+            if (purposes.length > 0) {
+                if (isPrintView) {
+                    html += `<div class="font-bold text-gray-800 mb-1">${purposes.join(', ')}</div>`;
+                } else {
+                    html += `<div class="flex flex-wrap gap-1 mb-1.5">`;
+                    purposes.forEach(p => {
+                        html += `<span class="inline-block bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full text-[10px] font-bold">${p}</span>`;
+                    });
+                    html += `</div>`;
+                }
+            }
+
+            if (commentText) {
+                html += `<div class="${isPrintView ? 'italic text-gray-700' : 'italic text-slate-700 mb-1'}">"${commentText}"</div>`;
+            }
+
+            if (bwPages > 0 || colorPages > 0) {
+                if (isPrintView) {
+                    const printParts = [];
+                    if (bwPages > 0) printParts.push(`Hitam Putih: ${bwPages} hlmn`);
+                    if (colorPages > 0) printParts.push(`Warna: ${colorPages} hlmn`);
+                    html += `<div class="text-xs font-bold text-gray-800 mt-1">Cetakan: ${printParts.join(' | ')}</div>`;
+                } else {
+                    html += `<div class="flex flex-wrap gap-1.5 mt-1">`;
+                    if (bwPages > 0) {
+                        html += `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Hitam Putih (${bwPages} hlmn)</span>`;
+                    }
+                    if (colorPages > 0) {
+                        html += `<span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i data-lucide="printer" class="h-3 w-3"></i> Cetakan Warna (${colorPages} hlmn)</span>`;
+                    }
+                    html += `</div>`;
+                }
+            }
+
+            if (!html) {
+                html = `<span class="text-gray-400">-</span>`;
+            }
+
+            return html;
+        }
+
+        // --- Populate Custom Malay Dropdowns for Month and Year ---
         function populateMalayDropdowns() {
             const months = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
             const currentYear = new Date().getFullYear();
-            
-            // Format: YYYY-MM
+
             const monthOptions = [];
             for (let y = currentYear + 1; y >= currentYear - 3; y--) {
                 for (let m = 11; m >= 0; m--) {
@@ -1445,7 +2167,6 @@
                 }
             }
 
-            // Format: YYYY
             const yearOptions = [];
             for (let y = currentYear + 1; y >= currentYear - 5; y--) {
                 yearOptions.push({ val: y.toString(), text: y.toString() });
@@ -1459,7 +2180,7 @@
                     monthOptions.forEach(opt => {
                         el.innerHTML += `<option value="${opt.val}">${opt.text}</option>`;
                     });
-                    el.value = todayStr.substring(0, 7); // Set default to current month
+                    el.value = todayStr.substring(0, 7);
                 }
             });
 
@@ -1471,60 +2192,17 @@
                     yearOptions.forEach(opt => {
                         el.innerHTML += `<option value="${opt.val}">${opt.text}</option>`;
                     });
-                    el.value = todayStr.substring(0, 4); // Set default to current year
+                    el.value = todayStr.substring(0, 4);
                 }
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const guestVisitDate = document.getElementById('guest-visit-date');
-            const adminVisitDate = document.getElementById('admin-visit-date');
-            if(guestVisitDate) guestVisitDate.value = todayStr;
-            if(adminVisitDate) adminVisitDate.value = todayStr;
-            
-            const savedTheme = localStorage.getItem('tamu_theme');
-            if (savedTheme) {
-                state.theme = savedTheme;
-            } else {
-                state.theme = 'win11'; 
-            }
-            document.body.setAttribute('data-theme', state.theme);
-            
-            populateMalayDropdowns();
-            
-            switchView('dashboard'); 
-            updateAppTitles();
-            selectToday(true); 
-            
-            const searchSettingsInput = document.getElementById('search-settings-name');
-            if(searchSettingsInput) {
-                searchSettingsInput.addEventListener('input', () => {
-                    window.renderAhliTable();
-                });
-            }
-            
-            const bindForm = (id, fn) => { const el = document.getElementById(id); if(el) el.onsubmit = fn; };
-            bindForm('form-settings', window.saveSettings);
-            bindForm('form-quick-login', window.handleQuickLogin);
-            bindForm('form-edit', window.handleEditSubmit);
-            bindForm('form-check-id', window.processCheckId);
-            bindForm('form-returning-visitor', window.processReturningRegistration);
-            bindForm('form-announcement', window.saveAnnouncement);
-            
-            const gF = document.getElementById('form-guest'); 
-            if(gF) gF.onsubmit = (e) => window.processRegistration(e, 'form-guest', true);
-            const aF = document.getElementById('form-admin-register'); 
-            if(aF) aF.onsubmit = (e) => window.processRegistration(e, 'form-admin-register', false);
-        });
-
-        lucide.createIcons();
-
         // --- UI Modals & Popups ---
         window.showSystemError = function(msg) {
             const banner = document.getElementById('system-error-banner');
-            if(banner) {
+            if (banner) {
                 const textEl = document.getElementById('system-error-text');
-                if(textEl) textEl.innerText = msg;
+                if (textEl) textEl.innerText = msg;
                 banner.classList.remove('hidden');
             }
             console.error("Firebase System Error:", msg);
@@ -1533,53 +2211,33 @@
         window.customConfirm = function(msg, callbackOk, callbackCancel = null) {
             const confirmMsg = document.getElementById('confirm-msg');
             const modalConfirm = document.getElementById('modal-confirm');
-            if(confirmMsg && modalConfirm) {
+            if (confirmMsg && modalConfirm) {
                 confirmMsg.innerText = msg;
                 modalConfirm.classList.remove('hidden');
                 state.confirmActionCallback = callbackOk;
                 state.cancelActionCallback = callbackCancel;
             }
         };
-        
-        const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
-        if(btnConfirmCancel) {
-            btnConfirmCancel.onclick = () => {
-                const modalConfirm = document.getElementById('modal-confirm');
-                if(modalConfirm) modalConfirm.classList.add('hidden');
-                if (state.cancelActionCallback) state.cancelActionCallback();
-                state.confirmActionCallback = null;
-                state.cancelActionCallback = null;
-            };
-        }
-        
-        const btnConfirmOk = document.getElementById('btn-confirm-ok');
-        if(btnConfirmOk) {
-            btnConfirmOk.onclick = () => {
-                const modalConfirm = document.getElementById('modal-confirm');
-                if(modalConfirm) modalConfirm.classList.add('hidden');
-                if (state.confirmActionCallback) state.confirmActionCallback();
-                state.confirmActionCallback = null;
-                state.cancelActionCallback = null;
-            };
-        }
 
         window.infoPopupCallback = null;
         window.showInfoPopup = function(msg, callback) {
             const msgEl = document.getElementById('info-msg');
-            if(msgEl) msgEl.innerText = msg;
-            window.infoPopupCallback = callback;
+            if (msgEl) msgEl.innerText = msg;
+            window.infoPopupCallback = callback || null;
             showModal('modal-info');
-            lucide.createIcons();
+            safeCreateIcons();
         };
+
         window.closeInfoPopup = function() {
             hideModal('modal-info');
-            if(window.infoPopupCallback) {
-                window.infoPopupCallback();
+            if (window.infoPopupCallback) {
+                const cb = window.infoPopupCallback;
                 window.infoPopupCallback = null;
+                cb();
             }
         };
 
-        // --- Logic Pendaftaran ---
+        // --- Logic Pendaftaran & Pindaan Aktiviti Pelawat ---
         window.toggleAgencyInput = function(selectEl, inputId) {
             const inputEl = document.getElementById(inputId);
             if (!inputEl) return;
@@ -1596,8 +2254,8 @@
         window.searchEmployee = function(formType) {
             const formId = formType === 'guest' ? 'form-guest' : 'form-admin-register';
             const form = document.getElementById(formId);
-            if(!form) return;
-            
+            if (!form) return;
+
             const empNoInput = form.elements['empNo']?.value.trim();
             if (!empNoInput) return;
 
@@ -1605,15 +2263,15 @@
             const found = sortedVisitors.find(v => v.empNo && v.empNo.trim() === empNoInput);
 
             if (found) {
-                if(form.elements['name']) form.elements['name'].value = found.name || '';
-                if(form.elements['position']) form.elements['position'].value = found.position || '';
-                
+                if (form.elements['name']) form.elements['name'].value = found.name || '';
+                if (form.elements['position']) form.elements['position'].value = found.position || '';
+
                 const roleSelect = form.elements['visitorRole'];
-                if(roleSelect && found.visitorRole) roleSelect.value = found.visitorRole;
+                if (roleSelect && found.visitorRole) roleSelect.value = found.visitorRole;
 
                 const deptSelect = form.elements['department'];
-                if(deptSelect) {
-                    if([...deptSelect.options].some(o => o.value === found.department)) {
+                if (deptSelect) {
+                    if ([...deptSelect.options].some(o => o.value === found.department)) {
                         deptSelect.value = found.department;
                     } else {
                         deptSelect.value = '';
@@ -1622,7 +2280,7 @@
                 }
 
                 const agencyInput = form.elements['agency'];
-                if(agencyInput) {
+                if (agencyInput) {
                     agencyInput.value = found.agency || '';
                 }
             }
@@ -1635,23 +2293,23 @@
             const input = document.getElementById('quick-check-id-input');
             if (input) input.value = '';
             showModal('modal-check-id');
-            lucide.createIcons();
-            setTimeout(() => { if(input) input.focus(); }, 100);
+            safeCreateIcons();
+            setTimeout(() => { if (input) input.focus(); }, 100);
         };
-        
+
         window.handleReturningDeptChange = function(selectEl) {
             const hiddenInput = document.getElementById('returning-original-dept');
             const origVal = hiddenInput.value;
-            
+
             if (selectEl.value !== origVal && selectEl.value !== '') {
                 window.customConfirm(
-                    "Anda sedang menukar maklumat Bahagian/Kategori anda. Adakah anda pasti?", 
-                    () => { 
-                        hiddenInput.value = selectEl.value; 
+                    "Anda sedang menukar maklumat Bahagian/Kategori anda. Adakah anda pasti?",
+                    () => {
+                        hiddenInput.value = selectEl.value;
                         window.toggleAgencyInput(selectEl, 'returning-agency');
-                    }, 
-                    () => { 
-                        selectEl.value = origVal; 
+                    },
+                    () => {
+                        selectEl.value = origVal;
                         window.toggleAgencyInput(selectEl, 'returning-agency');
                     }
                 );
@@ -1665,16 +2323,16 @@
             const input = document.getElementById('quick-check-id-input');
             const empNoInput = input ? input.value.trim() : '';
 
-            if(!empNoInput) return;
+            if (!empNoInput) return;
 
-            const hasRegisteredToday = state.visitors.some(v => v.empNo && v.empNo.trim() === empNoInput && v.date === todayStr);
-            
-            if (hasRegisteredToday) {
+            const todayRecord = state.visitors.find(v => v.empNo && v.empNo.trim() === empNoInput && v.date === todayStr);
+
+            if (todayRecord) {
                 hideModal('modal-check-id');
-                window.showInfoPopup("Anda telah mendaftar kehadiran pada hari ini.", () => {
+                window.showInfoPopup("Anda telah mendaftar kehadiran pada hari ini. Sila gunakan butang 'Pinda Aktiviti' di senarai pelawat sekiranya ingin mengemas kini tujuan lawatan anda.", () => {
                     if (window.targetRegistrationType === 'guest') switchView('dashboard');
                 });
-                return; 
+                return;
             }
 
             const sortedVisitors = [...state.visitors].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
@@ -1683,17 +2341,18 @@
             if (found) {
                 hideModal('modal-check-id');
                 const form = document.getElementById('form-returning-visitor');
-                if(form) {
+                if (form) {
                     form.reset();
+                    resetPurposeFields('returning');
                     form.elements['empNo'].value = empNoInput;
                     form.elements['name'].value = found.name || '';
                     form.elements['position'].value = found.position || '';
                     form.elements['visitorRole'].value = found.visitorRole || 'Pelawat Biasa';
-                    
+
                     document.getElementById('returning-original-dept').value = found.department || '';
                     const deptSelect = form.elements['department'];
-                    if(deptSelect) {
-                        if([...deptSelect.options].some(o => o.value === found.department)) {
+                    if (deptSelect) {
+                        if ([...deptSelect.options].some(o => o.value === found.department)) {
                             deptSelect.value = found.department;
                         } else {
                             deptSelect.value = '';
@@ -1701,23 +2360,23 @@
                         window.toggleAgencyInput(deptSelect, 'returning-agency');
                     }
                     const agencyInput = form.elements['agency'];
-                    if(agencyInput) {
+                    if (agencyInput) {
                         agencyInput.value = found.agency || '';
                     }
-                    
-                    document.getElementById('returning-welcome-name').innerText = found.name;
+
+                    document.getElementById('returning-welcome-name').innerText = window.toTitleCase(found.name);
                     const dateParts = found.date ? found.date.split('-') : [];
                     const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : found.date;
                     document.getElementById('returning-last-visit').innerText = formattedDate || 'Tiada rekod tarikh';
-                    
-                    // JANA CADANGAN PINTAR (AUTO-SUGGEST)
+
+                    // Jana Cadangan Pintar (Auto-Suggest) daripada rekod lepas
                     const userPastRecords = state.visitors.filter(v => v.empNo === empNoInput && v.comment && v.comment.trim() !== '');
-                    const uniqueComments = [...new Set(userPastRecords.map(v => v.comment))].slice(0, 3);
+                    const uniqueComments = [...new Set(userPastRecords.map(v => v.comment.trim()))].slice(0, 3);
                     const suggContainer = document.getElementById('returning-suggestions');
-                    
-                    if(suggContainer) {
+
+                    if (suggContainer) {
                         suggContainer.innerHTML = '';
-                        if(uniqueComments.length > 0) {
+                        if (uniqueComments.length > 0) {
                             uniqueComments.forEach(c => {
                                 const truncated = c.length > 30 ? c.substring(0, 30) + '...' : c;
                                 const btn = document.createElement('button');
@@ -1726,8 +2385,8 @@
                                 btn.innerText = truncated;
                                 btn.title = c;
                                 btn.onclick = () => {
-                                    const textarea = form.elements['comment'];
-                                    if(textarea) {
+                                    const textarea = document.getElementById('returning-comment');
+                                    if (textarea) {
                                         textarea.value = c;
                                         textarea.focus();
                                     }
@@ -1736,22 +2395,25 @@
                             });
                         }
                     }
-                    setTimeout(() => { form.elements['comment'].focus(); }, 100);
                 }
                 showModal('modal-returning-visitor');
+                safeCreateIcons();
             } else {
                 hideModal('modal-check-id');
                 window.showInfoPopup("Rekod tiada, sila daftar baru.", () => {
-                    const formId = window.targetRegistrationType === 'guest' ? 'form-guest' : 'form-admin-register';
+                    const prefix = window.targetRegistrationType === 'guest' ? 'guest' : 'admin';
+                    const formId = prefix === 'guest' ? 'form-guest' : 'form-admin-register';
                     const form = document.getElementById(formId);
-                    if(form) {
+                    if (form) {
                         form.reset();
-                        const visitDateEl = form.elements['visit_date'];
-                        if(visitDateEl) visitDateEl.value = todayStr;
-                        if(form.elements['empNo']) form.elements['empNo'].value = empNoInput;
+                        resetPurposeFields(prefix);
+                        const visitDateEl = document.getElementById(`${prefix}-visit-date`);
+                        if (visitDateEl) visitDateEl.value = todayStr;
+                        if (form.elements['empNo']) form.elements['empNo'].value = empNoInput;
                     }
                     if (window.targetRegistrationType === 'guest') switchView('guestForm');
                     else showModal('modal-register');
+                    safeCreateIcons();
                 });
             }
         };
@@ -1759,10 +2421,16 @@
         window.processReturningRegistration = async function(e) {
             e.preventDefault();
             const form = document.getElementById('form-returning-visitor');
-            if(!form) return;
-            
+            if (!form) return;
+
+            const purposeData = extractAndValidatePurpose('returning');
+            if (!purposeData.valid) {
+                window.showInfoPopup(purposeData.error, null);
+                return;
+            }
+
             const formData = new FormData(form);
-            const empNoInput = formData.get('empNo');
+            const empNoInput = (formData.get('empNo') || '').trim();
             const selectedVisitDate = todayStr;
 
             const hasRegisteredToday = state.visitors.some(v => v.empNo && v.empNo.trim() === empNoInput && v.date === selectedVisitDate);
@@ -1774,61 +2442,216 @@
                 return;
             }
 
-            const nameVal = formData.get('name') || form.elements['name']?.value || '';
-            const empNoVal = formData.get('empNo') || form.elements['empNo']?.value || '';
-
             const newVisitor = {
                 date: selectedVisitDate,
-                name: window.toTitleCase(nameVal),
-                empNo: empNoVal,
-                position: formData.get('position') || form.elements['position']?.value || '',
-                visitorRole: formData.get('visitorRole') || form.elements['visitorRole']?.value || 'Pelawat Biasa',
-                department: formData.get('department') || form.elements['department']?.value || '',
-                agency: formData.get('agency') || form.elements['agency']?.value || '',
-                comment: formData.get('comment') || form.elements['comment']?.value || '',
-                timestamp: Date.now() 
+                name: window.toTitleCase(formData.get('name')),
+                empNo: empNoInput,
+                position: formData.get('position') || '',
+                visitorRole: formData.get('visitorRole') || 'Pelawat Biasa',
+                department: formData.get('department') || '',
+                agency: formData.get('agency') || '',
+                activities: purposeData.purposes,
+                purposes: purposeData.purposes,
+                printBW: purposeData.printBwPages > 0,
+                printBWPages: purposeData.printBwPages,
+                printBwPages: purposeData.printBwPages,
+                printColor: purposeData.printColorPages > 0,
+                printColorPages: purposeData.printColorPages,
+                comment: purposeData.comment,
+                timestamp: Date.now()
             };
 
             const btn = form.querySelector('button[type="submit"]');
             let oriTxt = "Daftar Kehadiran";
-            if(btn) {
+            if (btn) {
                 oriTxt = btn.innerText;
-                btn.innerText = "Menyimpan..."; 
+                btn.innerText = "Menyimpan...";
                 btn.disabled = true;
             }
 
             try {
                 const visitorsCol = collection(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors');
                 await addDoc(visitorsCol, newVisitor);
-                
-                if(btn) {
-                    btn.innerText = oriTxt; 
+
+                if (btn) {
+                    btn.innerText = oriTxt;
                     btn.disabled = false;
                 }
                 form.reset();
+                resetPurposeFields('returning');
                 hideModal('modal-returning-visitor');
-                
-                if (window.targetRegistrationType === 'guest') {
-                    state.role = 'visitor';
-                    state.selectedDate = selectedVisitDate;
-                    state.calendarDate = new Date(selectedVisitDate);
-                    window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya direkodkan!", () => {
+
+                window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya! Data direkodkan.", () => {
+                    if (window.targetRegistrationType === 'guest') {
+                        state.role = 'visitor';
+                        state.selectedDate = selectedVisitDate;
+                        state.calendarDate = new Date(selectedVisitDate);
                         switchView('dashboard');
-                    });
-                } else {
-                    state.selectedDate = selectedVisitDate;
-                    state.calendarDate = new Date(selectedVisitDate);
-                    window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya direkodkan!", () => {
+                    } else {
+                        state.selectedDate = selectedVisitDate;
+                        state.calendarDate = new Date(selectedVisitDate);
                         updateDashboardUI();
-                    });
-                }
+                    }
+                });
             } catch (err) {
                 console.error(err);
-                if(btn) {
-                    btn.innerText = oriTxt; 
+                if (btn) {
+                    btn.innerText = oriTxt;
                     btn.disabled = false;
                 }
                 showSystemError(`Gagal Menyimpan Data (${err.code}). Pastikan Rules Firestore anda adalah 'true'.`);
+            }
+        };
+
+        // --- Pengesahan ID & Pinda Aktiviti Pelawat (Hari Ini Sahaja) ---
+        window.openVerifyVisitorIdModal = function(recordId) {
+            const recInput = document.getElementById('verify-visitor-record-id');
+            const idInput = document.getElementById('verify-visitor-id-input');
+            const errBox = document.getElementById('verify-visitor-error');
+
+            if (recInput) recInput.value = recordId;
+            if (idInput) idInput.value = '';
+            if (errBox) errBox.classList.add('hidden');
+
+            showModal('modal-verify-visitor-id');
+            safeCreateIcons();
+            setTimeout(() => { if (idInput) idInput.focus(); }, 100);
+        };
+
+        window.handleVerifyVisitorId = function(e) {
+            e.preventDefault();
+            const recordId = document.getElementById('verify-visitor-record-id')?.value || '';
+            const enteredId = (document.getElementById('verify-visitor-id-input')?.value || '').trim();
+            const errBox = document.getElementById('verify-visitor-error');
+            const errText = document.getElementById('verify-visitor-error-text');
+
+            const visitor = state.visitors.find(v => v.id === recordId);
+            if (!visitor) {
+                hideModal('modal-verify-visitor-id');
+                window.showInfoPopup("Rekod pelawat tidak dijumpai.", null);
+                return;
+            }
+
+            const storedId = (visitor.empNo || '').trim();
+            if (!enteredId || enteredId.toLowerCase() !== storedId.toLowerCase()) {
+                if (errText) errText.innerText = 'No Pekerja / ID tidak sepadan dengan rekod ini.';
+                if (errBox) errBox.classList.remove('hidden');
+                return;
+            }
+
+            hideModal('modal-verify-visitor-id');
+            window.openVisitorEditActivityModal(recordId, false);
+        };
+
+        window.openVisitorEditActivityModal = function(recordId, showBanner = false) {
+            const visitor = state.visitors.find(v => v.id === recordId);
+            if (!visitor) return;
+
+            const bannerEl = document.getElementById('visitor-edit-banner');
+            if (bannerEl) {
+                if (showBanner) bannerEl.classList.remove('hidden');
+                else bannerEl.classList.add('hidden');
+            }
+
+            document.getElementById('visitor-edit-id').value = visitor.id;
+            document.getElementById('ve-name').innerText = window.toTitleCase(visitor.name) || '-';
+            document.getElementById('ve-empNo').innerText = visitor.empNo || '-';
+            const empNoWrap = document.getElementById('ve-empNo-wrap');
+            if (empNoWrap) {
+                if (state.role === 'admin') empNoWrap.classList.remove('hidden');
+                else empNoWrap.classList.add('hidden');
+            }
+            document.getElementById('ve-position').innerText = visitor.position || '-';
+            const agensi = visitor.agency ? ` - ${visitor.agency}` : '';
+            document.getElementById('ve-department').innerText = `${visitor.department || '-'}${agensi}`;
+
+            const dateParts = visitor.date ? visitor.date.split('-') : [];
+            const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : (visitor.date || todayStr);
+            document.getElementById('ve-date').innerText = formattedDate;
+
+            // Isi checkbox tujuan & cetakan sedia ada
+            resetPurposeFields('visitorEdit');
+            const form = document.getElementById('form-visitor-edit-activity');
+            const existingPurposes = Array.isArray(visitor.activities)
+                ? [...visitor.activities]
+                : (Array.isArray(visitor.purposes) ? [...visitor.purposes] : []);
+            const bwPages = Number(visitor.printBWPages) || Number(visitor.printBwPages) || 0;
+            const colorPages = Number(visitor.printColorPages) || Number(visitor.colorPrintPages) || (visitor.printColor ? (Number(visitor.printPages) || 0) : 0);
+
+            if ((bwPages > 0 || colorPages > 0) && !existingPurposes.includes('Membuat cetakan dokumen')) {
+                existingPurposes.push('Membuat cetakan dokumen');
+            }
+
+            if (form) {
+                form.querySelectorAll('input[name="purpose"]').forEach(cb => {
+                    cb.checked = existingPurposes.includes(cb.value);
+                });
+            }
+
+            const bwEl = document.getElementById('visitorEdit-printBwPages');
+            const colorEl = document.getElementById('visitorEdit-printColorPages');
+            const commentEl = document.getElementById('visitorEdit-comment');
+
+            if (bwEl) bwEl.value = String(bwPages);
+            if (colorEl) colorEl.value = String(colorPages);
+            if (commentEl) commentEl.value = visitor.comment || '';
+
+            window.renderPrintSummary('visitorEdit');
+            window.updatePurposeState('visitorEdit');
+
+            showModal('modal-visitor-edit-activity');
+            safeCreateIcons();
+        };
+
+        window.handleVisitorEditActivitySubmit = async function(e) {
+            e.preventDefault();
+            const recordId = document.getElementById('visitor-edit-id')?.value || '';
+            if (!recordId) return;
+
+            const purposeData = extractAndValidatePurpose('visitorEdit');
+            if (!purposeData.valid) {
+                window.showInfoPopup(purposeData.error, null);
+                return;
+            }
+
+            // Kemaskini HANYA medan tujuan / aktiviti sahaja (maklumat peribadi & tarikh tidak disentuh)
+            const updatedActivity = {
+                activities: purposeData.purposes,
+                purposes: purposeData.purposes,
+                hasPrint: purposeData.printBwPages > 0 || purposeData.printColorPages > 0,
+                printBW: purposeData.printBwPages > 0,
+                printBWPages: purposeData.printBwPages,
+                printBwPages: purposeData.printBwPages,
+                printColor: purposeData.printColorPages > 0,
+                printColorPages: purposeData.printColorPages,
+                printPages: purposeData.printColorPages,
+                comment: purposeData.comment,
+                otherPurpose: purposeData.comment
+            };
+
+            const btn = document.getElementById('btn-save-visitor-activity');
+            let oriTxt = "Simpan Pindaan Aktiviti";
+            if (btn) {
+                oriTxt = btn.innerText;
+                btn.innerText = "Menyimpan...";
+                btn.disabled = true;
+            }
+
+            try {
+                const docReference = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors', recordId);
+                await updateDoc(docReference, updatedActivity);
+                if (btn) {
+                    btn.innerText = oriTxt;
+                    btn.disabled = false;
+                }
+                hideModal('modal-visitor-edit-activity');
+                window.showInfoPopup("Maklumat tujuan lawatan / aktiviti berjaya dikemas kini.", null);
+            } catch (err) {
+                if (btn) {
+                    btn.innerText = oriTxt;
+                    btn.disabled = false;
+                }
+                showSystemError(`Gagal Mengemaskini Aktiviti (${err.code}).`);
             }
         };
 
@@ -1840,25 +2663,69 @@
 
         window.showAddAnnouncementForm = function() {
             const container = document.getElementById('form-announcement-container');
-            if(container) {
+            if (container) {
                 container.classList.remove('hidden');
                 document.getElementById('announce-id').value = '';
                 document.getElementById('announce-title').value = '';
                 const sizeEl = document.getElementById('announce-title-size');
-                if(sizeEl) sizeEl.value = 'text-lg sm:text-xl';
+                if (sizeEl) sizeEl.value = 'text-lg sm:text-xl';
                 document.getElementById('announce-content').innerHTML = '';
                 document.getElementById('btn-save-announce').innerText = "Simpan Hebahan";
+                window.toggleInlineLinkBar(false);
                 document.getElementById('announce-title').focus();
             }
         };
 
         window.hideAddAnnouncementForm = function() {
             const container = document.getElementById('form-announcement-container');
-            if(container) {
+            if (container) {
                 container.classList.add('hidden');
                 document.getElementById('form-announcement').reset();
                 document.getElementById('announce-content').innerHTML = '';
+                window.toggleInlineLinkBar(false);
             }
+        };
+
+        window.toggleInlineLinkBar = function(forceState) {
+            const bar = document.getElementById('announce-link-bar');
+            const urlInput = document.getElementById('announce-link-url');
+            if (!bar) return;
+
+            const shouldShow = typeof forceState === 'boolean' ? forceState : bar.classList.contains('hidden');
+            if (shouldShow) {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0) {
+                    state.savedSelectionRange = sel.getRangeAt(0).cloneRange();
+                }
+                bar.classList.remove('hidden');
+                if (urlInput) {
+                    urlInput.value = 'https://';
+                    setTimeout(() => urlInput.focus(), 50);
+                }
+            } else {
+                bar.classList.add('hidden');
+                if (urlInput) urlInput.value = '';
+                state.savedSelectionRange = null;
+            }
+        };
+
+        window.applyInlineLink = function() {
+            const urlInput = document.getElementById('announce-link-url');
+            const editor = document.getElementById('announce-content');
+            const url = (urlInput?.value || '').trim();
+            if (!url || url === 'https://') {
+                window.toggleInlineLinkBar(false);
+                return;
+            }
+
+            if (editor) editor.focus();
+            if (state.savedSelectionRange) {
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(state.savedSelectionRange);
+            }
+            document.execCommand('createLink', false, url);
+            window.toggleInlineLinkBar(false);
         };
 
         window.saveAnnouncement = async function(e) {
@@ -1869,39 +2736,37 @@
             const titleSize = sizeEl ? sizeEl.value : 'text-lg sm:text-xl';
             const content = document.getElementById('announce-content').innerHTML;
 
-            if(!content.trim()) {
+            if (!content.trim()) {
                 window.showInfoPopup("Sila masukkan kandungan pengumuman.", null);
                 return;
             }
 
             try {
                 if (id) {
-                    // Update existing
                     const docRef = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'announcements', id);
                     await updateDoc(docRef, { title: title, content: content, titleSize: titleSize });
                 } else {
-                    // Add new
                     const colRef = collection(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'announcements');
                     await addDoc(colRef, { title: title, content: content, titleSize: titleSize, timestamp: Date.now() });
                 }
                 hideAddAnnouncementForm();
-            } catch(err) {
+            } catch (err) {
                 showSystemError(`Gagal menyimpan pengumuman (${err.code}).`);
             }
         };
 
         window.editAnnouncement = function(id) {
             const ann = state.announcements.find(a => a.id === id);
-            if(!ann) return;
-            
+            if (!ann) return;
+
             document.getElementById('announce-id').value = ann.id;
             document.getElementById('announce-title').value = ann.title;
             const sizeEl = document.getElementById('announce-title-size');
-            if(sizeEl) sizeEl.value = ann.titleSize || 'text-lg sm:text-xl';
+            if (sizeEl) sizeEl.value = ann.titleSize || 'text-lg sm:text-xl';
             document.getElementById('announce-content').innerHTML = ann.content;
-            
+
             const container = document.getElementById('form-announcement-container');
-            if(container) container.classList.remove('hidden');
+            if (container) container.classList.remove('hidden');
             document.getElementById('btn-save-announce').innerText = "Kemaskini Hebahan";
             document.getElementById('announce-title').focus();
         };
@@ -1911,7 +2776,7 @@
                 try {
                     const docRef = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'announcements', id);
                     await deleteDoc(docRef);
-                } catch(err) {
+                } catch (err) {
                     showSystemError(`Gagal memadam pengumuman (${err.code}).`);
                 }
             });
@@ -1923,19 +2788,19 @@
 
         window.renderAnnouncements = function() {
             const listEl = document.getElementById('announcement-list');
-            if(!listEl) return;
-            
+            if (!listEl) return;
+
             listEl.innerHTML = '';
 
             const btnAdd = document.getElementById('btn-add-announcement');
-            if(state.role === 'admin') {
-                if(btnAdd) btnAdd.classList.remove('hidden');
+            if (state.role === 'admin') {
+                if (btnAdd) btnAdd.classList.remove('hidden');
             } else {
-                if(btnAdd) btnAdd.classList.add('hidden');
+                if (btnAdd) btnAdd.classList.add('hidden');
                 hideAddAnnouncementForm();
             }
 
-            if(state.announcements.length === 0) {
+            if (state.announcements.length === 0) {
                 listEl.innerHTML = `<div class="text-center p-8 text-gray-400 font-bold uppercase tracking-widest text-xs">Tiada pengumuman setakat ini.</div>`;
                 return;
             }
@@ -1945,7 +2810,7 @@
                 const dateStr = `${d.getDate()} ${getMonthShort(d.getMonth())} ${d.getFullYear()}`;
                 let adminActions = '';
                 const titleSizeClass = a.titleSize || 'text-lg sm:text-xl';
-                
+
                 if (state.role === 'admin') {
                     adminActions = `
                         <div class="flex items-center gap-1.5 ml-3 border-l border-gray-200 pl-3">
@@ -1969,16 +2834,16 @@
                     </div>
                 `;
             });
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         window.updateAnnouncementWidget = function() {
             const titleEl = document.getElementById('widget-announce-title');
             const dateEl = document.getElementById('widget-announce-date');
-            
-            if(!titleEl || !dateEl) return;
 
-            if(state.announcements.length > 0) {
+            if (!titleEl || !dateEl) return;
+
+            if (state.announcements.length > 0) {
                 titleEl.innerText = state.announcements[0].title;
                 const d = new Date(state.announcements[0].timestamp);
                 dateEl.innerText = `${d.getDate()} ${getMonthShort(d.getMonth())} ${d.getFullYear()}`;
@@ -1991,45 +2856,43 @@
         // --- Navigation ---
         window.switchView = function(viewName) {
             state.view = viewName;
-            
+
             const views = ['view-guest-form', 'view-dashboard', 'view-print'];
             views.forEach(id => {
                 const el = document.getElementById(id);
-                if(el) el.classList.add('hidden');
+                if (el) el.classList.add('hidden');
             });
-            
+
             if (viewName === 'login' || viewName === 'dashboard') {
                 const dashEl = document.getElementById('view-dashboard');
-                if(dashEl) dashEl.classList.remove('hidden');
+                if (dashEl) dashEl.classList.remove('hidden');
                 updateDashboardUI();
-            }
-            else if (viewName === 'guestForm') {
+            } else if (viewName === 'guestForm') {
                 const guestEl = document.getElementById('view-guest-form');
-                if(guestEl) guestEl.classList.remove('hidden');
-            }
-            else if (viewName === 'print') {
+                if (guestEl) guestEl.classList.remove('hidden');
+            } else if (viewName === 'print') {
                 const printEl = document.getElementById('view-print');
-                if(printEl) printEl.classList.remove('hidden');
+                if (printEl) printEl.classList.remove('hidden');
             }
         };
 
-        window.showModal = function(id) { 
-            if(id === 'modal-register') {
+        window.showModal = function(id) {
+            if (id === 'modal-register') {
                 const adminDateEl = document.getElementById('admin-visit-date');
-                if(adminDateEl) adminDateEl.value = todayStr; 
+                if (adminDateEl) adminDateEl.value = todayStr;
             }
             const modalEl = document.getElementById(id);
-            if(modalEl) modalEl.classList.remove('hidden'); 
+            if (modalEl) modalEl.classList.remove('hidden');
         };
-        
-        window.hideModal = function(id) { 
+
+        window.hideModal = function(id) {
             const modalEl = document.getElementById(id);
-            if(modalEl) modalEl.classList.add('hidden'); 
+            if (modalEl) modalEl.classList.add('hidden');
         };
 
         window.openAhliModal = function() {
             const searchInputEl = document.getElementById('search-settings-name');
-            if(searchInputEl) searchInputEl.value = '';
+            if (searchInputEl) searchInputEl.value = '';
             renderAhliTable();
             showModal('modal-ahli');
         };
@@ -2040,18 +2903,24 @@
             const successMsgEl = document.getElementById('setting-successMsg');
             const maxRecEl = document.getElementById('setting-maxRecords');
             const adminPassEl = document.getElementById('setting-admin-pass');
-            
-            if(titleEl) titleEl.value = state.appTitle;
-            if(subTitleEl) subTitleEl.value = state.appSubtitle;
-            if(successMsgEl) successMsgEl.value = state.settings.successMsg;
-            if(maxRecEl) maxRecEl.value = state.settings.maxRecords;
-            if(adminPassEl) adminPassEl.value = state.settings.adminPassword || 'pustakaMtib';
-            
+
+            if (titleEl) titleEl.value = state.appTitle;
+            if (subTitleEl) subTitleEl.value = state.appSubtitle;
+            if (successMsgEl) successMsgEl.value = state.settings.successMsg;
+            if (maxRecEl) maxRecEl.value = state.settings.maxRecords;
+            if (adminPassEl) {
+                adminPassEl.value = state.settings.adminPassword || 'pustakaMtib';
+                adminPassEl.type = 'password';
+                const eyeIcon = document.getElementById('eye-icon-settings');
+                if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+
             showModal('modal-settings');
+            safeCreateIcons();
         };
 
         window.handleLogout = function() {
-            state.role = 'visitor'; 
+            state.role = 'visitor';
             switchView('dashboard');
             updateDashboardUI();
         };
@@ -2060,10 +2929,10 @@
         window.openStatsModal = function() {
             const statFilter = document.getElementById('modal-stat-filter');
             const monthPicker = document.getElementById('top-month-picker');
-            
-            if(statFilter) statFilter.value = state.statsFilter;
-            if(monthPicker) monthPicker.value = todayStr.substring(0, 7); 
-            
+
+            if (statFilter) statFilter.value = state.statsFilter;
+            if (monthPicker && !monthPicker.value) monthPicker.value = todayStr.substring(0, 7);
+
             updateStatsModal();
             showModal('modal-stats');
         };
@@ -2072,59 +2941,59 @@
             const filterEl = document.getElementById('modal-stat-filter');
             const filter = filterEl ? filterEl.value : 'month';
             state.statsFilter = filter;
-            
-            const monthPicker = document.getElementById('top-month-picker');
-            const topMonth = monthPicker && monthPicker.value ? monthPicker.value : todayStr.substring(0,7); 
 
-            // Sync Text Option "Bulan Ini"
+            const monthPicker = document.getElementById('top-month-picker');
+            const topMonth = monthPicker && monthPicker.value ? monthPicker.value : todayStr.substring(0, 7);
+
+            // Sync teks pilihan pertama dengan bulan yang dipilih
             if (filterEl && filterEl.options[0]) {
                 const monthNames = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
                 const parts = topMonth.split('-');
-                if(parts.length === 2) {
+                if (parts.length === 2) {
                     const mName = monthNames[parseInt(parts[1], 10) - 1];
                     filterEl.options[0].text = `Bulan: ${mName} ${parts[0]}`;
                 }
             }
 
-            renderStats(); 
+            renderStats();
 
             let total = 0;
-            if(filter === 'month') {
+            if (filter === 'month') {
                 total = state.visitors.filter(v => v.date && v.date.startsWith(topMonth)).length;
-            } else if(filter === 'week') {
+            } else if (filter === 'week') {
                 total = state.visitors.filter(v => isWithinLast7Days(v.date)).length;
             } else {
                 total = state.visitors.length;
             }
-            
-            const totalEl = document.getElementById('modal-stat-total');
-            if(totalEl) totalEl.innerText = total;
 
-            const monthData = state.visitors.filter(v => 
-                v.date && v.date.startsWith(topMonth) && 
+            const totalEl = document.getElementById('modal-stat-total');
+            if (totalEl) totalEl.innerText = total;
+
+            const monthData = state.visitors.filter(v =>
+                v.date && v.date.startsWith(topMonth) &&
                 v.visitorRole !== 'Urusetia Pusat Sumber'
             );
-            
+
             const counts = {};
             monthData.forEach(v => {
-                const nameKey = v.name ? v.name.trim().toUpperCase() : 'UNKNOWN';
+                const nameKey = v.name ? String(v.name).trim().toUpperCase() : 'UNKNOWN';
                 const dept = v.department || 'Pelawat Luar';
                 const agency = v.agency ? ` - ${v.agency}` : '';
                 const fullKey = `${nameKey}|${dept}${agency}`;
-                
-                if(!counts[fullKey]) {
-                    counts[fullKey] = { name: v.name, category: `${dept}${agency}`, count: 0 };
+
+                if (!counts[fullKey]) {
+                    counts[fullKey] = { name: v.name || 'Tanpa Nama', category: `${dept}${agency}`, count: 0 };
                 }
                 counts[fullKey].count++;
             });
 
-            const topVisitors = Object.values(counts).sort((a,b) => b.count - a.count).slice(0, 10);
-            
+            const topVisitors = Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 10);
+
             const tbody = document.getElementById('top-visitors-body');
-            if(tbody) {
+            if (tbody) {
                 tbody.innerHTML = '';
-                
-                if(topVisitors.length === 0) {
+
+                if (topVisitors.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-gray-500 font-bold uppercase tracking-widest text-xs">Tiada rekod pada bulan yang dipilih.</td></tr>';
                 } else {
                     topVisitors.forEach((v, index) => {
@@ -2132,7 +3001,7 @@
                         tbody.innerHTML += `
                             <tr class="${bgClass} border-b border-gray-100 hover:bg-gray-100 transition-colors">
                                 <td class="p-3 text-center font-bold text-gray-800">${index + 1}</td>
-                                <td class="p-3 font-bold text-gray-900">${window.toTitleCase(v.name || 'Tiada Nama')}</td>
+                                <td class="p-3 font-bold text-gray-900">${window.toTitleCase(v.name)}</td>
                                 <td class="p-3 text-[11px] font-bold text-gray-600">${v.category}</td>
                                 <td class="p-3 text-center font-bold text-blue-600 text-lg">${v.count}</td>
                             </tr>
@@ -2144,37 +3013,37 @@
 
         window.generateTopVisitorsReport = function() {
             const monthPicker = document.getElementById('top-month-picker');
-            const topMonth = monthPicker && monthPicker.value ? monthPicker.value : todayStr.substring(0,7); 
-            
-            const monthData = state.visitors.filter(v => 
-                v.date && v.date.startsWith(topMonth) && 
+            const topMonth = monthPicker && monthPicker.value ? monthPicker.value : todayStr.substring(0, 7);
+
+            const monthData = state.visitors.filter(v =>
+                v.date && v.date.startsWith(topMonth) &&
                 v.visitorRole !== 'Urusetia Pusat Sumber'
             );
-            
+
             const counts = {};
             monthData.forEach(v => {
-                const nameKey = v.name ? v.name.trim().toUpperCase() : 'UNKNOWN';
+                const nameKey = v.name ? String(v.name).trim().toUpperCase() : 'UNKNOWN';
                 const dept = v.department || 'Pelawat Luar';
                 const agency = v.agency ? ` - ${v.agency}` : '';
                 const fullKey = `${nameKey}|${dept}${agency}`;
-                
-                if(!counts[fullKey]) counts[fullKey] = { name: v.name, category: `${dept}${agency}`, count: 0 };
+
+                if (!counts[fullKey]) counts[fullKey] = { name: v.name || 'Tanpa Nama', category: `${dept}${agency}`, count: 0 };
                 counts[fullKey].count++;
             });
 
-            const topVisitors = Object.values(counts).sort((a,b) => b.count - a.count);
+            const topVisitors = Object.values(counts).sort((a, b) => b.count - a.count);
 
             const printTitle = document.getElementById('print-title');
-            if(printTitle) {
+            if (printTitle) {
                 printTitle.innerText = `Senarai Pelawat Paling Kerap Hadir (${topMonth})`;
                 printTitle.className = "text-xl mt-4 font-bold uppercase text-gray-800 tracking-wide border-b border-gray-400 inline-block pb-2";
             }
-            
+
             const printTimestamp = document.getElementById('print-timestamp');
-            if(printTimestamp) printTimestamp.innerText = new Date().toLocaleString('ms-MY');
+            if (printTimestamp) printTimestamp.innerText = new Date().toLocaleString('ms-MY');
 
             const thead = document.querySelector('#print-header-row');
-            if(thead) {
+            if (thead) {
                 thead.innerHTML = `
                     <th class="border border-gray-400 p-3 text-center w-16 bg-gray-100 font-bold uppercase text-gray-700 tracking-wider">No</th>
                     <th class="border border-gray-400 p-3 text-left bg-gray-100 font-bold uppercase text-gray-700 tracking-wider">Nama Pelawat</th>
@@ -2182,28 +3051,25 @@
                     <th class="border border-gray-400 p-3 text-center w-32 bg-gray-100 font-bold uppercase text-gray-700 tracking-wider">Jumlah Hadir</th>
                 `;
             }
-            
+
             const tbody = document.getElementById('print-body');
-            const summary = document.getElementById('print-summary');
-            if(tbody) {
+            if (tbody) {
                 tbody.innerHTML = '';
-                
+
                 if (topVisitors.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="4" class="border border-gray-400 p-6 text-center text-gray-500 font-bold">Tiada rekod dijumpai.</td></tr>`;
-                    if(summary) summary.innerText = "Jumlah Rekod: 0";
                 } else {
                     topVisitors.forEach((v, idx) => {
                         const bgClass = idx % 2 === 0 ? 'bg-white' : 'bg-gray-50';
                         tbody.innerHTML += `
                             <tr class="${bgClass}">
                                 <td class="border border-gray-400 p-3 text-center font-bold">${idx + 1}</td>
-                                <td class="border border-gray-400 p-3 font-extrabold text-base text-gray-900">${window.toTitleCase(v.name || 'Tiada Nama')}</td>
+                                <td class="border border-gray-400 p-3 font-extrabold text-base text-gray-900">${window.toTitleCase(v.name)}</td>
                                 <td class="border border-gray-400 p-3 font-bold text-gray-700">${v.category}</td>
                                 <td class="border border-gray-400 p-3 text-center font-bold text-lg">${v.count}</td>
                             </tr>
                         `;
                     });
-                    if(summary) summary.innerText = `Jumlah Senarai: ${topVisitors.length}`;
                 }
             }
 
@@ -2213,24 +3079,25 @@
 
             hideModal('modal-stats');
             switchView('print');
-            
+
             setTimeout(() => { window.print(); }, 500);
         };
 
+        // --- Profil Pelawat ---
         window.openUserProfileModal = function(empNo, name) {
             state.selectedUserProfile = { empNo, name };
-            
-            const userRecords = state.visitors.filter(v => 
-                (empNo && v.empNo === empNo) || 
+
+            const userRecords = state.visitors.filter(v =>
+                (empNo && v.empNo === empNo) ||
                 (!empNo && v.name === name)
             );
-            
+
             if (userRecords.length > 0) {
                 const latestRecord = userRecords[0];
-                document.getElementById('profile-name').innerText = window.toTitleCase(latestRecord.name || 'Tiada Nama');
+                document.getElementById('profile-name').innerText = window.toTitleCase(latestRecord.name) || '-';
                 document.getElementById('profile-id').innerText = `ID: ${latestRecord.empNo || '-'}`;
                 document.getElementById('profile-position').innerHTML = `<i data-lucide="briefcase" class="h-4 w-4 text-gray-400 mt-0.5"></i> <span>${latestRecord.position || '-'}</span>`;
-                
+
                 const agensi = latestRecord.agency ? ` - ${latestRecord.agency}` : '';
                 document.getElementById('profile-department').innerHTML = `<i data-lucide="building" class="h-4 w-4 text-gray-400 mt-0.5"></i> <span>${latestRecord.department || '-'}${agensi}</span>`;
             }
@@ -2240,7 +3107,7 @@
             document.getElementById('profile-year-picker').classList.add('hidden');
 
             renderUserProfileHistory();
-            lucide.createIcons();
+            safeCreateIcons();
             showModal('modal-user-profile');
         };
 
@@ -2272,18 +3139,18 @@
             if (!state.selectedUserProfile) return;
             const { empNo, name } = state.selectedUserProfile;
 
-            let userRecords = state.visitors.filter(v => 
-                (empNo && v.empNo === empNo) || 
+            let userRecords = state.visitors.filter(v =>
+                (empNo && v.empNo === empNo) ||
                 (!empNo && v.name === name)
             );
 
             const filterType = document.getElementById('profile-filter-type').value;
             if (filterType === 'monthly') {
                 const month = document.getElementById('profile-month-picker').value;
-                if(month) userRecords = userRecords.filter(v => v.date && v.date.startsWith(month));
+                if (month) userRecords = userRecords.filter(v => v.date && v.date.startsWith(month));
             } else if (filterType === 'yearly') {
                 const year = document.getElementById('profile-year-picker').value;
-                if(year) userRecords = userRecords.filter(v => v.date && v.date.startsWith(year));
+                if (year) userRecords = userRecords.filter(v => v.date && v.date.startsWith(year));
             }
 
             const allTimeRecordsCount = state.visitors.filter(v => (empNo && v.empNo === empNo) || (!empNo && v.name === name)).length;
@@ -2316,21 +3183,21 @@
                                 <span class="font-bold text-gray-800 text-xs sm:text-sm">${formattedDate}</span>
                                 <div class="text-[11px] font-bold text-gray-500 uppercase">${dayName}</div>
                             </td>
-                            <td class="p-3 font-medium italic text-gray-700 leading-relaxed text-[11px] sm:text-xs">"${v.comment || '-'}"</td>
+                            <td class="p-3 leading-relaxed text-[11px] sm:text-xs">${formatPurposeHtml(v, false)}</td>
                             ${actionTd}
                         </tr>
                     `;
                 });
             }
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         window.generateUserProfileReport = function() {
             if (!state.selectedUserProfile) return;
             const { empNo, name } = state.selectedUserProfile;
 
-            let userRecords = state.visitors.filter(v => 
-                (empNo && v.empNo === empNo) || 
+            let userRecords = state.visitors.filter(v =>
+                (empNo && v.empNo === empNo) ||
                 (!empNo && v.name === name)
             );
 
@@ -2338,13 +3205,13 @@
             const filterType = document.getElementById('profile-filter-type').value;
             if (filterType === 'monthly') {
                 const month = document.getElementById('profile-month-picker').value;
-                if(month) {
+                if (month) {
                     userRecords = userRecords.filter(v => v.date && v.date.startsWith(month));
                     timeTitle = `Bulan ${month}`;
                 }
             } else if (filterType === 'yearly') {
                 const year = document.getElementById('profile-year-picker').value;
-                if(year) {
+                if (year) {
                     userRecords = userRecords.filter(v => v.date && v.date.startsWith(year));
                     timeTitle = `Tahun ${year}`;
                 }
@@ -2353,15 +3220,15 @@
             userRecords.sort((a, b) => new Date(a.date) - new Date(b.date));
 
             const printTitle = document.getElementById('print-title');
-            if(printTitle) {
-                printTitle.innerHTML = `Profil: ${window.toTitleCase(name || 'Tiada Nama')} ${empNo ? `(${empNo})` : ''} - Tapisan: ${timeTitle}`;
+            if (printTitle) {
+                printTitle.innerHTML = `Profil: ${window.toTitleCase(name)} ${empNo ? `(${empNo})` : ''} - Tapisan: ${timeTitle}`;
             }
-            
+
             const printTimestamp = document.getElementById('print-timestamp');
-            if(printTimestamp) printTimestamp.innerText = new Date().toLocaleString('ms-MY');
+            if (printTimestamp) printTimestamp.innerText = new Date().toLocaleString('ms-MY');
 
             const thead = document.querySelector('#print-header-row');
-            if(thead) {
+            if (thead) {
                 thead.innerHTML = `
                     <th class="border border-gray-400 p-2 text-center w-12 bg-gray-100 font-bold">Bil.</th>
                     <th class="border border-gray-400 p-2 text-left w-32 bg-gray-100 font-bold">Tarikh</th>
@@ -2369,92 +3236,96 @@
                     <th class="border border-gray-400 p-2 text-left w-1/2 bg-gray-100 font-bold">Tujuan Lawatan</th>
                 `;
             }
-            
+
             const tbody = document.getElementById('print-body');
             if (tbody) {
-                 let html = '';
-                 if(userRecords.length === 0){
-                     html = `<tr><td colspan="4" class="border border-gray-400 p-6 text-center text-gray-500 font-bold">Tiada rekod dijumpai.</td></tr>`;
-                 } else {
-                     userRecords.forEach((v, index) => {
-                         const bgClass = index % 2 === 0 ? 'bg-white' : 'bg-gray-50';
-                         const dateParts = v.date ? v.date.split('-') : [];
-                         const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : v.date;
-                         const dayName = getDayNameMalay(v.date);
-                         const agensi = v.agency ? ` - ${v.agency}` : '';
-                         const kategoriDisplay = `${v.department || '-'}${agensi}`;
+                let html = '';
+                if (userRecords.length === 0) {
+                    html = `<tr><td colspan="4" class="border border-gray-400 p-6 text-center text-gray-500 font-bold">Tiada rekod dijumpai.</td></tr>`;
+                } else {
+                    userRecords.forEach((v, index) => {
+                        const bgClass = index % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                        const dateParts = v.date ? v.date.split('-') : [];
+                        const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : v.date;
+                        const dayName = getDayNameMalay(v.date);
+                        const agensi = v.agency ? ` - ${v.agency}` : '';
+                        const kategoriDisplay = `${v.department || '-'}${agensi}`;
 
-                         html += `<tr class="${bgClass}">
+                        html += `<tr class="${bgClass}">
                             <td class="border border-gray-400 p-2 text-center font-bold">${index + 1}</td>
                             <td class="border border-gray-400 p-2 font-bold text-center sm:text-left whitespace-nowrap">${dayName},<br/>${formattedDate}</td>
                             <td class="border border-gray-400 p-2">
                                 <strong>${v.position || '-'}</strong><br/>
                                 <span class="text-[10px] text-gray-600">${kategoriDisplay}</span>
                             </td>
-                            <td class="border border-gray-400 p-2 italic">"${v.comment}"</td>
+                            <td class="border border-gray-400 p-2">${formatPurposeHtml(v, true)}</td>
                         </tr>`;
-                     });
-                 }
-                 tbody.innerHTML = html;
+                    });
+                }
+                tbody.innerHTML = html;
             }
-            
+
             const printView = document.getElementById('view-print');
             printView.classList.remove('p-8');
-            printView.classList.add('max-w-4xl', 'mx-auto', 'py-10'); 
-            
+            printView.classList.add('max-w-4xl', 'mx-auto', 'py-10');
+
             hideModal('modal-user-profile');
             hideModal('modal-ahli');
             switchView('print');
-            setTimeout(()=>window.print(), 500);
+            setTimeout(() => window.print(), 500);
         };
 
         // --- Firebase Database Connection Logic ---
         let isDbInitialized = false;
 
         function initDatabaseConnection() {
-            if (isDbInitialized) return;
+            if (isDbInitialized || !db) return;
             isDbInitialized = true;
-            
+
             const visitorsRef = collection(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors');
             const settingsRef = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'settings', 'general');
             const announcementsRef = collection(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'announcements');
 
             onSnapshot(visitorsRef, (snapshot) => {
                 const data = [];
-                snapshot.forEach(doc => data.push({ id: doc.id, ...doc.data() }));
+                snapshot.forEach(docSnap => data.push({ id: docSnap.id, ...docSnap.data() }));
                 data.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
                 state.visitors = data;
-                
+
                 if (state.view === 'dashboard') updateDashboardUI();
-                
+
                 const dbModal = document.getElementById('modal-ahli');
                 if (dbModal && !dbModal.classList.contains('hidden')) {
                     renderAhliTable();
                 }
-                
+
                 const profileModal = document.getElementById('modal-user-profile');
                 if (profileModal && !profileModal.classList.contains('hidden')) {
                     renderUserProfileHistory();
                 }
-                
+
+                const statsModal = document.getElementById('modal-stats');
+                if (statsModal && !statsModal.classList.contains('hidden')) {
+                    updateStatsModal();
+                }
+
                 renderStats();
-                
+
                 const errorBanner = document.getElementById('system-error-banner');
-                if(errorBanner) errorBanner.classList.add('hidden'); 
-                
+                if (errorBanner) errorBanner.classList.add('hidden');
             }, (err) => {
-                isDbInitialized = false; 
+                isDbInitialized = false;
                 showSystemError(`Ralat Pangkalan Data (${err.code}): Sila pastikan Rules diset 'allow read, write: if true;' di Firebase Console.`);
             });
 
             onSnapshot(settingsRef, (docSnap) => {
-                if(docSnap.exists()){
+                if (docSnap.exists()) {
                     const data = docSnap.data();
-                    if(data.title) state.appTitle = data.title;
-                    if(data.subtitle) state.appSubtitle = data.subtitle;
-                    if(data.successMsg) state.settings.successMsg = data.successMsg;
-                    if(data.maxRecords) state.settings.maxRecords = data.maxRecords;
-                    if(data.adminPassword) state.settings.adminPassword = data.adminPassword;
+                    if (data.title) state.appTitle = data.title;
+                    if (data.subtitle) state.appSubtitle = data.subtitle;
+                    if (data.successMsg) state.settings.successMsg = data.successMsg;
+                    if (data.maxRecords) state.settings.maxRecords = data.maxRecords;
+                    if (data.adminPassword) state.settings.adminPassword = data.adminPassword;
                     updateAppTitles();
                     updateDashboardUI();
                 }
@@ -2462,64 +3333,42 @@
 
             onSnapshot(announcementsRef, (snapshot) => {
                 state.announcements = [];
-                snapshot.forEach(doc => state.announcements.push({ id: doc.id, ...doc.data() }));
+                snapshot.forEach(docSnap => state.announcements.push({ id: docSnap.id, ...docSnap.data() }));
                 state.announcements.sort((a, b) => b.timestamp - a.timestamp);
-                
+
                 updateAnnouncementWidget();
-                if (!document.getElementById('modal-announcement').classList.contains('hidden')) {
+                const annModal = document.getElementById('modal-announcement');
+                if (annModal && !annModal.classList.contains('hidden')) {
                     renderAnnouncements();
                 }
             });
         }
 
-        // --- Firebase Auth ---
-        const initAuth = async () => {
-            try {
-                await signInAnonymously(auth);
-            } catch (err) {
-                console.warn("Auth Gagal, cuba sambung terus ke pangkalan data...", err);
-                initDatabaseConnection(); 
-            }
-        };
-        initAuth();
-
-        onAuthStateChanged(auth, (user) => {
-            state.user = user;
-            if (user) {
-                initDatabaseConnection();
-            }
-        });
-
-        // --- Forms Submission ---
+        // --- Forms Submission (Admin & Pelawat Baru) ---
         window.saveSettings = async function(e) {
             e.preventDefault();
             const newTitle = document.getElementById('setting-title')?.value || state.appTitle;
             const newSubtitle = document.getElementById('setting-subtitle')?.value || state.appSubtitle;
             const newSuccessMsg = document.getElementById('setting-successMsg')?.value || state.settings.successMsg;
             const newMaxRecords = document.getElementById('setting-maxRecords')?.value || 'all';
-            const passInput = document.getElementById('setting-admin-pass')?.value;
-            
+            const newAdminPass = document.getElementById('setting-admin-pass')?.value || state.settings.adminPassword || 'pustakaMtib';
+
             try {
                 const settingsRef = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'settings', 'general');
-                
-                const payload = { 
-                    title: newTitle, 
+
+                await setDoc(settingsRef, {
+                    title: newTitle,
                     subtitle: newSubtitle,
                     successMsg: newSuccessMsg,
-                    maxRecords: newMaxRecords
-                };
+                    maxRecords: newMaxRecords,
+                    adminPassword: newAdminPass
+                }, { merge: true });
 
-                if (passInput && passInput.trim() !== '') {
-                    payload.adminPassword = passInput.trim();
-                }
-                
-                await setDoc(settingsRef, payload, { merge: true });
-                
                 hideModal('modal-settings');
-                window.showInfoPopup("Konfigurasi Sistem Berjaya Dikemaskini.", null);
-                document.getElementById('setting-admin-pass').value = '';
+                window.showInfoPopup("Tetapan sistem berjaya disimpan.", null);
             } catch (err) {
                 console.error("Gagal menyimpan tetapan. Ralat: " + err.code);
+                showSystemError(`Gagal menyimpan tetapan (${err.code}).`);
             }
         };
 
@@ -2532,8 +3381,14 @@
             if (pass === currentPass) {
                 state.role = 'admin';
                 hideModal('modal-admin-login');
-                updateDashboardUI(); 
-                if(passInput) passInput.value = '';
+                updateDashboardUI();
+                if (passInput) {
+                    passInput.value = '';
+                    passInput.type = 'password';
+                    const eyeIcon = document.getElementById('eye-icon-login');
+                    if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
+                    safeCreateIcons();
+                }
             } else {
                 window.showInfoPopup("Kata Laluan tidak sah. Sila cuba lagi.", () => {
                     if (passInput) {
@@ -2546,70 +3401,81 @@
 
         window.processRegistration = async function(e, formId, isGuestForm) {
             e.preventDefault();
-            
+
             const form = document.getElementById(formId);
-            if(!form) return;
-            
+            if (!form) return;
+
+            const prefix = isGuestForm ? 'guest' : 'admin';
+            const purposeData = extractAndValidatePurpose(prefix);
+            if (!purposeData.valid) {
+                window.showInfoPopup(purposeData.error, null);
+                return;
+            }
+
             const formData = new FormData(form);
-            const selectedVisitDate = formData.get('visit_date') || form.elements['visit_date']?.value || todayStr;
-            const nameVal = formData.get('name') || form.elements['name']?.value || '';
-            const empNoVal = formData.get('empNo') || form.elements['empNo']?.value || '';
+            const selectedVisitDate = formData.get('visit_date') || todayStr;
 
             const newVisitor = {
                 date: selectedVisitDate,
-                name: window.toTitleCase(nameVal),
-                empNo: empNoVal,
-                position: formData.get('position') || form.elements['position']?.value || '',
-                visitorRole: formData.get('visitorRole') || form.elements['visitorRole']?.value || 'Pelawat Biasa',
-                department: formData.get('department') || form.elements['department']?.value || '',
-                agency: formData.get('agency') || form.elements['agency']?.value || '',
-                comment: formData.get('comment') || form.elements['comment']?.value || '',
-                timestamp: Date.now() 
+                name: window.toTitleCase(formData.get('name')),
+                empNo: (formData.get('empNo') || '').trim(),
+                position: formData.get('position') || '',
+                visitorRole: formData.get('visitorRole') || 'Pelawat Biasa',
+                department: formData.get('department') || '',
+                agency: formData.get('agency') || '',
+                activities: purposeData.purposes,
+                purposes: purposeData.purposes,
+                printBW: purposeData.printBwPages > 0,
+                printBWPages: purposeData.printBwPages,
+                printBwPages: purposeData.printBwPages,
+                printColor: purposeData.printColorPages > 0,
+                printColorPages: purposeData.printColorPages,
+                comment: purposeData.comment,
+                timestamp: Date.now()
             };
 
             const btn = form.querySelector('button[type="submit"]');
             let oriTxt = "Simpan";
-            if(btn) {
+            if (btn) {
                 oriTxt = btn.innerText;
-                btn.innerText = "Menyimpan..."; 
+                btn.innerText = "Menyimpan...";
                 btn.disabled = true;
             }
 
             try {
                 const visitorsCol = collection(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors');
                 await addDoc(visitorsCol, newVisitor);
-                
-                if(btn) {
-                    btn.innerText = oriTxt; 
+
+                if (btn) {
+                    btn.innerText = oriTxt;
                     btn.disabled = false;
                 }
                 form.reset();
+                resetPurposeFields(prefix);
 
                 const deptSelect = form.querySelector('select[name="department"]');
-                if(deptSelect) {
+                if (deptSelect) {
                     if (isGuestForm) window.toggleAgencyInput(deptSelect, 'guest-agency');
                     else window.toggleAgencyInput(deptSelect, 'admin-agency');
                 }
 
-                if (isGuestForm) {
-                    state.role = 'visitor';
-                    state.selectedDate = selectedVisitDate;
-                    state.calendarDate = new Date(selectedVisitDate);
-                    window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya direkodkan!", () => {
+                window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya! Data direkodkan.", () => {
+                    if (isGuestForm) {
+                        state.role = 'visitor';
+                        state.selectedDate = selectedVisitDate;
+                        state.calendarDate = new Date(selectedVisitDate);
                         switchView('dashboard');
-                    });
-                } else {
-                    hideModal('modal-register');
-                    state.selectedDate = selectedVisitDate;
-                    state.calendarDate = new Date(selectedVisitDate);
-                    window.showInfoPopup(state.settings.successMsg || "Pendaftaran berjaya direkodkan!", () => {
+                    } else {
+                        hideModal('modal-register');
+                        state.selectedDate = selectedVisitDate;
+                        state.calendarDate = new Date(selectedVisitDate);
                         updateDashboardUI();
-                    });
-                }
+                    }
+                });
             } catch (err) {
                 console.error(err);
-                if(btn) {
-                    btn.innerText = oriTxt; 
+                if (btn) {
+                    btn.innerText = oriTxt;
                     btn.disabled = false;
                 }
                 showSystemError(`Gagal Menyimpan Data (${err.code}). Pastikan Rules Firestore anda adalah 'true'.`);
@@ -2619,20 +3485,34 @@
         window.handleEditSubmit = async function(e) {
             e.preventDefault();
             const idInput = document.getElementById('edit-id');
-            if(!idInput) return;
+            if (!idInput) return;
             const id = idInput.value;
-            
+
+            const purposeData = extractAndValidatePurpose('edit');
+            if (!purposeData.valid) {
+                window.showInfoPopup(purposeData.error, null);
+                return;
+            }
+
             const updatedData = {
                 date: document.getElementById('edit-date')?.value || todayStr,
                 name: window.toTitleCase(document.getElementById('edit-name')?.value || ''),
-                empNo: document.getElementById('edit-empNo')?.value || '',
+                empNo: (document.getElementById('edit-empNo')?.value || '').trim(),
                 visitorRole: document.getElementById('edit-visitorRole')?.value || 'Pelawat Biasa',
                 position: document.getElementById('edit-position')?.value || '',
                 department: document.getElementById('edit-department')?.value || '',
                 agency: document.getElementById('edit-agency')?.value || '',
-                comment: document.getElementById('edit-comment')?.value || ''
+                activities: purposeData.purposes,
+                purposes: purposeData.purposes,
+                printBW: purposeData.printBwPages > 0,
+                printBWPages: purposeData.printBwPages,
+                printBwPages: purposeData.printBwPages,
+                printColor: purposeData.printColorPages > 0,
+                printColorPages: purposeData.printColorPages,
+                printPages: purposeData.printColorPages,
+                comment: purposeData.comment
             };
-            
+
             try {
                 const docReference = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors', id);
                 await updateDoc(docReference, updatedData);
@@ -2644,21 +3524,21 @@
 
         window.deleteVisitorWrapper = function() {
             const idInput = document.getElementById('edit-id');
-            if(!idInput) return;
+            if (!idInput) return;
             const id = idInput.value;
-            
-            hideModal('modal-edit'); 
-            
+
+            hideModal('modal-edit');
+
             customConfirm("AMARAN: Adakah anda pasti untuk memadam rekod pelawat ini? Data yang dipadam tidak boleh dikembalikan.", async () => {
                 try {
                     const docReference = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors', id);
                     await deleteDoc(docReference);
-                    
+
                     const dbModal = document.getElementById('modal-ahli');
                     if (dbModal && !dbModal.classList.contains('hidden')) {
-                        renderAhliTable(); 
+                        renderAhliTable();
                     }
-                } catch(err) { 
+                } catch (err) {
                     showSystemError(`Gagal Memadam Data (${err.code}).`);
                 }
             });
@@ -2669,41 +3549,72 @@
                 try {
                     const docReference = doc(db, 'artifacts', 'tamu-pusat-sumber-6dfbc', 'public', 'data', 'visitors', id);
                     await deleteDoc(docReference);
-                    renderAhliTable(); 
-                } catch(err) { 
+                    renderAhliTable();
+                } catch (err) {
                     showSystemError(`Gagal Memadam Data (${err.code}).`);
                 }
             });
         };
 
         window.openEditModal = function(id) {
-            hideModal('modal-user-profile'); // Pastikan profile tertutup supaya edit tidak berlapis
-            
+            hideModal('modal-user-profile');
+
             const visitor = state.visitors.find(v => v.id === id);
             if (!visitor) return;
-            
-            const editId = document.getElementById('edit-id'); if(editId) editId.value = visitor.id;
-            const editDate = document.getElementById('edit-date'); if(editDate) editDate.value = visitor.date || todayStr;
-            const editName = document.getElementById('edit-name'); if(editName) editName.value = visitor.name || '';
-            const editEmpNo = document.getElementById('edit-empNo'); if(editEmpNo) editEmpNo.value = visitor.empNo || '';
-            const editVisitorRole = document.getElementById('edit-visitorRole'); if(editVisitorRole) editVisitorRole.value = visitor.visitorRole || 'Pelawat Biasa';
-            const editPosition = document.getElementById('edit-position'); if(editPosition) editPosition.value = visitor.position || '';
-            const editComment = document.getElementById('edit-comment'); if(editComment) editComment.value = visitor.comment || '';
-            
+
+            const editId = document.getElementById('edit-id'); if (editId) editId.value = visitor.id;
+            const editDate = document.getElementById('edit-date'); if (editDate) editDate.value = visitor.date || todayStr;
+            const editName = document.getElementById('edit-name'); if (editName) editName.value = visitor.name || '';
+            const editEmpNo = document.getElementById('edit-empNo'); if (editEmpNo) editEmpNo.value = visitor.empNo || '';
+            const editVisitorRole = document.getElementById('edit-visitorRole'); if (editVisitorRole) editVisitorRole.value = visitor.visitorRole || 'Pelawat Biasa';
+            const editPosition = document.getElementById('edit-position'); if (editPosition) editPosition.value = visitor.position || '';
+
             const deptSelect = document.getElementById('edit-department');
-            if(deptSelect) deptSelect.value = visitor.department || '';
-            
+            if (deptSelect) deptSelect.value = visitor.department || '';
+
             const agencyInput = document.getElementById('edit-agency');
-            if(agencyInput) agencyInput.value = visitor.agency || '';
-            
-            if(deptSelect) window.toggleAgencyInput(deptSelect, 'edit-agency');
+            if (agencyInput) agencyInput.value = visitor.agency || '';
+
+            if (deptSelect) window.toggleAgencyInput(deptSelect, 'edit-agency');
+
+            // Isi checkbox tujuan & cetakan (serasi dengan rekod lama)
+            resetPurposeFields('edit');
+            const editForm = document.getElementById('form-edit');
+            const existingPurposes = Array.isArray(visitor.activities)
+                ? [...visitor.activities]
+                : (Array.isArray(visitor.purposes) ? [...visitor.purposes] : []);
+            const bwPages = Number(visitor.printBWPages) || Number(visitor.printBwPages) || 0;
+            const colorPages = Number(visitor.printColorPages) || Number(visitor.colorPrintPages) || (visitor.printColor ? (Number(visitor.printPages) || 0) : 0);
+
+            if ((bwPages > 0 || colorPages > 0) && !existingPurposes.includes('Membuat cetakan dokumen')) {
+                existingPurposes.push('Membuat cetakan dokumen');
+            }
+
+            if (editForm) {
+                editForm.querySelectorAll('input[name="purpose"]').forEach(cb => {
+                    cb.checked = existingPurposes.includes(cb.value);
+                });
+            }
+
+            const editBw = document.getElementById('edit-printBwPages');
+            const editColor = document.getElementById('edit-printColorPages');
+            const editComment = document.getElementById('edit-comment');
+            if (editBw) editBw.value = String(bwPages);
+            if (editColor) editColor.value = String(colorPages);
+            if (editComment) editComment.value = visitor.comment || '';
+
+            window.renderPrintSummary('edit');
+            window.updatePurposeState('edit');
+
             showModal('modal-edit');
+            safeCreateIcons();
         };
 
+        // --- Jadual Ahli ---
         function getSettingsFilteredData() {
             const filterTimeEl = document.getElementById('filter-settings-time');
             const filterTime = filterTimeEl ? filterTimeEl.value : 'yearly';
-            
+
             const filterDeptEl = document.getElementById('filter-settings-dept');
             const filterDept = filterDeptEl ? filterDeptEl.value : 'all';
 
@@ -2729,9 +3640,9 @@
             }
 
             if (searchName) {
-                filteredData = filteredData.filter(v => 
-                    (v.name && v.name.toLowerCase().includes(searchName)) || 
-                    (v.empNo && v.empNo.toLowerCase().includes(searchName))
+                filteredData = filteredData.filter(v =>
+                    (v.name && String(v.name).toLowerCase().includes(searchName)) ||
+                    (v.empNo && String(v.empNo).toLowerCase().includes(searchName))
                 );
             }
 
@@ -2740,19 +3651,19 @@
 
         window.renderAhliTable = function() {
             const tbody = document.getElementById('settings-table-body');
-            if(!tbody) return;
+            if (!tbody) return;
             tbody.innerHTML = '';
-            
+
             let filteredData = getSettingsFilteredData();
 
             const groupedVisitorsMap = {};
             filteredData.forEach(v => {
-                const safeEmpNo = (v.empNo || '').trim();
-                const safeName = (v.name || '').trim();
-                const key = safeEmpNo !== '' ? safeEmpNo.toUpperCase() : (safeName !== '' ? safeName.toLowerCase() : 'unknown');
+                const safeName = v.name ? String(v.name).trim() : 'Tanpa Nama';
+                const key = (v.empNo && String(v.empNo).trim() !== '') ? String(v.empNo).trim().toUpperCase() : safeName.toLowerCase();
                 if (!groupedVisitorsMap[key]) {
                     groupedVisitorsMap[key] = {
-                        ...v, 
+                        ...v,
+                        name: safeName,
                         totalVisits: 0
                     };
                 }
@@ -2765,32 +3676,32 @@
             if (maxLimit && maxLimit !== 'all') {
                 groupedData = groupedData.slice(0, parseInt(maxLimit, 10));
             }
-            
+
             const countEl = document.getElementById('settings-table-count');
-            if(countEl) countEl.innerText = `${groupedData.length} pelawat unik`;
+            if (countEl) countEl.innerText = `${groupedData.length} pelawat unik`;
 
             if (groupedData.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-bold uppercase tracking-widest text-[11px] sm:text-xs">Tiada rekod dijumpai.</td></tr>`;
-                lucide.createIcons();
+                safeCreateIcons();
                 return;
             }
 
             groupedData.forEach(v => {
                 const tr = document.createElement('tr');
                 tr.className = "border-b border-gray-200 hover:bg-[#f5f5f7] transition-colors mac-table-row cursor-pointer";
-                
-                const safeNameEscaped = window.toTitleCase(v.name || 'Tiada Nama').replace(/'/g, "\\'");
+
+                const safeNameEscaped = window.toTitleCase(v.name).replace(/'/g, "\\'");
                 tr.onclick = () => openUserProfileModal(v.empNo || '', safeNameEscaped);
 
                 const agensi = v.agency ? ` - ${v.agency}` : '';
-                const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber' 
-                    ? `<span class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-[11px] ml-2 border border-gray-200 shadow-sm font-bold">Urusetia</span>` 
+                const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber'
+                    ? `<span class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-[11px] ml-2 border border-gray-200 shadow-sm font-bold">Urusetia</span>`
                     : '';
                 const tagKategori = `<span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">${v.department || '-'}${agensi}</span>`;
 
                 tr.innerHTML = `
                     <td class="p-4 align-top pl-5">
-                        <div class="mb-0.5"><a href="javascript:void(0)" class="text-[#007aff] hover:text-blue-800 font-bold text-sm transition-colors" title="Lihat Rekod Penuh">${window.toTitleCase(v.name || 'Tiada Nama')}</a> ${roleBadge}</div>
+                        <div class="mb-0.5"><a href="javascript:void(0)" class="text-[#007aff] hover:text-blue-800 font-bold text-sm transition-colors" title="Lihat Rekod Penuh">${window.toTitleCase(v.name)}</a> ${roleBadge}</div>
                         <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-1">ID: ${v.empNo || '-'}</p>
                     </td>
                     <td class="p-4 align-top">${tagKategori}</td>
@@ -2799,74 +3710,72 @@
                 `;
                 tbody.appendChild(tr);
             });
-            lucide.createIcons();
-        }
+            safeCreateIcons();
+        };
 
+        // --- Dashboard UI, Stats, Table & Calendar ---
         window.updateDashboardUI = function() {
             const dateEl = document.getElementById('header-date');
-            if(dateEl) dateEl.innerText = formatDateMalay(new Date());
-            
+            if (dateEl) dateEl.innerText = formatDateMalay(new Date());
+
             const roleEl = document.getElementById('header-role');
             const btnReport = document.getElementById('btn-report-menu');
             const btnAhli = document.getElementById('btn-ahli-menu');
             const btnSettings = document.getElementById('btn-settings-menu');
             const btnQuickAdmin = document.getElementById('btn-quick-admin');
             const btnLogout = document.getElementById('btn-logout');
-            const thAction = document.getElementById('th-action');
             const widgetAdmin = document.getElementById('widget-admin');
             const widgetVisitor = document.getElementById('widget-visitor');
 
             if (state.role === 'admin') {
-                if(roleEl) {
+                if (roleEl) {
                     roleEl.innerText = 'Mod Pentadbir Aktif';
                     roleEl.className = "hidden sm:inline-block text-[10px] sm:text-xs font-black text-rose-700 bg-rose-50 px-3 py-1 rounded-full border border-rose-200 shadow-sm uppercase tracking-widest";
                 }
-                if(btnReport) { btnReport.classList.remove('hidden'); btnReport.classList.add('flex'); }
-                if(btnAhli) { btnAhli.classList.remove('hidden'); btnAhli.classList.add('flex'); }
-                if(btnSettings) { btnSettings.classList.remove('hidden'); btnSettings.classList.add('flex'); }
-                if(btnLogout) { btnLogout.classList.remove('hidden'); btnLogout.classList.add('flex'); }
-                if(btnQuickAdmin) { btnQuickAdmin.classList.add('hidden'); btnQuickAdmin.classList.remove('flex'); }
-                if(thAction) thAction.classList.remove('hidden');
-                if(widgetAdmin) widgetAdmin.classList.remove('hidden'); 
-                if(widgetVisitor) widgetVisitor.classList.add('hidden');
+                if (btnReport) { btnReport.classList.remove('hidden'); btnReport.classList.add('flex'); }
+                if (btnAhli) { btnAhli.classList.remove('hidden'); btnAhli.classList.add('flex'); }
+                if (btnSettings) { btnSettings.classList.remove('hidden'); btnSettings.classList.add('flex'); }
+                if (btnLogout) { btnLogout.classList.remove('hidden'); btnLogout.classList.add('flex'); }
+                if (btnQuickAdmin) { btnQuickAdmin.classList.add('hidden'); btnQuickAdmin.classList.remove('flex'); }
+                if (widgetAdmin) widgetAdmin.classList.remove('hidden');
+                if (widgetVisitor) widgetVisitor.classList.add('hidden');
             } else {
-                if(roleEl) {
+                if (roleEl) {
                     roleEl.className = 'hidden';
                 }
-                if(btnReport) { btnReport.classList.add('hidden'); btnReport.classList.remove('flex'); }
-                if(btnAhli) { btnAhli.classList.add('hidden'); btnAhli.classList.remove('flex'); }
-                if(btnSettings) { btnSettings.classList.add('hidden'); btnSettings.classList.remove('flex'); }
-                if(btnLogout) { btnLogout.classList.add('hidden'); btnLogout.classList.remove('flex'); }
-                if(btnQuickAdmin) { btnQuickAdmin.classList.remove('hidden'); btnQuickAdmin.classList.add('flex'); }
-                if(thAction) thAction.classList.add('hidden');
-                if(widgetAdmin) widgetAdmin.classList.add('hidden'); 
-                if(widgetVisitor) widgetVisitor.classList.remove('hidden');
+                if (btnReport) { btnReport.classList.add('hidden'); btnReport.classList.remove('flex'); }
+                if (btnAhli) { btnAhli.classList.add('hidden'); btnAhli.classList.remove('flex'); }
+                if (btnSettings) { btnSettings.classList.add('hidden'); btnSettings.classList.remove('flex'); }
+                if (btnLogout) { btnLogout.classList.add('hidden'); btnLogout.classList.remove('flex'); }
+                if (btnQuickAdmin) { btnQuickAdmin.classList.remove('hidden'); btnQuickAdmin.classList.add('flex'); }
+                if (widgetAdmin) widgetAdmin.classList.add('hidden');
+                if (widgetVisitor) widgetVisitor.classList.remove('hidden');
             }
 
             renderStats();
             renderCalendar();
             renderTable();
             renderAnnouncements();
-        }
+        };
 
         window.renderStats = function() {
             const selectedCount = state.visitors.filter(v => v.date === state.selectedDate).length;
             const todayEl = document.getElementById('stat-today');
-            if(todayEl) todayEl.innerText = selectedCount;
-            
+            if (todayEl) todayEl.innerText = selectedCount;
+
             const filterValue = state.statsFilter || 'month';
             let totalCount = 0;
-            
+
             if (filterValue === 'month') {
                 const monthPicker = document.getElementById('top-month-picker');
                 const selectedPrefix = monthPicker && monthPicker.value ? monthPicker.value : todayStr.substring(0, 7);
                 totalCount = state.visitors.filter(v => v.date && v.date.startsWith(selectedPrefix)).length;
-                
+
                 const labelEl = document.getElementById('stat-total-label');
-                if(labelEl) {
+                if (labelEl) {
                     const monthNames = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
                     const parts = selectedPrefix.split('-');
-                    if(parts.length === 2) {
+                    if (parts.length === 2) {
                         labelEl.innerText = `Bulan: ${monthNames[parseInt(parts[1], 10) - 1]}`;
                     } else {
                         labelEl.innerText = 'Bulan Ini';
@@ -2875,80 +3784,107 @@
             } else if (filterValue === 'week') {
                 totalCount = state.visitors.filter(v => isWithinLast7Days(v.date)).length;
                 const labelEl = document.getElementById('stat-total-label');
-                if(labelEl) labelEl.innerText = 'Minggu Ini';
+                if (labelEl) labelEl.innerText = 'Minggu Ini';
             } else {
                 totalCount = state.visitors.length;
                 const labelEl = document.getElementById('stat-total-label');
-                if(labelEl) labelEl.innerText = 'Keseluruhan';
+                if (labelEl) labelEl.innerText = 'Keseluruhan';
             }
-            
+
             const totalEl = document.getElementById('stat-total');
-            if(totalEl) totalEl.innerText = totalCount;
-        }
+            if (totalEl) totalEl.innerText = totalCount;
+        };
 
         window.renderTable = function() {
             const tbody = document.getElementById('table-body');
-            if(!tbody) return;
-            
+            if (!tbody) return;
+
             tbody.innerHTML = '';
-            
+
             let filteredData = state.visitors.filter(v => v.date === state.selectedDate);
-            
+
+            // Lajur Opsyen dipaparkan untuk Admin (semua tarikh) dan Pelawat (tarikh hari ini sahaja)
+            const showActionCol = state.role === 'admin' || state.selectedDate === todayStr;
+            const thNameId = document.getElementById('th-name-id');
+            if (thNameId) {
+                thNameId.innerText = state.role === 'admin' ? 'Nama & ID' : 'Nama Pelawat';
+            }
+            const thAction = document.getElementById('th-action');
+            if (thAction) {
+                if (showActionCol) thAction.classList.remove('hidden');
+                else thAction.classList.add('hidden');
+            }
+
             const tableTitle = document.getElementById('table-title');
-            if(tableTitle) {
+            if (tableTitle) {
                 tableTitle.innerHTML = `<i data-lucide="calendar" class="h-4 w-4 text-indigo-500"></i> Senarai Pelawat: ${state.selectedDate === todayStr ? 'Hari Ini' : state.selectedDate}`;
             }
-            
+
             const maxLimit = state.settings.maxRecords;
             if (maxLimit && maxLimit !== 'all') {
                 filteredData = filteredData.slice(0, parseInt(maxLimit, 10));
             }
-            
+
             const countEl = document.getElementById('table-count');
-            if(countEl) countEl.innerText = `${filteredData.length} rekod`;
+            if (countEl) countEl.innerText = `${filteredData.length} rekod`;
 
             if (filteredData.length === 0) {
-                const colSpan = state.role === 'admin' ? 4 : 3;
+                const colSpan = showActionCol ? 3 : 2;
                 tbody.innerHTML = `<tr><td colspan="${colSpan}" class="p-8 text-center text-gray-500 font-bold tracking-widest text-[11px] sm:text-xs uppercase">Tiada rekod pelawat pada tarikh ini.</td></tr>`;
-                lucide.createIcons();
+                safeCreateIcons();
                 return;
             }
 
             filteredData.forEach(v => {
                 const tr = document.createElement('tr');
-                tr.className = "border-b border-gray-200 hover:bg-indigo-50 transition-colors mac-table-row";
-                
+                tr.className = "border-b border-gray-200 hover:bg-indigo-50/70 transition-colors mac-table-row";
+
                 let actionTd = '';
                 if (state.role === 'admin') {
                     actionTd = `
-                        <td class="p-4 align-middle text-center">
-                            <button onclick="openEditModal('${v.id}')" class="mac-btn-secondary text-[#007aff] !px-3 !py-1.5" title="Pinda data rekod pelawat ini"><i data-lucide="edit" class="h-3 w-3 inline mr-1"></i>Pinda</button>
+                        <td class="p-4 pr-6 align-middle text-center whitespace-nowrap">
+                            <button onclick="openEditModal('${v.id}')" class="mac-btn-secondary !text-[#007aff] !border-blue-200 hover:!bg-blue-50 !px-3 !py-1.5 text-xs whitespace-nowrap" title="Pinda data rekod pelawat ini"><i data-lucide="edit-3" class="h-3.5 w-3.5"></i><span>Pinda</span></button>
+                        </td>
+                    `;
+                } else if (showActionCol) {
+                    actionTd = `
+                        <td class="p-4 pr-6 align-middle text-center whitespace-nowrap">
+                            <button onclick="openVerifyVisitorIdModal('${v.id}')" class="mac-btn-secondary !text-indigo-700 !border-indigo-200 hover:!bg-indigo-50 hover:!border-indigo-300 !px-3 !py-1.5 text-xs whitespace-nowrap" title="Pinda tujuan lawatan / aktiviti anda"><i data-lucide="file-pen-line" class="h-3.5 w-3.5 text-indigo-600"></i><span>Pinda Aktiviti</span></button>
                         </td>
                     `;
                 }
 
                 const agensi = v.agency ? ` - ${v.agency}` : '';
-                const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber' 
-                    ? `<span class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-[11px] ml-2 border border-gray-200 shadow-sm font-bold">Urusetia</span>` 
+                const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber'
+                    ? `<span class="inline-flex items-center bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px] border border-slate-200 font-bold">Urusetia</span>`
                     : '';
-                const tagKategori = `<span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">${v.department || '-'}${agensi}</span>`;
+                const adminIdBadge = state.role === 'admin'
+                    ? `<span class="inline-flex items-center bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded text-[10px] border border-indigo-200 font-bold uppercase tracking-wider">ID: ${v.empNo || '-'}</span>`
+                    : '';
+                const positionHtml = v.position
+                    ? `<p class="text-xs text-slate-700 font-semibold leading-snug">${v.position}</p>`
+                    : '';
+                const tagKategori = `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide leading-snug">${v.department || '-'}${agensi}</p>`;
 
                 tr.innerHTML = `
-                    <td class="p-4 align-top">
-                        <p class="font-black text-[14px] sm:text-[15px] text-slate-900">${window.toTitleCase(v.name || 'Tiada Nama')} ${roleBadge}</p>
-                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1">ID: ${v.empNo || '-'}</p>
+                    <td class="p-4 pl-6 align-top">
+                        <div class="flex flex-col gap-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-black text-[14px] sm:text-[15px] text-slate-900 leading-tight">${window.toTitleCase(v.name)}</span>
+                                ${roleBadge}
+                                ${adminIdBadge}
+                            </div>
+                            ${positionHtml}
+                            ${tagKategori}
+                        </div>
                     </td>
-                    <td class="p-4 align-top">
-                        <p class="text-xs sm:text-sm text-slate-800 font-bold mb-1">${v.position || '-'}</p>
-                        ${tagKategori}
-                    </td>
-                    <td class="p-4 text-[11px] sm:text-xs text-slate-700 font-medium italic align-top break-words">"${v.comment}"</td>
+                    <td class="p-4 text-[11px] sm:text-xs text-slate-700 font-medium align-top break-words">${formatPurposeHtml(v, false)}</td>
                     ${actionTd}
                 `;
                 tbody.appendChild(tr);
             });
-            lucide.createIcons();
-        }
+            safeCreateIcons();
+        };
 
         window.changeMonth = function(offset) {
             const d = state.calendarDate;
@@ -2960,7 +3896,7 @@
             state.selectedDate = dateStr;
             window.renderCalendar();
             window.renderTable();
-            window.renderStats(); 
+            window.renderStats();
         };
 
         window.selectToday = function(preventScroll = false) {
@@ -2968,8 +3904,8 @@
             state.calendarDate = new Date();
             window.renderCalendar();
             window.renderTable();
-            window.renderStats(); 
-            
+            window.renderStats();
+
             if (preventScroll !== true) {
                 const tableTitle = document.getElementById('table-title');
                 if (tableTitle) tableTitle.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2980,13 +3916,13 @@
             const monthNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
             const year = state.calendarDate.getFullYear();
             const month = state.calendarDate.getMonth();
-            
+
             const titleEl = document.getElementById('calendar-title');
-            if(titleEl) titleEl.innerText = `${monthNames[month]} ${year}`;
-            
+            if (titleEl) titleEl.innerText = `${monthNames[month]} ${year}`;
+
             const grid = document.getElementById('calendar-grid');
-            if(!grid) return;
-            
+            if (!grid) return;
+
             grid.innerHTML = '';
 
             const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -3000,18 +3936,18 @@
             for (let day = 1; day <= daysInMonth; day++) {
                 const currentDayObj = new Date(year, month, day);
                 const dayOfWeek = currentDayObj.getDay();
-                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6); 
-                
+                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
                 const mo = String(month + 1).padStart(2, '0');
                 const da = String(day).padStart(2, '0');
                 const dateStr = `${year}-${mo}-${da}`;
-                
+
                 const isToday = (dateStr === todayStr);
                 const isSelected = (dateStr === state.selectedDate);
                 const hasVisitors = state.visitors.some(v => v.date === dateStr);
 
                 let baseClass = "h-8 flex flex-col items-center justify-center rounded-lg cursor-pointer transition-all border text-[11px] sm:text-xs font-bold ";
-                
+
                 if (isSelected) {
                     baseClass += "bg-blue-600 border-blue-700 text-white shadow-md";
                 } else if (isToday) {
@@ -3031,8 +3967,9 @@
                     </div>
                 `;
             }
-        }
+        };
 
+        // --- Laporan PDF ---
         window.selectReport = function(type, element) {
             state.selectedReportType = type;
             document.querySelectorAll('.report-btn').forEach(btn => {
@@ -3040,25 +3977,25 @@
                 btn.classList.add('bg-white', 'border-transparent');
                 const icon = btn.querySelector('svg') || btn.querySelector('i');
                 if (icon) icon.classList.replace('text-blue-600', 'text-gray-500');
-                const span = btn.querySelector('span.font-semibold');
+                const span = btn.querySelector('span.font-bold');
                 if (span) span.classList.replace('text-blue-800', 'text-gray-800');
             });
-            
+
             const btnElement = element ? element.closest('.report-btn') : null;
-            if(btnElement) {
+            if (btnElement) {
                 btnElement.classList.add('bg-blue-50', 'border-blue-400', 'ring-4', 'ring-blue-100');
                 btnElement.classList.remove('bg-white', 'border-transparent');
                 const elIcon = btnElement.querySelector('svg') || btnElement.querySelector('i');
                 if (elIcon) elIcon.classList.replace('text-gray-500', 'text-blue-600');
-                const elSpan = btnElement.querySelector('span.font-semibold');
+                const elSpan = btnElement.querySelector('span.font-bold');
                 if (elSpan) elSpan.classList.replace('text-gray-800', 'text-blue-800');
             }
 
             const monthPicker = document.getElementById('report-month-picker');
             const yearPicker = document.getElementById('report-year-picker');
-            
-            if(monthPicker) monthPicker.classList.add('hidden');
-            if(yearPicker) yearPicker.classList.add('hidden');
+
+            if (monthPicker) monthPicker.classList.add('hidden');
+            if (yearPicker) yearPicker.classList.add('hidden');
 
             if (type === 'bulanan' && monthPicker) {
                 monthPicker.classList.remove('hidden');
@@ -3067,28 +4004,28 @@
                 yearPicker.classList.remove('hidden');
                 if (!yearPicker.value) yearPicker.value = todayStr.substring(0, 4);
             }
-            
+
             const btnPrint = document.getElementById('btn-print-trigger');
-            if(btnPrint) btnPrint.classList.remove('hidden');
+            if (btnPrint) btnPrint.classList.remove('hidden');
         };
 
         window.closeReportModal = function() {
             hideModal('modal-report');
             state.selectedReportType = null;
             const btnPrint = document.getElementById('btn-print-trigger');
-            if(btnPrint) btnPrint.classList.add('hidden');
-            
+            if (btnPrint) btnPrint.classList.add('hidden');
+
             const monthPicker = document.getElementById('report-month-picker');
             const yearPicker = document.getElementById('report-year-picker');
-            if(monthPicker) monthPicker.classList.add('hidden');
-            if(yearPicker) yearPicker.classList.add('hidden');
+            if (monthPicker) monthPicker.classList.add('hidden');
+            if (yearPicker) yearPicker.classList.add('hidden');
 
             document.querySelectorAll('.report-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-50', 'border-blue-400', 'ring-4', 'ring-blue-100');
                 btn.classList.add('bg-white', 'border-transparent');
                 const icon = btn.querySelector('svg') || btn.querySelector('i');
                 if (icon) icon.classList.replace('text-blue-600', 'text-gray-500');
-                const span = btn.querySelector('span.font-semibold');
+                const span = btn.querySelector('span.font-bold');
                 if (span) span.classList.replace('text-blue-800', 'text-gray-800');
             });
         };
@@ -3119,16 +4056,16 @@
             filteredData.sort((a, b) => new Date(a.date) - new Date(b.date));
 
             const pTitle = document.getElementById('print-title');
-            if(pTitle) {
+            if (pTitle) {
                 pTitle.innerText = title;
                 pTitle.className = "text-xl mt-4 font-bold uppercase text-blue-900 tracking-wide border-b border-gray-400 inline-block pb-2";
             }
-            
+
             const pTime = document.getElementById('print-timestamp');
-            if(pTime) pTime.innerText = new Date().toLocaleString('ms-MY');
-            
+            if (pTime) pTime.innerText = new Date().toLocaleString('ms-MY');
+
             const thead = document.querySelector('#print-header-row');
-            if(thead) {
+            if (thead) {
                 thead.innerHTML = `
                     <th class="border border-gray-400 p-3 text-left w-24 bg-gray-100 font-bold uppercase text-indigo-900 tracking-wider">Tarikh</th>
                     <th class="border border-gray-400 p-3 text-center w-12 bg-gray-100 font-bold uppercase text-indigo-900 tracking-wider">Bil.</th>
@@ -3139,9 +4076,9 @@
             }
 
             const tbody = document.getElementById('print-body');
-            if(tbody) {
+            if (tbody) {
                 tbody.innerHTML = '';
-                
+
                 if (filteredData.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="5" class="border border-gray-400 p-8 text-center text-gray-500 font-bold uppercase tracking-widest text-sm">Tiada rekod dijumpai bagi tempoh ini.</td></tr>`;
                 } else {
@@ -3150,30 +4087,29 @@
 
                     filteredData.forEach((v, index) => {
                         let displayDate = '';
-                        
+
                         if (v.date !== currentDateStr) {
                             currentDateStr = v.date;
                             dailyCounter = 1;
-                            
+
                             const dateParts = v.date ? v.date.split('-') : [];
                             const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : v.date;
                             const dayName = getDayNameMalay(v.date);
-                            
-                            displayDate = `${formattedDate}<br/><span class="text-[10px] font-bold text-gray-500 uppercase">(${dayName})</span>`; 
+
+                            displayDate = `${formattedDate}<br/><span class="text-[10px] font-bold text-gray-500 uppercase">(${dayName})</span>`;
                         } else {
                             dailyCounter++;
-                            displayDate = ''; 
+                            displayDate = '';
                         }
 
                         const agensi = v.agency ? ` - ${v.agency}` : '';
                         const kategoriDisplay = `${v.department || '-'}${agensi}`;
                         const roleBadge = v.visitorRole === 'Urusetia Pusat Sumber' ? ' (Urusetia)' : '';
-                        
-                        const safeName = window.toTitleCase(v.name || 'Tiada Nama');
+
+                        const safeName = window.toTitleCase(v.name) || '-';
                         const safeEmpNo = v.empNo || '-';
                         const safePos = v.position || '-';
-                        const safeComment = v.comment || '-';
-                        
+
                         const bgClass = index % 2 === 0 ? 'bg-white' : 'bg-gray-50';
 
                         tbody.innerHTML += `
@@ -3188,7 +4124,7 @@
                                     <span class="font-bold text-gray-800">${safePos}</span><br/>
                                     <span class="text-[11px] text-gray-700 font-extrabold uppercase tracking-wide mt-1 inline-block">${kategoriDisplay}</span>
                                 </td>
-                                <td class="border border-gray-400 p-4 text-sm font-medium italic text-gray-700 leading-relaxed align-top">"${safeComment}"</td>
+                                <td class="border border-gray-400 p-4 text-sm font-medium text-gray-700 leading-relaxed align-top">${formatPurposeHtml(v, true)}</td>
                             </tr>
                         `;
                     });
@@ -3207,6 +4143,99 @@
         window.cancelPrint = function() {
             switchView('dashboard');
         };
+
+        // --- Inisialisasi Aplikasi (Selamat walaupun DOMContentLoaded telah berlalu) ---
+        function initApp() {
+            try {
+                const guestVisitDate = document.getElementById('guest-visit-date');
+                const adminVisitDate = document.getElementById('admin-visit-date');
+                if (guestVisitDate) guestVisitDate.value = todayStr;
+                if (adminVisitDate) adminVisitDate.value = todayStr;
+
+                let savedTheme = null;
+                try { savedTheme = localStorage.getItem('tamu_theme'); } catch (e) {}
+                state.theme = savedTheme || 'win11';
+                document.body.setAttribute('data-theme', state.theme);
+
+                populateMalayDropdowns();
+                updateAppTitles();
+                selectToday(true);
+                switchView('dashboard');
+
+                const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
+                if (btnConfirmCancel) {
+                    btnConfirmCancel.onclick = () => {
+                        const modalConfirm = document.getElementById('modal-confirm');
+                        if (modalConfirm) modalConfirm.classList.add('hidden');
+                        if (state.cancelActionCallback) state.cancelActionCallback();
+                        state.confirmActionCallback = null;
+                        state.cancelActionCallback = null;
+                    };
+                }
+
+                const btnConfirmOk = document.getElementById('btn-confirm-ok');
+                if (btnConfirmOk) {
+                    btnConfirmOk.onclick = () => {
+                        const modalConfirm = document.getElementById('modal-confirm');
+                        if (modalConfirm) modalConfirm.classList.add('hidden');
+                        if (state.confirmActionCallback) state.confirmActionCallback();
+                        state.confirmActionCallback = null;
+                        state.cancelActionCallback = null;
+                    };
+                }
+
+                const searchSettingsInput = document.getElementById('search-settings-name');
+                if (searchSettingsInput) {
+                    searchSettingsInput.addEventListener('input', () => {
+                        window.renderAhliTable();
+                    });
+                }
+
+                const bindForm = (id, fn) => {
+                    const el = document.getElementById(id);
+                    if (el) el.onsubmit = fn;
+                };
+                bindForm('form-settings', window.saveSettings);
+                bindForm('form-quick-login', window.handleQuickLogin);
+                bindForm('form-edit', window.handleEditSubmit);
+                bindForm('form-check-id', window.processCheckId);
+                bindForm('form-returning-visitor', window.processReturningRegistration);
+                bindForm('form-announcement', window.saveAnnouncement);
+                bindForm('form-verify-visitor-id', window.handleVerifyVisitorId);
+                bindForm('form-visitor-edit-activity', window.handleVisitorEditActivitySubmit);
+
+                const gF = document.getElementById('form-guest');
+                if (gF) gF.onsubmit = (e) => window.processRegistration(e, 'form-guest', true);
+                const aF = document.getElementById('form-admin-register');
+                if (aF) aF.onsubmit = (e) => window.processRegistration(e, 'form-admin-register', false);
+
+                safeCreateIcons();
+
+                // Sambungan Auth & Firestore
+                if (auth) {
+                    signInAnonymously(auth).catch((err) => {
+                        console.warn("Auth gagal, cuba sambung terus ke pangkalan data...", err);
+                        initDatabaseConnection();
+                    });
+
+                    onAuthStateChanged(auth, (user) => {
+                        state.user = user;
+                        if (user) {
+                            initDatabaseConnection();
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Ralat inisialisasi aplikasi:", err);
+                showSystemError("Ralat memuatkan aplikasi: " + err.message);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
