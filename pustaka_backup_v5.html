@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamu Pusat Sumber - Rekod Pelawat v5.38</title>
+    <title>Tamu Pusat Sumber - Rekod Pelawat v5.42</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -357,143 +357,151 @@
     <!-- ============================================== -->
     <!-- PAPARAN 1: BORANG PENDAFTARAN PELAWAT BARU     -->
     <!-- ============================================== -->
-    <div id="view-guest-form" class="hidden min-h-screen flex flex-col py-8 sm:py-12 px-4 fade-in">
-        <div class="max-w-2xl mx-auto mac-window shadow-2xl border-none modal-animate-pop w-full">
-            <div class="mac-titlebar">
-                <span>Borang Pendaftaran Pelawat Baru</span>
+    <div id="view-guest-form" class="hidden min-h-screen flex flex-col justify-center py-4 sm:py-6 px-3 sm:px-5 fade-in">
+        <div class="max-w-2xl lg:max-w-5xl mx-auto mac-window shadow-2xl border-none modal-animate-pop w-full">
+            <div class="mac-titlebar !py-2.5">
+                <span class="text-sm font-bold">Borang Pendaftaran Pelawat Baru</span>
                 <div class="mac-traffic-lights">
                     <div class="mac-dot mac-close" onclick="switchView('dashboard')" title="Tutup"></div>
                 </div>
             </div>
             
-            <div class="bg-white/80 p-6 sm:p-8 backdrop-blur-md">
-                <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
-                    <div class="flex items-center gap-4">
-                        <div class="p-3 bg-blue-50 rounded-2xl border border-blue-100">
-                            <i data-lucide="file-text" class="h-8 w-8 text-[#007aff]"></i>
+            <div class="bg-white/85 p-4 sm:p-5 backdrop-blur-md">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-blue-50 rounded-xl border border-blue-100">
+                            <i data-lucide="file-text" class="h-6 w-6 text-[#007aff]"></i>
                         </div>
                         <div class="flex flex-col">
-                            <h2 class="text-xl sm:text-2xl font-black text-blue-900 tracking-tight">Selamat Datang</h2>
-                            <p class="text-xs sm:text-sm text-blue-600 font-bold mt-1">Sila isikan butiran lawatan anda di bawah.</p>
+                            <h2 class="text-lg sm:text-xl font-black text-blue-900 tracking-tight leading-tight">Selamat Datang</h2>
+                            <p class="text-xs text-blue-600 font-bold">Sila isikan butiran lawatan anda di bawah.</p>
                         </div>
                     </div>
-                    <div class="text-right">
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Tarikh</label>
-                        <input type="date" id="guest-visit-date" name="visit_date" class="mac-input font-bold text-blue-900 border-none bg-blue-50 py-2 px-3 shadow-inner" required title="Pilih Tarikh Lawatan">
+                    <div class="flex items-center gap-2">
+                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Tarikh:</label>
+                        <input type="date" id="guest-visit-date" name="visit_date" class="mac-input font-bold text-xs text-blue-900 border-none bg-blue-50 !py-1.5 !px-2.5 shadow-inner" required title="Pilih Tarikh Lawatan">
                     </div>
                 </div>
                 
-                <form id="form-guest" class="space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-gray-700 ml-1">No Pekerja / ID <span class="text-red-500">*</span></label>
-                            <input name="empNo" type="text" required class="mac-input w-full font-bold" placeholder="Contoh: 12345" />
+                <form id="form-guest" class="space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <!-- Lajur Kiri: Maklumat Pelawat -->
+                        <div class="lg:col-span-5 bg-slate-50/80 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
+                            <p class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-2">
+                                <i data-lucide="user" class="h-3.5 w-3.5 text-blue-600"></i> Maklumat Pelawat
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label class="text-[11px] font-bold text-gray-700 ml-0.5">No Pekerja / ID <span class="text-red-500">*</span></label>
+                                    <input name="empNo" type="text" required class="mac-input w-full !py-2 !px-3 text-xs font-bold" placeholder="Contoh: 12345" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[11px] font-bold text-gray-700 ml-0.5">Jenis Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="visitorRole" required class="mac-input w-full !py-2 !px-3 text-xs cursor-pointer font-bold">
+                                        <option value="Pelawat Biasa">Pelawat Biasa</option>
+                                        <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2 space-y-1">
+                                    <label class="text-[11px] font-bold text-gray-700 ml-0.5">Nama Penuh <span class="text-red-500">*</span></label>
+                                    <input name="name" type="text" required class="mac-input w-full !py-2 !px-3 text-xs font-bold" placeholder="Nama Penuh" />
+                                </div>
+                                <div class="sm:col-span-2 space-y-1">
+                                    <label class="text-[11px] font-bold text-gray-700 ml-0.5">Jawatan</label>
+                                    <input name="position" type="text" class="mac-input w-full !py-2 !px-3 text-xs font-bold" placeholder="Jawatan (Pilihan)" />
+                                </div>
+                                <div class="sm:col-span-2 space-y-1">
+                                    <label class="text-[11px] font-bold text-gray-700 ml-0.5 block">Bahagian / Kategori Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="department" required onchange="toggleAgencyInput(this, 'guest-agency')" class="mac-input w-full !py-2 !px-3 text-xs cursor-pointer font-bold">
+                                        <option value="">Sila Pilih...</option>
+                                        <option value="Pelawat Am">Pelawat Am</option>
+                                        <option value="Penjawat Awam">Penjawat Awam</option>
+                                        <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
+                                        <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
+                                        <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
+                                        <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
+                                        <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
+                                        <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
+                                        <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
+                                        <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
+                                        <option value="WISDEC Banting">WISDEC Banting</option>
+                                        <option value="WISDEC Sabah">WISDEC Sabah</option>
+                                        <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
+                                        <option value="Wilayah Timur">Wilayah Timur</option>
+                                        <option value="Wilayah Tengah">Wilayah Tengah</option>
+                                        <option value="Wilayah Utara">Wilayah Utara</option>
+                                        <option value="Wilayah Selatan">Wilayah Selatan</option>
+                                        <option value="Wilayah Sabah">Wilayah Sabah</option>
+                                    </select>
+                                    <input id="guest-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-1.5 !py-2 !px-3 text-xs font-bold" />
+                                </div>
+                            </div>
                         </div>
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-gray-700 ml-1">Jenis Pelawat <span class="text-red-500">*</span></label>
-                            <select name="visitorRole" required class="mac-input w-full cursor-pointer font-bold">
-                                <option value="Pelawat Biasa">Pelawat Biasa</option>
-                                <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
-                            </select>
-                        </div>
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-gray-700 ml-1">Nama Penuh <span class="text-red-500">*</span></label>
-                            <input name="name" type="text" required class="mac-input w-full font-bold" placeholder="Nama Penuh" />
-                        </div>
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-gray-700 ml-1">Jawatan</label>
-                            <input name="position" type="text" class="mac-input w-full font-bold" placeholder="Jawatan (Pilihan)" />
-                        </div>
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="text-xs font-bold text-gray-700 ml-1 block">Bahagian / Kategori Pelawat <span class="text-red-500">*</span></label>
-                            <select name="department" required onchange="toggleAgencyInput(this, 'guest-agency')" class="mac-input w-full cursor-pointer font-bold">
-                                <option value="">Sila Pilih...</option>
-                                <option value="Pelawat Am">Pelawat Am</option>
-                                <option value="Penjawat Awam">Penjawat Awam</option>
-                                <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
-                                <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
-                                <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
-                                <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
-                                <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
-                                <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
-                                <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
-                                <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
-                                <option value="WISDEC Banting">WISDEC Banting</option>
-                                <option value="WISDEC Sabah">WISDEC Sabah</option>
-                                <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
-                                <option value="Wilayah Timur">Wilayah Timur</option>
-                                <option value="Wilayah Tengah">Wilayah Tengah</option>
-                                <option value="Wilayah Utara">Wilayah Utara</option>
-                                <option value="Wilayah Selatan">Wilayah Selatan</option>
-                                <option value="Wilayah Sabah">Wilayah Sabah</option>
-                            </select>
-                            <input id="guest-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-2 font-bold" />
+
+                        <!-- Lajur Kanan: Kotak Tujuan Lawatan Berstruktur (Pelawat Baru) -->
+                        <div class="lg:col-span-7 space-y-3 bg-blue-50/50 p-3.5 sm:p-4 rounded-xl border border-blue-200 shadow-sm">
+                            <label class="text-xs sm:text-sm font-black text-blue-900 flex items-center gap-2">
+                                <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
+                            </label>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                                </label>
+                                <label class="sm:col-span-2 flex items-center gap-2 bg-purple-50/70 p-2 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                    <input type="checkbox" id="guest-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('guest', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                    <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                    <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                                </label>
+                            </div>
+
+                            <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Baru) -->
+                            <input type="hidden" id="guest-printBwPages" name="printBwPages" value="0" />
+                            <input type="hidden" id="guest-printColorPages" name="printColorPages" value="0" />
+                            <div id="guest-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-purple-200 shadow-sm">
+                                <div id="guest-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                                <button type="button" onclick="openPrintDetailsModal('guest')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                    <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                                </button>
+                            </div>
+
+                            <!-- Lain-lain Tujuan -->
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold text-gray-700 ml-0.5 block">
+                                    Lain-lain Tujuan / Keterangan Tambahan
+                                    <span id="guest-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                                </label>
+                                <textarea id="guest-comment" name="comment" required rows="2" class="mac-input w-full !py-2 !px-3 text-xs mac-textarea resize-none font-bold" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
+                            </div>
                         </div>
                     </div>
-                    
-                    <!-- Kotak Tujuan Lawatan Berstruktur (Pelawat Baru) -->
-                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
-                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
-                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
-                        </label>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('guest')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
-                            </label>
-                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
-                                <input type="checkbox" id="guest-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('guest', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
-                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
-                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
-                            </label>
-                        </div>
 
-                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Baru) -->
-                        <input type="hidden" id="guest-printBwPages" name="printBwPages" value="0" />
-                        <input type="hidden" id="guest-printColorPages" name="printColorPages" value="0" />
-                        <div id="guest-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
-                            <div id="guest-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
-                            <button type="button" onclick="openPrintDetailsModal('guest')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
-                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
-                            </button>
-                        </div>
-
-                        <!-- Lain-lain Tujuan -->
-                        <div class="space-y-1.5 pt-1">
-                            <label class="text-xs font-bold text-gray-700 ml-1 block">
-                                Lain-lain Tujuan / Keterangan Tambahan
-                                <span id="guest-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
-                            </label>
-                            <textarea id="guest-comment" name="comment" required rows="3" class="mac-input w-full mac-textarea resize-none font-bold" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row justify-end gap-3 pt-6 mt-4 border-t border-gray-200">
-                        <button type="button" onclick="switchView('dashboard')" class="mac-btn-secondary w-full sm:w-auto shadow-sm" title="Kembali ke Dashboard utama">
+                    <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-3 border-t border-gray-200">
+                        <button type="button" onclick="switchView('dashboard')" class="mac-btn-secondary !py-2 w-full sm:w-auto shadow-sm" title="Kembali ke Dashboard utama">
                             Batal
                         </button>
-                        <button type="submit" id="btn-submit-guest" class="mac-btn-primary w-full sm:w-auto animate-pulse-aqua text-sm px-8 shadow-sm">
+                        <button type="submit" id="btn-submit-guest" class="mac-btn-primary !py-2 w-full sm:w-auto animate-pulse-aqua text-sm px-7 shadow-sm">
                             Daftar Pelawat
                         </button>
                     </div>
                 </form>
             </div>
         </div>
-        <div class="mt-auto pt-10 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest opacity-80">
-            Sistem Rekod Pelawat v5.38
+        <div class="mt-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest opacity-80">
+            Sistem Rekod Pelawat v5.42
         </div>
     </div>
 
@@ -617,8 +625,15 @@
                     </div>
 
                     <div class="flex items-center justify-between gap-1 pt-1 lg:pt-1.5 border-t border-slate-100">
-                        <span id="mini-cal-status" class="text-[9px] lg:text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 lg:px-2 py-0.5 rounded-full border border-blue-100 truncate">Hari Ini</span>
-                        <button type="button" id="mini-cal-today-btn" onclick="event.stopPropagation(); selectToday(true);" class="hidden text-[9px] lg:text-[10px] font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-1.5 lg:px-2 py-0.5 rounded-full border border-indigo-200 transition-colors truncate">Hari Ini</button>
+                        <div class="flex items-center gap-1 min-w-0">
+                            <button type="button" id="mini-cal-prev-btn" onclick="event.stopPropagation(); stepSelectedDate(-1);" class="inline-flex items-center justify-center p-1 lg:px-1.5 lg:py-0.5 rounded-full text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors flex-shrink-0" title="Tarikh Sebelumnya">
+                                <i data-lucide="chevrons-left" class="h-3 w-3 lg:h-3.5 lg:w-3.5"></i>
+                            </button>
+                            <span id="mini-cal-status" class="text-[9px] lg:text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 lg:px-2 py-0.5 rounded-full border border-blue-100 truncate">Hari Ini</span>
+                            <button type="button" id="mini-cal-next-btn" onclick="event.stopPropagation(); stepSelectedDate(1);" class="hidden inline-flex items-center justify-center p-1 lg:px-1.5 lg:py-0.5 rounded-full text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors flex-shrink-0" title="Tarikh Seterusnya">
+                                <i data-lucide="chevrons-right" class="h-3 w-3 lg:h-3.5 lg:w-3.5"></i>
+                            </button>
+                        </div>
                         <span id="mini-cal-hint" class="text-[9px] lg:text-[10px] font-bold text-slate-400 group-hover:text-indigo-600 transition-colors flex items-center gap-0.5 flex-shrink-0"><span class="hidden sm:inline">Pilih</span><span class="hidden lg:inline"> Tarikh</span> <i data-lucide="chevron-down" class="h-3 w-3"></i></span>
                     </div>
                 </div>
@@ -723,7 +738,7 @@
 
         <!-- Label Versi (Di bahagian bawah sekali) -->
         <footer class="mt-auto pt-4 pb-4 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-widest no-print opacity-80 relative z-0">
-            Sistem Rekod Pelawat v5.38
+            Sistem Rekod Pelawat v5.42
         </footer>
     </div>
 
@@ -760,7 +775,7 @@
         
         <div class="mt-12 text-xs text-gray-500 text-center font-bold">
             <p>Janaan automatik pada: <span id="print-timestamp" class="text-gray-800"></span></p>
-            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.38</p>
+            <p class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Sistem Rekod Pelawat v5.42</p>
         </div>
     </div>
     <!-- Modal Papan Pengumuman (Blogpost Style) - Susun Atur Padat v5.38 -->
@@ -889,132 +904,140 @@
         </div>
     </div>
 
-    <!-- Modal Daftar Pelawat Sedia Ada -->
-    <div id="modal-returning-visitor" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[70] fade-in backdrop-blur-sm">
-        <div class="mac-window max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col bg-[#f5f5f7] modal-animate-pop">
-            <div class="mac-titlebar">
-                <span class="text-blue-900">Pendaftaran Pelawat Sedia Ada</span>
+    <!-- Modal Daftar Pelawat Sedia Ada (Auto Lebar 2 Lajur: Maklumat Kiri, Tujuan Kanan v5.41) -->
+    <div id="modal-returning-visitor" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-2.5 sm:p-4 z-[70] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-xl md:max-w-4xl lg:max-w-5xl w-full overflow-hidden max-h-[95vh] flex flex-col bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar !py-2">
+                <span class="text-blue-900 text-sm font-bold">Pendaftaran Pelawat Sedia Ada</span>
                 <div class="mac-traffic-lights">
                     <div class="mac-dot mac-close" onclick="hideModal('modal-returning-visitor')" title="Batal & Tutup"></div>
                 </div>
             </div>
             
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 sm:p-8 text-white flex items-center gap-5 shadow-inner">
-                <div class="p-3 bg-white/20 rounded-2xl shadow-sm backdrop-blur-sm border border-blue-400">
-                    <i data-lucide="user-check" class="h-10 w-10 text-white"></i>
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 sm:px-5 sm:py-3 text-white flex items-center gap-3 shadow-inner flex-shrink-0">
+                <div class="p-1.5 sm:p-2 bg-white/20 rounded-xl shadow-sm backdrop-blur-sm border border-blue-400 flex-shrink-0">
+                    <i data-lucide="user-check" class="h-5 w-5 sm:h-6 sm:w-6 text-white"></i>
                 </div>
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">Selamat Kembali, <br class="sm:hidden"/><span id="returning-welcome-name" class="text-yellow-300"></span>!</h2>
-                    <p class="text-xs sm:text-sm font-semibold mt-1 text-blue-100 flex items-center gap-1.5"><i data-lucide="calendar-check" class="h-4 w-4"></i> Tarikh terakhir masuk: <span id="returning-last-visit" class="font-bold text-white"></span></p>
+                <div class="min-w-0">
+                    <h2 class="text-base sm:text-lg lg:text-xl font-black tracking-tight drop-shadow-sm leading-tight truncate">Selamat Kembali, <span id="returning-welcome-name" class="text-yellow-300"></span>!</h2>
+                    <p class="text-[11px] font-semibold mt-0.5 text-blue-100 flex items-center gap-1.5"><i data-lucide="calendar-check" class="h-3.5 w-3.5"></i> Tarikh terakhir masuk: <span id="returning-last-visit" class="font-bold text-white"></span></p>
                 </div>
             </div>
 
-            <div class="overflow-y-auto p-6 sm:p-8 bg-white/80 backdrop-blur-md">
-                <form id="form-returning-visitor" class="space-y-6">
+            <div class="overflow-y-auto p-3.5 sm:p-4 bg-white/90 backdrop-blur-md">
+                <form id="form-returning-visitor" class="space-y-3">
                     <input type="hidden" name="empNo" />
                     <input type="hidden" id="returning-original-dept" />
                     
-                    <!-- Kotak Tujuan Lawatan Berstruktur (Pelawat Sedia Ada) -->
-                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
-                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
-                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
-                        </label>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
-                            </label>
-                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
-                                <input type="checkbox" id="returning-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('returning', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
-                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
-                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
-                            </label>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
+                        <!-- Lajur Kiri (Skrin Lebar): Maklumat Pelawat -->
+                        <div class="order-2 md:order-1 md:col-span-5 bg-slate-50/80 p-3 sm:p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2.5">
+                            <p class="text-[11px] font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
+                                <i data-lucide="id-card" class="h-3.5 w-3.5 text-indigo-600"></i> Maklumat Pelawat
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 flex-1">
+                                <div class="space-y-0.5">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Nama Penuh <span class="text-red-500">*</span></label>
+                                    <input name="name" type="text" required class="mac-input w-full !py-1.5 !px-2.5 text-xs font-bold bg-white text-gray-700 border-gray-300" />
+                                </div>
+                                <div class="space-y-0.5">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Jenis Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="visitorRole" required class="mac-input w-full !py-1.5 !px-2.5 text-xs cursor-pointer font-bold bg-white border-gray-300">
+                                        <option value="Pelawat Biasa">Pelawat Biasa</option>
+                                        <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-0.5">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Jawatan</label>
+                                    <input name="position" type="text" class="mac-input w-full !py-1.5 !px-2.5 text-xs font-bold bg-white text-gray-700 border-gray-300" />
+                                </div>
+                                <div class="space-y-0.5">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5 block">Kategori Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="department" required onchange="handleReturningDeptChange(this)" class="mac-input w-full !py-1.5 !px-2.5 text-xs cursor-pointer font-bold bg-white border-gray-300">
+                                        <option value="">Sila Pilih...</option>
+                                        <option value="Pelawat Am">Pelawat Am</option>
+                                        <option value="Penjawat Awam">Penjawat Awam</option>
+                                        <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
+                                        <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
+                                        <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
+                                        <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
+                                        <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
+                                        <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
+                                        <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
+                                        <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
+                                        <option value="WISDEC Banting">WISDEC Banting</option>
+                                        <option value="WISDEC Sabah">WISDEC Sabah</option>
+                                        <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
+                                        <option value="Wilayah Timur">Wilayah Timur</option>
+                                        <option value="Wilayah Tengah">Wilayah Tengah</option>
+                                        <option value="Wilayah Utara">Wilayah Utara</option>
+                                        <option value="Wilayah Selatan">Wilayah Selatan</option>
+                                        <option value="Wilayah Sabah">Wilayah Sabah</option>
+                                    </select>
+                                    <input id="returning-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-1 !py-1.5 !px-2.5 text-xs font-bold bg-white border-gray-300" />
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Sedia Ada) -->
-                        <input type="hidden" id="returning-printBwPages" name="printBwPages" value="0" />
-                        <input type="hidden" id="returning-printColorPages" name="printColorPages" value="0" />
-                        <div id="returning-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
-                            <div id="returning-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
-                            <button type="button" onclick="openPrintDetailsModal('returning')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
-                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
-                            </button>
-                        </div>
-
-                        <!-- Lain-lain Tujuan + Auto-Suggest -->
-                        <div class="space-y-1.5 pt-1">
-                            <label class="text-xs font-bold text-gray-700 ml-1 block">
-                                Lain-lain Tujuan / Keterangan Tambahan
-                                <span id="returning-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                        <!-- Lajur Kanan (Skrin Lebar): Kotak Tujuan Lawatan Berstruktur -->
+                        <div class="order-1 md:order-2 md:col-span-7 space-y-2.5 bg-blue-50/50 p-3 sm:p-3.5 rounded-xl border border-blue-200 shadow-sm flex flex-col justify-between">
+                            <label class="text-xs sm:text-sm font-black text-blue-900 flex items-center gap-2">
+                                <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan Hari Ini
                             </label>
-                            <textarea id="returning-comment" name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan terkini anda..."></textarea>
                             
-                            <!-- Cadangan Auto-Suggest -->
-                            <div id="returning-suggestions" class="flex flex-wrap gap-2 mt-2" title="Klik untuk pilih tujuan lawatan lepas">
-                                <!-- JS will inject chips here -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                <label class="flex items-center gap-2 bg-white p-1.5 sm:p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-1.5 sm:p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-1.5 sm:p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-1.5 sm:p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('returning')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                                </label>
+                                <label class="sm:col-span-2 flex items-center gap-2 bg-purple-50/70 p-1.5 sm:p-2 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                    <input type="checkbox" id="returning-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('returning', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                    <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                    <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                                </label>
+                            </div>
+
+                            <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Sedia Ada) -->
+                            <input type="hidden" id="returning-printBwPages" name="printBwPages" value="0" />
+                            <input type="hidden" id="returning-printColorPages" name="printColorPages" value="0" />
+                            <div id="returning-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-xl border border-purple-200 shadow-sm">
+                                <div id="returning-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                                <button type="button" onclick="openPrintDetailsModal('returning')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                    <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                                </button>
+                            </div>
+
+                            <!-- Lain-lain Tujuan + Auto-Suggest -->
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-gray-700 ml-0.5 block">
+                                    Lain-lain Tujuan / Keterangan Tambahan
+                                    <span id="returning-comment-req-label" class="text-red-500 font-bold text-[10px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                                </label>
+                                <textarea id="returning-comment" name="comment" required rows="2" class="mac-input w-full !py-1.5 !px-2.5 text-xs resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan terkini anda..."></textarea>
+                                
+                                <!-- Cadangan Auto-Suggest -->
+                                <div id="returning-suggestions" class="flex flex-wrap gap-1.5 pt-0.5" title="Klik untuk pilih tujuan lawatan lepas">
+                                    <!-- JS will inject chips here -->
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Nama Penuh <span class="text-red-500">*</span></label>
-                            <input name="name" type="text" required class="mac-input w-full font-bold bg-gray-50 text-gray-600 border-gray-300" />
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Jenis Pelawat <span class="text-red-500">*</span></label>
-                            <select name="visitorRole" required class="mac-input w-full cursor-pointer font-bold bg-gray-50 border-gray-300">
-                                <option value="Pelawat Biasa">Pelawat Biasa</option>
-                                <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
-                            </select>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Jawatan</label>
-                            <input name="position" type="text" class="mac-input w-full font-bold bg-gray-50 text-gray-600 border-gray-300" />
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1 block">Kategori Pelawat <span class="text-red-500">*</span></label>
-                            <select name="department" required onchange="handleReturningDeptChange(this)" class="mac-input w-full cursor-pointer font-bold bg-gray-50 border-gray-300">
-                                <option value="">Sila Pilih...</option>
-                                <option value="Pelawat Am">Pelawat Am</option>
-                                <option value="Penjawat Awam">Penjawat Awam</option>
-                                <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
-                                <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
-                                <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
-                                <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
-                                <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
-                                <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
-                                <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
-                                <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
-                                <option value="WISDEC Banting">WISDEC Banting</option>
-                                <option value="WISDEC Sabah">WISDEC Sabah</option>
-                                <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
-                                <option value="Wilayah Timur">Wilayah Timur</option>
-                                <option value="Wilayah Tengah">Wilayah Tengah</option>
-                                <option value="Wilayah Utara">Wilayah Utara</option>
-                                <option value="Wilayah Selatan">Wilayah Selatan</option>
-                                <option value="Wilayah Sabah">Wilayah Sabah</option>
-                            </select>
-                            <input id="returning-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-2 font-bold bg-gray-50 border-gray-300" />
-                        </div>
-                    </div>
                     
-                    <div class="flex justify-end gap-3 pt-6 border-t border-gray-200 mt-6">
-                        <button type="button" onclick="hideModal('modal-returning-visitor')" class="mac-btn-secondary shadow-sm font-bold">Batal</button>
-                        <button type="submit" class="mac-btn-primary animate-pulse-aqua px-8 shadow-sm font-bold">Daftar Kehadiran</button>
+                    <div class="flex justify-end gap-2.5 pt-2.5 border-t border-gray-200">
+                        <button type="button" onclick="hideModal('modal-returning-visitor')" class="mac-btn-secondary !py-1.5 shadow-sm font-bold">Batal</button>
+                        <button type="submit" class="mac-btn-primary !py-1.5 animate-pulse-aqua px-6 shadow-sm font-bold">Daftar Kehadiran</button>
                     </div>
                 </form>
             </div>
@@ -1105,7 +1128,7 @@
             <div class="p-5 sm:p-6 bg-white relative">
                 <h4 class="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2 text-xs uppercase tracking-widest">
                     <i data-lucide="settings" class="h-4 w-4 text-blue-500"></i> Tetapan
-                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.38</span>
+                    <span class="ml-auto bg-blue-50 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider">v5.42</span>
                 </h4>
                 <form id="form-settings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
                     <div class="space-y-1.5">
@@ -1270,124 +1293,134 @@
         </div>
     </div>
 
-    <!-- Modal Admin Register -->
-    <div id="modal-register" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[50] fade-in backdrop-blur-sm">
-        <div class="mac-window max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col bg-[#f5f5f7] modal-animate-pop">
-            <div class="mac-titlebar">
-                <span class="text-blue-900">Daftar Pelawat Baru (Admin)</span>
+    <!-- Modal Admin Register (Auto Lebar & Padat 1 Skrin v5.40) -->
+    <div id="modal-register" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-3 sm:p-4 z-[50] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-2xl lg:max-w-5xl w-full overflow-hidden max-h-[95vh] flex flex-col bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar !py-2.5">
+                <span class="text-blue-900 text-sm font-bold">Daftar Pelawat Baru (Admin)</span>
                 <div class="mac-traffic-lights">
                     <div class="mac-dot mac-close" onclick="hideModal('modal-register')" title="Batal & Tutup"></div>
                 </div>
             </div>
-            <div class="overflow-y-auto p-6 sm:p-8">
-                <div class="mb-6 flex justify-end items-center gap-3">
-                     <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Tetapan Tarikh:</label>
-                     <input type="date" id="admin-visit-date" name="visit_date" form="form-admin-register" class="mac-input w-auto font-bold py-1.5 shadow-sm" required title="Pilih Tarikh Rekod">
+            <div class="overflow-y-auto p-4 sm:p-5 bg-white/90">
+                <div class="mb-3 flex justify-between items-center border-b border-gray-200 pb-2.5">
+                     <span class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="user-plus" class="h-4 w-4 text-blue-600"></i> Pendaftaran Manual Pentadbir
+                     </span>
+                     <div class="flex items-center gap-2">
+                         <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Tarikh:</label>
+                         <input type="date" id="admin-visit-date" name="visit_date" form="form-admin-register" class="mac-input w-auto text-xs font-bold !py-1 !px-2.5 shadow-sm" required title="Pilih Tarikh Rekod">
+                     </div>
                 </div>
-                <form id="form-admin-register" class="space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">No Pekerja / ID</label>
-                            <div class="flex gap-2">
-                                <input name="empNo" type="text" class="mac-input w-full font-bold shadow-sm" placeholder="ID Pekerja" title="Masukkan ID Pekerja" />
-                                <button type="button" onclick="searchEmployee('admin')" class="mac-btn-primary flex-shrink-0 px-6 font-bold shadow-sm" title="Buat carian nombor pekerja">Cari</button>
+                <form id="form-admin-register" class="space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <!-- Lajur Kiri: Maklumat Pelawat -->
+                        <div class="lg:col-span-5 bg-slate-50/80 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-2.5">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">No Pekerja / ID</label>
+                                <div class="flex gap-2">
+                                    <input name="empNo" type="text" class="mac-input w-full !py-2 !px-3 text-xs font-bold shadow-sm" placeholder="ID Pekerja" title="Masukkan ID Pekerja" />
+                                    <button type="button" onclick="searchEmployee('admin')" class="mac-btn-primary !py-2 !px-4 text-xs flex-shrink-0 font-bold shadow-sm" title="Buat carian nombor pekerja">Cari</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Jenis Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="visitorRole" required class="mac-input w-full !py-2 !px-3 text-xs cursor-pointer font-bold shadow-sm">
+                                        <option value="Pelawat Biasa">Pelawat Biasa</option>
+                                        <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Nama Penuh <span class="text-red-500">*</span></label>
+                                    <input name="name" type="text" required class="mac-input w-full !py-2 !px-3 text-xs font-bold shadow-sm" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5">Jawatan</label>
+                                    <input name="position" type="text" class="mac-input w-full !py-2 !px-3 text-xs font-bold shadow-sm" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider ml-0.5 block">Kategori Pelawat <span class="text-red-500">*</span></label>
+                                    <select name="department" required onchange="toggleAgencyInput(this, 'admin-agency')" class="mac-input w-full !py-2 !px-3 text-xs cursor-pointer font-bold shadow-sm" title="Pilih kategori">
+                                        <option value="">Sila Pilih...</option>
+                                        <option value="Pelawat Am">Pelawat Am</option>
+                                        <option value="Penjawat Awam">Penjawat Awam</option>
+                                        <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
+                                        <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
+                                        <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
+                                        <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
+                                        <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
+                                        <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
+                                        <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
+                                        <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
+                                        <option value="WISDEC Banting">WISDEC Banting</option>
+                                        <option value="WISDEC Sabah">WISDEC Sabah</option>
+                                        <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
+                                        <option value="Wilayah Timur">Wilayah Timur</option>
+                                        <option value="Wilayah Tengah">Wilayah Tengah</option>
+                                        <option value="Wilayah Utara">Wilayah Utara</option>
+                                        <option value="Wilayah Selatan">Wilayah Selatan</option>
+                                        <option value="Wilayah Sabah">Wilayah Sabah</option>
+                                    </select>
+                                    <input id="admin-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-1.5 !py-2 !px-3 text-xs font-bold shadow-sm" />
+                                </div>
                             </div>
                         </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Jenis Pelawat <span class="text-red-500">*</span></label>
-                            <select name="visitorRole" required class="mac-input w-full cursor-pointer font-bold shadow-sm">
-                                <option value="Pelawat Biasa">Pelawat Biasa</option>
-                                <option value="Urusetia Pusat Sumber">Urusetia Pusat Sumber</option>
-                            </select>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Nama Penuh <span class="text-red-500">*</span></label>
-                            <input name="name" type="text" required class="mac-input w-full font-bold shadow-sm" />
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1">Jawatan</label>
-                            <input name="position" type="text" class="mac-input w-full font-bold shadow-sm" />
-                        </div>
-                        <div class="md:col-span-2 space-y-1">
-                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider ml-1 block">Kategori Pelawat <span class="text-red-500">*</span></label>
-                            <select name="department" required onchange="toggleAgencyInput(this, 'admin-agency')" class="mac-input w-full cursor-pointer font-bold shadow-sm" title="Pilih kategori">
-                                <option value="">Sila Pilih...</option>
-                                <option value="Pelawat Am">Pelawat Am</option>
-                                <option value="Penjawat Awam">Penjawat Awam</option>
-                                <option value="Pejabat Ketua Pengarah">Pejabat Ketua Pengarah</option>
-                                <option value="Bahagian Pembangunan Perdagangan">Bahagian Pembangunan Perdagangan</option>
-                                <option value="Bahagian Perancangan Strategik">Bahagian Perancangan Strategik</option>
-                                <option value="Bahagian Perladangan Hutan">Bahagian Perladangan Hutan</option>
-                                <option value="Bahagian Pembangunan Industri">Bahagian Pembangunan Industri</option>
-                                <option value="Bahagian Pemerkasaan Ekonomi Bumiputera">Bahagian Pemerkasaan Ekonomi Bumiputera</option>
-                                <option value="Bahagian Khidmat Pengurusan">Bahagian Khidmat Pengurusan</option>
-                                <option value="Bahagian Pelesenan & Inspektorat">Bahagian Pelesenan & Inspektorat</option>
-                                <option value="WISDEC Banting">WISDEC Banting</option>
-                                <option value="WISDEC Sabah">WISDEC Sabah</option>
-                                <option value="Pusat Bio Komposit & Gentian (FIDEC)">Pusat Bio Komposit & Gentian (FIDEC)</option>
-                                <option value="Wilayah Timur">Wilayah Timur</option>
-                                <option value="Wilayah Tengah">Wilayah Tengah</option>
-                                <option value="Wilayah Utara">Wilayah Utara</option>
-                                <option value="Wilayah Selatan">Wilayah Selatan</option>
-                                <option value="Wilayah Sabah">Wilayah Sabah</option>
-                            </select>
-                            <input id="admin-agency" name="agency" type="text" placeholder="Nyatakan (Agensi/Syarikat)" class="hidden mac-input w-full mt-2 font-bold shadow-sm" />
+
+                        <!-- Lajur Kanan: Kotak Tujuan Lawatan Berstruktur (Admin Register) -->
+                        <div class="lg:col-span-7 space-y-3 bg-blue-50/50 p-3.5 sm:p-4 rounded-xl border border-blue-200 shadow-sm">
+                            <label class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-2">
+                                <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan
+                            </label>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                                </label>
+                                <label class="sm:col-span-2 flex items-center gap-2 bg-purple-50/70 p-2 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                    <input type="checkbox" id="admin-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('admin', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                    <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                    <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                                </label>
+                            </div>
+
+                            <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Admin Register) -->
+                            <input type="hidden" id="admin-printBwPages" name="printBwPages" value="0" />
+                            <input type="hidden" id="admin-printColorPages" name="printColorPages" value="0" />
+                            <div id="admin-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-purple-200 shadow-sm">
+                                <div id="admin-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                                <button type="button" onclick="openPrintDetailsModal('admin')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                    <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                                </button>
+                            </div>
+
+                            <!-- Lain-lain Tujuan -->
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold text-gray-700 ml-0.5 block">
+                                    Lain-lain Tujuan / Keterangan Tambahan
+                                    <span id="admin-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                                </label>
+                                <textarea id="admin-comment" name="comment" required rows="2" class="mac-input w-full !py-2 !px-3 text-xs resize-none font-bold shadow-sm" placeholder="Sila nyatakan lain-lain tujuan lawatan..."></textarea>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Kotak Tujuan Lawatan Berstruktur (Admin Register) -->
-                    <div class="space-y-4 bg-blue-50/50 p-4 rounded-xl border border-blue-200 shadow-sm">
-                        <label class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-2">
-                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan
-                        </label>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('admin')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
-                            </label>
-                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
-                                <input type="checkbox" id="admin-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('admin', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
-                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
-                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
-                            </label>
-                        </div>
-
-                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Admin Register) -->
-                        <input type="hidden" id="admin-printBwPages" name="printBwPages" value="0" />
-                        <input type="hidden" id="admin-printColorPages" name="printColorPages" value="0" />
-                        <div id="admin-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
-                            <div id="admin-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
-                            <button type="button" onclick="openPrintDetailsModal('admin')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
-                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
-                            </button>
-                        </div>
-
-                        <!-- Lain-lain Tujuan -->
-                        <div class="space-y-1.5 pt-1">
-                            <label class="text-xs font-bold text-gray-700 ml-1 block">
-                                Lain-lain Tujuan / Keterangan Tambahan
-                                <span id="admin-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
-                            </label>
-                            <textarea id="admin-comment" name="comment" required rows="3" class="mac-input w-full resize-none font-bold shadow-sm" placeholder="Sila nyatakan lain-lain tujuan lawatan..."></textarea>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-end gap-3 mt-8 pt-5 border-t border-gray-200">
-                        <button type="button" onclick="hideModal('modal-register')" class="mac-btn-secondary shadow-sm font-bold" title="Batal Pendaftaran">Batal</button>
-                        <button type="submit" class="mac-btn-primary px-8 shadow-sm font-bold" title="Sahkan dan Daftar Rekod">Daftar</button>
+                    <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-200">
+                        <button type="button" onclick="hideModal('modal-register')" class="mac-btn-secondary !py-2 shadow-sm font-bold" title="Batal Pendaftaran">Batal</button>
+                        <button type="submit" class="mac-btn-primary !py-2 px-7 shadow-sm font-bold" title="Sahkan dan Daftar Rekod">Daftar</button>
                     </div>
                 </form>
             </div>
@@ -1612,111 +1645,114 @@
         </div>
     </div>
 
-    <!-- Modal Khas Pelawat: Pinda Tujuan Lawatan / Aktiviti Sahaja (v5.26) -->
-    <div id="modal-visitor-edit-activity" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-[75] fade-in backdrop-blur-sm">
-        <div class="mac-window max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden bg-[#f5f5f7] modal-animate-pop shadow-2xl">
-            <div class="mac-titlebar">
-                <span class="text-blue-900 flex items-center gap-2"><i data-lucide="edit-3" class="h-4 w-4 text-blue-600"></i> Pinda Tujuan Lawatan / Aktiviti</span>
+    <!-- Modal Khas Pelawat: Pinda Tujuan Lawatan / Aktiviti Sahaja (Auto Lebar & Padat v5.40) -->
+    <div id="modal-visitor-edit-activity" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-3 sm:p-4 z-[75] fade-in backdrop-blur-sm">
+        <div class="mac-window max-w-2xl lg:max-w-4xl w-full max-h-[95vh] flex flex-col overflow-hidden bg-[#f5f5f7] modal-animate-pop shadow-2xl">
+            <div class="mac-titlebar !py-2.5">
+                <span class="text-blue-900 text-sm font-bold flex items-center gap-2"><i data-lucide="edit-3" class="h-4 w-4 text-blue-600"></i> Pinda Tujuan Lawatan / Aktiviti</span>
                 <div class="mac-traffic-lights">
                     <div class="mac-dot mac-close" onclick="hideModal('modal-visitor-edit-activity')" title="Tutup"></div>
                 </div>
             </div>
 
-            <div class="overflow-y-auto p-6 sm:p-8 bg-white/90 space-y-5">
-                <!-- Sepanduk Mesra (Dipaparkan apabila diakses melalui Laluan A: Semakan ID) -->
-                <div id="visitor-edit-banner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-2.5 shadow-sm">
-                    <i data-lucide="check-circle-2" class="h-5 w-5 text-emerald-600 flex-shrink-0"></i>
+            <div class="overflow-y-auto p-4 sm:p-5 bg-white/90 space-y-3.5">
+                <!-- Sepanduk Mesra -->
+                <div id="visitor-edit-banner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-600 flex-shrink-0"></i>
                     <span>Anda telah mendaftar hari ini. Anda boleh meminda tujuan lawatan / aktiviti di bawah.</span>
                 </div>
 
-                <!-- Kad Maklumat Pelawat (BACA SAHAJA / DIKUNCI) -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                        <span class="text-[11px] font-black text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                            <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-500"></i> Maklumat Pelawat (Dikunci)
-                        </span>
-                        <span id="ve-date" class="text-xs font-black text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">-</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Penuh</p>
-                            <p id="ve-name" class="font-black text-slate-800 text-sm mt-0.5">-</p>
-                        </div>
-                        <div id="ve-empNo-wrap" class="hidden">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">No Pekerja / ID</p>
-                            <p id="ve-empNo" class="font-bold text-slate-700 mt-0.5">-</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jawatan</p>
-                            <p id="ve-position" class="font-bold text-slate-700 mt-0.5">-</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bahagian / Kategori</p>
-                            <p id="ve-department" class="font-bold text-slate-700 mt-0.5">-</p>
-                        </div>
-                    </div>
-                    <p class="text-[11px] font-semibold text-slate-500 bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-1.5">
-                        <i data-lucide="info" class="h-3.5 w-3.5 text-blue-500 flex-shrink-0"></i>
-                        Maklumat peribadi dikunci. Anda hanya boleh meminda tujuan lawatan &amp; aktiviti sahaja.
-                    </p>
-                </div>
-
                 <!-- Borang Pindaan Tujuan Lawatan / Aktiviti Sahaja -->
-                <form id="form-visitor-edit-activity" class="space-y-5">
+                <form id="form-visitor-edit-activity" class="space-y-4">
                     <input type="hidden" id="visitor-edit-id" value="" />
 
-                    <div class="space-y-4 bg-blue-50/50 p-4 sm:p-5 rounded-xl border border-blue-200 shadow-sm">
-                        <label class="text-sm font-black text-blue-900 flex items-center gap-2">
-                            <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan / Aktiviti Hari Ini
-                        </label>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca buku</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
-                                <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
-                                <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
-                            </label>
-                            <label class="sm:col-span-2 flex items-center gap-2.5 bg-purple-50/70 p-2.5 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
-                                <input type="checkbox" id="visitorEdit-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('visitorEdit', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
-                                <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
-                                <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
-                            </label>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <!-- Lajur Kiri: Kad Maklumat Pelawat (BACA SAHAJA / DIKUNCI) -->
+                        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                                <span class="text-[10px] font-black text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-500"></i> Maklumat Pelawat (Dikunci)
+                                </span>
+                                <span id="ve-date" class="text-[11px] font-black text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">-</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Penuh</p>
+                                    <p id="ve-name" class="font-black text-slate-800 text-sm">-</p>
+                                </div>
+                                <div id="ve-empNo-wrap" class="hidden">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">No Pekerja / ID</p>
+                                    <p id="ve-empNo" class="font-bold text-slate-700">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jawatan</p>
+                                    <p id="ve-position" class="font-bold text-slate-700">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bahagian / Kategori</p>
+                                    <p id="ve-department" class="font-bold text-slate-700">-</p>
+                                </div>
+                            </div>
+                            <p class="text-[10px] font-semibold text-slate-500 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5">
+                                <i data-lucide="info" class="h-3.5 w-3.5 text-blue-500 flex-shrink-0"></i>
+                                Maklumat peribadi dikunci. Hanya tujuan lawatan &amp; aktiviti boleh dipinda.
+                            </p>
                         </div>
 
-                        <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Pinda Aktiviti) -->
-                        <input type="hidden" id="visitorEdit-printBwPages" name="printBwPages" value="0" />
-                        <input type="hidden" id="visitorEdit-printColorPages" name="printColorPages" value="0" />
-                        <div id="visitorEdit-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-purple-200 shadow-sm">
-                            <div id="visitorEdit-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
-                            <button type="button" onclick="openPrintDetailsModal('visitorEdit')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
-                                <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
-                            </button>
-                        </div>
-
-                        <!-- Lain-lain Tujuan -->
-                        <div class="space-y-1.5 pt-1">
-                            <label class="text-xs font-bold text-gray-700 ml-1 block">
-                                Lain-lain Tujuan / Keterangan Tambahan
-                                <span id="visitorEdit-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                        <!-- Lajur Kanan: Pilihan Aktiviti & Lain-lain -->
+                        <div class="lg:col-span-7 space-y-3 bg-blue-50/50 p-3.5 sm:p-4 rounded-xl border border-blue-200 shadow-sm">
+                            <label class="text-xs sm:text-sm font-black text-blue-900 flex items-center gap-2">
+                                <i data-lucide="check-square" class="h-4 w-4 text-blue-600"></i> Tujuan Lawatan / Aktiviti Hari Ini
                             </label>
-                            <textarea id="visitorEdit-comment" name="comment" rows="3" class="mac-input w-full resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Mencari maklumat" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Mencari maklumat</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca buku" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca buku</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Membaca akhbar" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Membaca akhbar</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-blue-100 cursor-pointer hover:bg-blue-50/70 transition-colors select-none">
+                                    <input type="checkbox" name="purpose" value="Menggunakan komputer" onchange="updatePurposeState('visitorEdit')" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer" />
+                                    <span class="text-xs font-bold text-gray-800">Menggunakan komputer</span>
+                                </label>
+                                <label class="sm:col-span-2 flex items-center gap-2 bg-purple-50/70 p-2 rounded-lg border border-purple-200 cursor-pointer hover:bg-purple-100/60 transition-colors select-none">
+                                    <input type="checkbox" id="visitorEdit-purpose-print" name="purpose" value="Membuat cetakan dokumen" onchange="handlePrintCheckboxChange('visitorEdit', this.checked)" class="w-4 h-4 text-purple-600 rounded border-purple-300 focus:ring-purple-500 cursor-pointer" />
+                                    <i data-lucide="printer" class="h-4 w-4 text-purple-600"></i>
+                                    <span class="text-xs font-bold text-purple-900">Membuat cetakan dokumen</span>
+                                </label>
+                            </div>
+
+                            <!-- Data Tersembunyi & Bar Ringkasan Cetakan (Pelawat Pinda Aktiviti) -->
+                            <input type="hidden" id="visitorEdit-printBwPages" name="printBwPages" value="0" />
+                            <input type="hidden" id="visitorEdit-printColorPages" name="printColorPages" value="0" />
+                            <div id="visitorEdit-print-summary" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-purple-200 shadow-sm">
+                                <div id="visitorEdit-print-summary-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                                <button type="button" onclick="openPrintDetailsModal('visitorEdit')" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition-colors flex items-center gap-1">
+                                    <i data-lucide="edit-3" class="h-3 w-3"></i> Ubah Butiran
+                                </button>
+                            </div>
+
+                            <!-- Lain-lain Tujuan -->
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold text-gray-700 ml-0.5 block">
+                                    Lain-lain Tujuan / Keterangan Tambahan
+                                    <span id="visitorEdit-comment-req-label" class="text-red-500 font-bold text-[11px] ml-1">(Mandatori jika tiada pilihan checkbox di atas)</span>
+                                </label>
+                                <textarea id="visitorEdit-comment" name="comment" rows="2" class="mac-input w-full !py-2 !px-3 text-xs resize-none font-bold shadow-sm border-blue-300" placeholder="Sila nyatakan lain-lain tujuan lawatan anda..."></textarea>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
-                        <button type="button" onclick="hideModal('modal-visitor-edit-activity')" class="mac-btn-secondary font-bold shadow-sm">Batal</button>
-                        <button type="submit" id="btn-save-visitor-activity" class="mac-btn-primary px-6 font-bold shadow-sm">Simpan Pindaan Aktiviti</button>
+                    <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-200">
+                        <button type="button" onclick="hideModal('modal-visitor-edit-activity')" class="mac-btn-secondary !py-2 font-bold shadow-sm">Batal</button>
+                        <button type="submit" id="btn-save-visitor-activity" class="mac-btn-primary !py-2 px-6 font-bold shadow-sm">Simpan Pindaan Aktiviti</button>
                     </div>
                 </form>
             </div>
@@ -4038,8 +4074,7 @@
             const monthYearEl = document.getElementById('mini-cal-month-year');
             const weekdayEl = document.getElementById('mini-cal-weekday');
             const statusEl = document.getElementById('mini-cal-status');
-            const todayBtnEl = document.getElementById('mini-cal-today-btn');
-            const hintEl = document.getElementById('mini-cal-hint');
+            const nextBtnEl = document.getElementById('mini-cal-next-btn');
 
             const parts = (state.selectedDate || todayStr).split('-');
             if (parts.length !== 3) return;
@@ -4054,19 +4089,29 @@
 
             const isTodaySelected = state.selectedDate === todayStr;
             if (statusEl) {
-                statusEl.innerText = isTodaySelected ? 'Hari Ini' : 'Tarikh Dipilih';
-                statusEl.className = isTodaySelected
-                    ? 'text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100'
-                    : 'text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200';
+                if (isTodaySelected) statusEl.classList.remove('hidden');
+                else statusEl.classList.add('hidden');
             }
-            if (todayBtnEl) {
-                if (isTodaySelected) todayBtnEl.classList.add('hidden');
-                else todayBtnEl.classList.remove('hidden');
+            if (nextBtnEl) {
+                if (isTodaySelected) nextBtnEl.classList.add('hidden');
+                else nextBtnEl.classList.remove('hidden');
             }
-            if (hintEl) {
-                if (isTodaySelected) hintEl.classList.remove('hidden');
-                else hintEl.classList.add('hidden');
-            }
+        };
+
+        window.stepSelectedDate = function(offset) {
+            const parts = (state.selectedDate || todayStr).split('-');
+            if (parts.length !== 3) return;
+            const targetDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10) + offset);
+            const year = targetDate.getFullYear();
+            const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+            const day = String(targetDate.getDate()).padStart(2, '0');
+            const nextDateStr = `${year}-${month}-${day}`;
+
+            state.selectedDate = nextDateStr;
+            state.calendarDate = new Date(year, targetDate.getMonth(), 1);
+            window.renderCalendar();
+            window.renderTable();
+            window.renderStats();
         };
 
         window.changeMonth = function(offset) {
